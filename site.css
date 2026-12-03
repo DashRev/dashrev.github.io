@@ -437,3 +437,15 @@ select:focus,input:focus,textarea:focus{outline:none;border-color:var(--ink);box
 @media (min-width:1200px){
   .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:76px}
 }
+
+/* Brand landing pages (bmw-carplay.html etc., built by tools/build-seo.py) */
+.crumbs{margin-bottom:-4px;color:#B9BDC4;font-size:var(--fs-sm)}
+.crumbs a{color:#fff;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px}
+.brand-models{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;list-style:none}
+.brand-models li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--radius-sm);background:#fff}
+.brand-models li>span:last-child{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
+.brand-models .fit-chip{padding:2px 8px;border-radius:999px;background:var(--bg-soft);font-size:.8125rem;font-weight:700}
+.brand-models-note{margin-top:14px;max-width:68ch;color:var(--muted)}
+.faq p a{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:3px}
+.brand-models-lede{margin:0 0 12px;font-weight:700}
+.brand-models+.brand-models-lede{margin-top:28px}
