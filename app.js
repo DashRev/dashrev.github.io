@@ -98,12 +98,25 @@ if (ownerForm) {
     document.querySelector('#owner-verdict-note').textContent = available
       ? 'Send us a photo of your screen and we’ll reply with the right kit and your exact price.'
       : 'Send us a photo of your main menu and center console, and we’ll tell you which CarPlay kit or screen fits.';
+    // 2016-2020 BMWs may take factory CarPlay activation (NBT Evo iDrive 5/6 or EntryNav2); the VIN decides.
+    const year = Number(data.get('year'));
+    const activation = !manual && data.get('make') === 'BMW' && year >= 2016 && year <= 2020;
+    let activationNote = document.querySelector('#owner-activation-note');
+    if (!activationNote) {
+      activationNote = document.createElement('p'); activationNote.id = 'owner-activation-note';
+      document.querySelector('#owner-verdict-note').after(activationNote);
+    }
+    activationNote.hidden = !activation;
+    activationNote.innerHTML = activation
+      ? '<strong>Activation may be an option too.</strong> Many 2016–2020 BMWs can run BMW’s own wireless CarPlay, coded in from $250 with no new screen or adapter box. Add your VIN to the message and we’ll check. <a class="text-link" href="bmw-carplay-activation.html">See BMW CarPlay activation</a>'
+      : '';
     result.querySelector('[data-sms]').textContent = 'Send via text';
     result.querySelector('[data-whatsapp]').textContent = 'Send via WhatsApp';
+    const activationAsk = activation ? ' Please also check if my car can get CarPlay activation. My VIN is: [add VIN].' : '';
     const request = available
       ? 'Your checker shows a listed CarPlay option. Please confirm my factory setup and installed price. I will attach a photo of the main menu and center console.'
       : 'Your checker recommends a manual check. Could you check other CarPlay kits or screen upgrades? I will attach a photo of the main menu and center console.';
-    setContactLinks(result, `Hi DashRev! My vehicle is ${vehicle}. ${request} My installation location is: `);
+    setContactLinks(result, `Hi DashRev! My vehicle is ${vehicle}. ${request}${activationAsk} My installation location is: `);
     document.querySelector('#owner-message').value = result.dataset.message;
     document.querySelector('[data-owner-copy-status]').textContent = '';
     showResult(ownerForm, result, heading);
