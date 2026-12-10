@@ -28,6 +28,20 @@
 .hero-help{margin-top:12px;color:var(--on-dark-muted);font-size:var(--fs-sm)}
 @media (max-width:899px){.hero-photo{order:3!important;margin:28px 0 0!important}.hero-help{order:2}}
 .nowrap{white-space:nowrap}
+.menu-looks{display:grid;gap:16px}
+@media (min-width:600px){.menu-looks{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1100px){.menu-looks{grid-template-columns:repeat(4,1fr);gap:20px}}
+.menu-look{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.menu-look.yes{border-top:4px solid #1F8A4C}.menu-look.no{border-top:4px solid #9AA0A8}
+.menu-art{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:#050608}
+.menu-look.no .menu-art{opacity:.72}
+.menu-look-body{display:flex;flex-direction:column;gap:8px;flex:1;padding:20px 22px 22px}
+.menu-look-body h3{font-size:var(--fs-h3)}
+.menu-look-body p{color:var(--muted)}
+.menu-tag{font-size:var(--fs-sm);font-weight:700;letter-spacing:.01em}
+.menu-look.yes .menu-tag{color:#1F8A4C!important}.menu-look.no .menu-tag{color:#6B727B!important}
+.menu-price{margin-top:auto;padding-top:6px;color:var(--text)!important;font-weight:700}
+.menu-note{margin-top:20px;max-width:76ch;color:var(--muted)}
 </style>
 </head>
 <body data-make="BMW">
@@ -38,7 +52,7 @@
     <a class="logo" href="index.html" aria-label="DashRev home"><img src="brand/logo-on-dark.svg" width="380" height="78" alt=""></a>
     <nav class="nav" aria-label="Main navigation">
       <a class="nav-wide" href="#pricing">Pricing</a>
-      <a class="nav-wide" href="#fit">Which BMWs</a>
+      <a class="nav-wide" href="#fit">Check your menu</a>
       <a class="nav-wide" href="index.html#reviews">Reviews</a>
       <a href="bmw-carplay.html">BMW installs</a>
       <a class="btn btn-sm nav-cta" href="sms:+16199537761" data-sms-vin>Text your VIN</a>
@@ -99,15 +113,30 @@
 </section>
 
 <section class="section" id="fit" aria-labelledby="fit-title">
-  <div class="wrap act-fit">
-    <div>
-      <h2 id="fit-title">Which BMWs can be activated?</h2>
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="fit-title">Does your BMW menu look like this?</h2>
+      <p>Press the MENU button by the iDrive knob and compare. If your main menu matches one of the first three, your BMW can be activated.</p>
     </div>
-    <div>
-      <p class="act-lead">BMWs from about 2016 to 2020 with iDrive 5, iDrive 6 or EntryNav2.</p>
-      <p class="brand-models-note">Not sure what you have? Text us your VIN to <a class="text-link nowrap" href="sms:+16199537761" data-sms-vin>(619) 953-7761</a> and we’ll tell you. We need the VIN to confirm your car and to book.</p>
-      <p class="brand-models-note">Older BMW? You can still get CarPlay with an install, from $400. <a class="text-link" href="bmw-carplay.html">See BMW CarPlay installs</a>.</p>
+    <div class="menu-looks">
+      <article class="menu-look yes">
+        <img class="menu-art" src="assets/activation/menu-idrive5-640.webp" srcset="assets/activation/menu-idrive5-640.webp 640w, assets/activation/menu-idrive5-1280.webp 1280w" sizes="(min-width:900px) 25vw, 100vw" width="640" height="427" loading="lazy" alt="BMW iDrive 5 main menu with six picture tiles in one row">
+        <div class="menu-look-body"><p class="menu-tag">Yes · iDrive 5</p><h3>Six tiles in one row</h3><p>Small picture tiles side by side: Media/Radio, Communication, Navigation, ConnectedDrive, My Vehicle, Notifications.</p><p class="menu-price">CarPlay activation $250</p></div>
+      </article>
+      <article class="menu-look yes">
+        <img class="menu-art" src="assets/activation/menu-idrive6-640.webp" srcset="assets/activation/menu-idrive6-640.webp 640w, assets/activation/menu-idrive6-1280.webp 1280w" sizes="(min-width:900px) 25vw, 100vw" width="640" height="427" loading="lazy" alt="BMW iDrive 6 main menu with three large tiles">
+        <div class="menu-look-body"><p class="menu-tag">Yes · iDrive 6</p><h3>Three big tiles</h3><p>Large live tiles on a wide screen, three at a time, with more when you scroll sideways.</p><p class="menu-price">CarPlay activation $250</p></div>
+      </article>
+      <article class="menu-look yes">
+        <img class="menu-art" src="assets/activation/menu-entrynav2-640.webp" srcset="assets/activation/menu-entrynav2-640.webp 640w, assets/activation/menu-entrynav2-1280.webp 1280w" sizes="(min-width:900px) 25vw, 100vw" width="640" height="427" loading="lazy" alt="BMW EntryNav2 main menu with two large tiles on a small screen">
+        <div class="menu-look-body"><p class="menu-tag">Yes · EntryNav2</p><h3>Big tiles, smaller screen</h3><p>The same big tiles on the smaller 6.5-inch screen, two at a time.</p><p class="menu-price">CarPlay activation $300</p></div>
+      </article>
+      <article class="menu-look no">
+        <img class="menu-art" src="assets/activation/menu-older-640.webp" srcset="assets/activation/menu-older-640.webp 640w, assets/activation/menu-older-1280.webp 1280w" sizes="(min-width:900px) 25vw, 100vw" width="640" height="427" loading="lazy" alt="Older BMW iDrive main menu shown as a list of words">
+        <div class="menu-look-body"><p class="menu-tag">Not this one</p><h3>A list of words</h3><p>A list down the screen means an older iDrive. It gets CarPlay with an install, from $400. <a class="text-link" href="bmw-carplay.html">See BMW CarPlay installs</a></p></div>
+      </article>
     </div>
+    <p class="menu-note">Matches a yes? Text your VIN to <a class="text-link nowrap" href="sms:+16199537761" data-sms-vin>(619) 953-7761</a>. We need it to confirm your car and to book.</p>
   </div>
 </section>
 
