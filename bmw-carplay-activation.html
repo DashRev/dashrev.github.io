@@ -42,6 +42,43 @@
 .menu-look.yes .menu-tag{color:#1F8A4C!important}.menu-look.no .menu-tag{color:#6B727B!important}
 .menu-price{margin-top:auto;padding-top:6px;color:var(--text)!important;font-weight:700}
 .menu-note{margin-top:20px;max-width:76ch;color:var(--muted)}
+.vin-check{display:grid;gap:24px;margin-top:28px;padding:24px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);scroll-margin-top:calc(var(--header-h) + 12px)}
+@media (min-width:900px){.vin-check{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px 48px;padding:32px}}
+.vin-copy h3{font-size:1.5rem}
+.vin-copy p{margin-top:10px;color:var(--muted)}
+.vin-panel form{display:grid;gap:8px}
+.vin-row{display:flex;gap:10px}
+.vin-row input{flex:1;min-width:0}
+.vin-row .btn{flex:none}
+.vin-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.vin-help{margin-top:2px;color:var(--muted);font-size:var(--fs-sm)}
+.vin-result{grid-column:1/-1;gap:20px;padding-top:24px;border-top:1px solid var(--line);scroll-margin-top:calc(var(--header-h) + 16px);scroll-margin-bottom:110px}
+@media (min-width:900px){.vin-result{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;padding-top:28px}}
+.vin-result:focus,.vin-result h3:focus{outline:none}
+.vin-res-main,.vin-res-side{display:grid;gap:10px;align-content:start}
+.vin-result p{color:var(--muted)}
+.vin-result .vin-tag{font-size:var(--fs-sm);font-weight:700;letter-spacing:.01em}
+.vin-result .vin-tag.yes{color:#1F8A4C}
+.vin-result .vin-tag.no{color:#6B727B}
+.vin-result .vin-cost{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin-top:6px;color:var(--text)}
+.vin-cost strong{font-family:var(--font-head);font-weight:800;font-size:2.5rem;line-height:1.05}
+.vin-cost span{font-weight:600}
+.vin-result .vin-cost-extra{color:var(--text);font-weight:600}
+.vin-result .vin-side-title{color:var(--text);font-family:var(--font-head);font-weight:800;font-size:var(--fs-lg)}
+.vin-result .actions{margin-top:0}
+.vin-phone-form{display:flex;gap:10px;margin-top:6px}
+.vin-result .vin-alt{margin-top:6px;color:var(--text)}
+.vin-alt a{display:inline-block;padding:8px 0}
+.vin-error{color:#B00D14;font-weight:600}
+.vin-error a{color:inherit;text-decoration:underline}
+#vin-input[aria-invalid=true]{border-color:#B00D14;box-shadow:0 0 0 1px #B00D14}
+#vin-input[readonly]{opacity:.7}
+.vin-panel .btn:disabled{opacity:.6;cursor:default}
+.hero-help-link{color:#fff;font-weight:600;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+.vin-phone-form input{flex:1;min-width:0}
+.vin-phone-ok{color:#127A3A!important;font-weight:600}
+.vin-visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:560px){.vin-row,.vin-phone-form{flex-direction:column}.vin-row .btn,.vin-phone-form .btn{width:100%}}
 </style>
 </head>
 <body data-make="BMW">
@@ -55,7 +92,7 @@
       <a class="nav-wide" href="#fit">Check your menu</a>
       <a class="nav-wide" href="index.html#reviews">Reviews</a>
       <a href="bmw-carplay.html">BMW installs</a>
-      <a class="btn btn-sm nav-cta" href="sms:+16199537761" data-sms-vin>Text your VIN</a>
+      <a class="btn btn-sm nav-cta" href="#vin-check">Check my VIN</a>
     </nav>
   </div>
 </header>
@@ -73,10 +110,10 @@
         <div><dt>Android Auto</dt><dd>$350</dd></div>
       </dl>
       <div class="hero-actions product-actions">
-        <a class="btn" href="sms:+16199537761" data-sms-vin>Text us your VIN</a>
+        <a class="btn" href="#vin-check">Check my VIN</a>
         <a class="btn btn-ghost-dark" href="tel:+16199537761">Call (619) 953-7761</a>
       </div>
-      <p class="hero-help">We need your VIN to confirm your car and to book. It’s the 17-character number on the driver’s door jamb or your registration.</p>
+      <p class="hero-help">Enter your VIN and we’ll tell you if your BMW can be activated. It’s the 17-character number on the driver’s door jamb or your registration.</p>
       <p class="hero-assurance"><span>BMW’s own CarPlay</span><span>No cable needed</span><span>We come to you</span><span>DC, Maryland, Northern Virginia</span></p>
     </div>
     <figure class="hero-photo product-image">
@@ -136,7 +173,26 @@
         <div class="menu-look-body"><p class="menu-tag">Not this one</p><h3>A list of words</h3><p>A list down the screen means an older iDrive. It gets CarPlay with an install, from $400. <a class="text-link" href="bmw-carplay.html">See BMW CarPlay installs</a></p></div>
       </article>
     </div>
-    <p class="menu-note">Matches a yes? Text your VIN to <a class="text-link nowrap" href="sms:+16199537761" data-sms-vin>(619) 953-7761</a>. We need it to confirm your car and to book.</p>
+    <p class="menu-note">Matches a yes? Check your VIN below, or text it to <a class="text-link nowrap" href="sms:+16199537761" data-sms-vin>(619) 953-7761</a>. We need it to confirm your car and to book.</p>
+    <div class="vin-check" id="vin-check" data-api="https://dashrev-vin.dashrev.workers.dev">
+      <div class="vin-copy">
+        <h3>Check your VIN</h3>
+        <p>We’ll tell you if your BMW can be activated, and which system it has. The VIN is the 17-character number on the driver’s door jamb or your registration.</p>
+      </div>
+      <div class="vin-panel">
+        <form id="vin-form" novalidate>
+          <label class="field-label" for="vin-input">Your VIN</label>
+          <div class="vin-row">
+            <input id="vin-input" name="vin" type="text" inputmode="text" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="17 characters" aria-describedby="vin-error vin-help" required>
+            <button class="btn" type="submit" id="vin-submit">Check my VIN</button>
+          </div>
+          <div class="vin-hp" aria-hidden="true"><label for="vin-company">Company</label><input id="vin-company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
+          <p class="vin-error" id="vin-error" role="alert" hidden></p>
+          <p class="vin-help" id="vin-help">17 characters, no I, O or Q. Your VIN goes to our installer so he can confirm your car. We don’t use it for anything else.</p>
+        </form>
+      </div>
+      <div class="result vin-result" id="vin-result" aria-live="polite" tabindex="-1" hidden></div>
+    </div>
   </div>
 </section>
 
@@ -158,7 +214,7 @@
       <h2 id="steps-title">How it works</h2>
     </div>
     <ol class="steps">
-      <li><h3>Text us your VIN</h3><p>We use it to check which head unit your BMW has. We can’t confirm or book without it.</p></li>
+      <li><h3>Check or text your VIN</h3><p>Check your VIN above or text it to us. We use it to check which head unit your BMW has. We can’t confirm or book without it.</p></li>
       <li><h3>Get your exact price</h3><p>We usually reply within the hour with what your car needs and what it costs.</p></li>
       <li><h3>We activate it at your place</h3><p>We fit the antenna, code CarPlay in, pair your phone and test it. About 30 minutes.</p></li>
     </ol>
@@ -209,5 +265,277 @@
   <div class="wrap footer-base"><p>© 2026 DashRev</p></div>
 </footer>
 <script>(function(){var a=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);var h='sms:+16199537761'+(a?'&':'?')+'body='+encodeURIComponent('Hi, can you activate CarPlay on my BMW? VIN: ');document.querySelectorAll('[data-sms-vin]').forEach(function(l){l.href=h})})();</script>
-<div class="mobile-bar"><a class="call" href="tel:+16199537761">Call</a><a class="btn" href="sms:+16199537761" data-sms-vin>Text us your VIN</a></div>
+<div class="mobile-bar"><a class="call" href="tel:+16199537761">Call</a><a class="btn" id="bar-cta" href="#vin-check">Check my VIN</a></div>
+<script>
+(function () {
+  var panel = document.getElementById('vin-check');
+  if (!panel) return;
+  var form = document.getElementById('vin-form');
+  var input = document.getElementById('vin-input');
+  var button = document.getElementById('vin-submit');
+  var honeypot = document.getElementById('vin-company');
+  var out = document.getElementById('vin-result');
+  var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  var api = local ? 'http://localhost:8788' : panel.getAttribute('data-api');
+  var last = { vin: '', car: '' };
+  var busy = false;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  var vals = { A:1, B:2, C:3, D:4, E:5, F:6, G:7, H:8, J:1, K:2, L:3, M:4, N:5, P:7, R:9, S:2, T:3, U:4, V:5, W:6, X:7, Y:8, Z:9 };
+  var weights = [8,7,6,5,4,3,2,10,0,9,8,7,6,5,4,3,2];
+
+  function validVin(raw) {
+    var v = String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (!/^[A-HJ-NPR-Z0-9]{17}$/.test(v)) return false;
+    var sum = 0;
+    for (var i = 0; i < 17; i++) {
+      var ch = v.charAt(i);
+      var n = /[0-9]/.test(ch) ? Number(ch) : vals[ch];
+      if (n === undefined) return false;
+      sum += n * weights[i];
+    }
+    var r = sum % 11;
+    return v.charAt(8) === (r === 10 ? 'X' : String(r));
+  }
+
+  var errBox = document.getElementById('vin-error');
+  var PRICES = {"iDrive 5/6": [250, 280], "EntryNav2": [300, 330]};
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var BODY_ACTIVATE = 'Hi, can you activate CarPlay on my BMW?';
+  var BODY_INSTALL = 'Hi, can you install CarPlay on my BMW?';
+
+  function smsLink(vin, text) {
+    var body = (text || BODY_ACTIVATE) + (vin ? ' VIN: ' + vin : '');
+    return 'sms:+16199537761' + (ios ? '&' : '?') + 'body=' + encodeURIComponent(body);
+  }
+
+  // Every "text us" link on the page carries the VIN once one has been typed.
+  // The phone sticky bar starts as "Check my VIN" and becomes the text button once there is an answer.
+  function syncLinks(vin, text, label) {
+    var href = smsLink(vin, text);
+    document.querySelectorAll('[data-sms-vin]').forEach(function (l) { l.href = href; });
+    var cta = document.getElementById('bar-cta');
+    if (cta) { cta.href = href; cta.textContent = label || 'Text us your VIN'; }
+  }
+
+  function actions(vin, label, text) {
+    syncLinks(vin, text, label);
+    return '<div class="actions"><a class="btn" href="' + smsLink(vin, text) + '">' + (label || 'Text us your VIN') + '</a>' +
+      '<a class="btn btn-outline" href="tel:+16199537761">Call (619) 953-7761</a></div>';
+  }
+
+  function clearError() {
+    errBox.hidden = true;
+    errBox.innerHTML = '';
+    input.removeAttribute('aria-invalid');
+  }
+
+  // Typing mistakes show right under the box, where the keyboard can't cover them.
+  function fieldError(html) {
+    out.hidden = true;
+    button.classList.remove('btn-outline');
+    errBox.innerHTML = html;
+    errBox.hidden = false;
+    input.setAttribute('aria-invalid', 'true');
+    input.focus();
+  }
+
+  // main = the answer (left on desktop), side = what to do next (right)
+  function show(main, side) {
+    out.innerHTML = '<div class="vin-res-main">' + main + '</div><div class="vin-res-side">' + side + '</div>';
+    out.hidden = false;
+    button.classList.add('btn-outline');
+    var h = out.querySelector('h3');
+    if (h) {
+      h.tabIndex = -1;
+      try { h.focus({ preventScroll: true }); } catch (e) { h.focus(); }
+    }
+    var rect = out.getBoundingClientRect();
+    if (rect.top < 0 || rect.bottom > window.innerHeight) {
+      try {
+        out.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      } catch (e) { out.scrollIntoView(); }
+    }
+    bindPhone();
+  }
+
+  var EYEBROW = '<p class="eyebrow">Your VIN check</p>';
+  var NOT_THIS = '<p class="vin-tag no">Not this one</p>';
+
+  function showInvalid() {
+    show(EYEBROW + '<h3>We couldn’t find a BMW with that VIN.</h3>' +
+      '<p>One wrong character is enough, so compare it once more with the door jamb or your registration.</p>',
+      '<p class="vin-side-title">Sure it’s right?</p><p>Text it to us and we’ll check by hand.</p>' + actions(last.vin));
+  }
+
+  function showOlder() {
+    show(NOT_THIS + '<h3>Activation isn’t for this one.</h3>' +
+      '<p>But we can <a class="text-link" href="bmw-carplay.html">install CarPlay from $400</a>, keeping your factory screen.</p>',
+      '<p class="vin-side-title">Ask about an install</p><p>Text us and we’ll tell you what fits your car.</p>' +
+      actions(last.vin, 'Text us about an install', BODY_INSTALL));
+  }
+
+  function showNewer() {
+    show(NOT_THIS + '<h3>Activation is for 2016–2020 BMWs.</h3>' +
+      '<p>If your BMW is newer than that and doesn’t show CarPlay, we can still take a look.</p>',
+      '<p class="vin-side-title">Want us to check?</p><p>Text us your VIN and we’ll check by hand.</p>' + actions(last.vin));
+  }
+
+  function showError() {
+    show(EYEBROW + '<h3>We couldn’t check that VIN just now.</h3>' +
+      '<p>The checker didn’t answer. Your VIN is fine to send as it is.</p>',
+      '<p class="vin-side-title">We’ll check by hand</p><p>Text it to us and we’ll get back to you.</p>' + actions(last.vin));
+  }
+
+  function showRate() {
+    show(EYEBROW + '<h3>Too many checks from this connection.</h3>' +
+      '<p>Try again in an hour.</p>',
+      '<p class="vin-side-title">Or skip the wait</p><p>Text us your VIN and we’ll check by hand.</p>' + actions(last.vin));
+  }
+
+  function showMatch(data) {
+    last.car = data.car || '';
+    var car = last.car || 'BMW';
+    var price = PRICES[data.system];
+    var book = 'Hi, I checked my ' + car + ' on your site and it looks like a match for CarPlay activation.';
+    syncLinks(last.vin, book, 'Text us to book');
+    show('<p class="vin-tag yes">Yes' + (price ? ' · ' + esc(data.system) : '') + '</p>' +
+      '<h3>Your ' + esc(car) + ' looks like a match.</h3>' +
+      (price ? '<p class="vin-cost"><strong>$' + price[0] + '</strong> <span>CarPlay activation</span></p>' +
+        '<p class="vin-cost-extra">$' + price[1] + ' with full screen</p>' : '') +
+      '<p>We confirm every car by hand before booking.</p>',
+      '<p class="vin-side-title">Get your exact price by text</p>' +
+      '<p>We usually reply within the hour.</p>' +
+      '<form class="vin-phone-form" id="vin-phone-form" novalidate>' +
+        '<label class="vin-visually-hidden" for="vin-phone-input">Mobile number (optional)</label>' +
+        '<input id="vin-phone-input" type="tel" inputmode="tel" autocomplete="tel" maxlength="32" placeholder="Mobile number">' +
+        '<button class="btn" type="submit">Text me the price</button>' +
+      '</form>' +
+      '<p class="small" id="vin-phone-note">Optional. Only used to text you this price. No marketing.</p>' +
+      '<p class="small vin-phone-status" id="vin-phone-status" role="status"></p>' +
+      '<p class="vin-alt">Or <a class="text-link" href="' + smsLink(last.vin, book) + '">text us to book</a> <span class="nowrap">or <a class="text-link" href="tel:+16199537761">call (619) 953-7761</a></span></p>');
+  }
+
+  function bindPhone() {
+    var pf = document.getElementById('vin-phone-form');
+    if (!pf) return;
+    pf.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var num = document.getElementById('vin-phone-input').value.trim();
+      var status = document.getElementById('vin-phone-status');
+      var btn = pf.querySelector('button');
+      if (num.replace(/\D/g, '').length < 10 || num.replace(/\D/g, '').length > 15) {
+        status.textContent = 'That number doesn’t look right. Check it and try again.';
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+      status.textContent = '';
+      fetch(api + '/phone', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ vin: last.vin, phone: num, car: last.car })
+      }).then(function (r) {
+        return r.json().then(function (body) { return { ok: r.ok, body: body }; });
+      }).then(function (res) {
+        var body = res.body || {};
+        if (res.ok && body.status === 'ok') {
+          pf.hidden = true;
+          var note = document.getElementById('vin-phone-note');
+          if (note) note.hidden = true;
+          status.className = 'small vin-phone-ok';
+          status.textContent = 'Got it. We’ll text ' + num + ', usually within the hour.';
+        } else if (body.status === 'rate_limited') {
+          btn.disabled = false;
+          btn.textContent = 'Text me the price';
+          status.textContent = 'Too many tries from this connection. Text us instead: (619) 953-7761.';
+        } else {
+          btn.disabled = false;
+          btn.textContent = 'Text me the price';
+          status.textContent = 'That didn’t go through. Text us instead: (619) 953-7761.';
+        }
+      }).catch(function () {
+        btn.disabled = false;
+        btn.textContent = 'Text me the price';
+        status.textContent = 'That didn’t go through. Text us instead: (619) 953-7761.';
+      });
+    });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (busy) return;
+    // VINs never contain I, O or Q, so those are a misread 1 or 0.
+    var vin = input.value.toUpperCase().replace(/^\s*VIN\b/, '').replace(/[^A-Z0-9]/g, '')
+      .replace(/I/g, '1').replace(/[OQ]/g, '0');
+    input.value = vin;
+    if (!vin) { fieldError('Enter your VIN first.'); return; }
+    if (vin.length !== 17) {
+      fieldError('That’s ' + vin.length + ' character' + (vin.length === 1 ? '' : 's') + '. A VIN has 17.');
+      return;
+    }
+    if (!validVin(vin)) {
+      syncLinks(vin);
+      fieldError('That VIN doesn’t check out. One wrong character is enough, so compare it once more. If it’s right, <a href="' + smsLink(vin) + '">text it to us</a> and we’ll check by hand.');
+      return;
+    }
+    clearError();
+    last.vin = vin;
+    busy = true;
+    button.disabled = true;
+    button.textContent = 'Checking…';
+    input.readOnly = true;
+    panel.setAttribute('aria-busy', 'true');
+    out.hidden = true;
+    button.classList.remove('btn-outline');
+    var controller = new AbortController();
+    var timer = setTimeout(function () { controller.abort(); }, 15000);
+    fetch(api + '/check', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ vin: vin, company: honeypot ? honeypot.value : '' }),
+      signal: controller.signal
+    }).then(function (r) {
+      return r.json().then(function (body) { return { ok: r.ok, body: body }; });
+    }).then(function (res) {
+      clearTimeout(timer);
+      var body = res.body || {};
+      if (body.status === 'match') showMatch(body);
+      else if (body.status === 'older') showOlder();
+      else if (body.status === 'newer') showNewer();
+      else if (body.status === 'rate_limited') showRate();
+      else if (body.status === 'invalid') showInvalid();
+      else showError();
+    }).catch(function () {
+      clearTimeout(timer);
+      showError();
+    }).then(function () {
+      busy = false;
+      button.disabled = false;
+      button.textContent = 'Check my VIN';
+      input.readOnly = false;
+      panel.removeAttribute('aria-busy');
+    });
+  });
+
+  input.addEventListener('input', function () { if (!errBox.hidden) clearError(); });
+
+  var bar = document.querySelector('.mobile-bar');
+  document.addEventListener('focusin', function (e) {
+    if (!bar) return;
+    bar.classList.toggle('form-active', panel.contains(e.target) && e.target.tagName === 'INPUT');
+  });
+  document.addEventListener('focusout', function () {
+    if (!bar) return;
+    setTimeout(function () {
+      bar.classList.toggle('form-active', panel.contains(document.activeElement) && document.activeElement.tagName === 'INPUT');
+    }, 0);
+  });
+})();
+</script>
 </body></html>
