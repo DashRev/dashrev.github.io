@@ -1,9 +1,9 @@
 'use strict';
 // Supplier screening windows; confirm hardware before quoting.
 window.DASHREV_FIT_LIST = {
-  "updated": "2026-09-30",
+  "updated": "2026-12-11",
   "years": [
-    2009,
+    2004,
     2023
   ],
   "makes": [
@@ -15,15 +15,84 @@ window.DASHREV_FIT_LIST = {
           "name": "Sedans & coupes",
           "models": [
             {
-              "model": "3 Series",
-              "chassis": "F30",
-              "variants": "Sedan · F31 Touring",
+              "model": "1 Series",
+              "chassis": "E82",
+              "variants": "Coupe · E88 Convertible · E81 · E87",
+              "years": [
+                2004,
+                2005,
+                2006,
+                2007,
+                2008,
+                2009,
+                2010,
+                2011,
+                2012
+              ],
+              "img": "bmw-e82"
+            },
+            {
+              "model": "1 Series",
+              "chassis": "F20",
+              "variants": "Hatchback · F21 3-door",
               "years": [
                 2012,
                 2013,
                 2014,
                 2015,
-                2016
+                2016,
+                2017,
+                2018,
+                2019
+              ],
+              "img": "bmw-f20"
+            },
+            {
+              "model": "2 Series",
+              "chassis": "F22",
+              "variants": "Coupe · F23 Convertible · F45",
+              "years": [
+                2014,
+                2015,
+                2016,
+                2017,
+                2018,
+                2019,
+                2020
+              ],
+              "img": "bmw-f22"
+            },
+            {
+              "model": "3 Series",
+              "chassis": "E90",
+              "variants": "Sedan · E91 · E92 · E93",
+              "years": [
+                2005,
+                2006,
+                2007,
+                2008,
+                2009,
+                2010,
+                2011,
+                2012,
+                2013
+              ],
+              "img": "bmw-e90"
+            },
+            {
+              "model": "3 Series",
+              "chassis": "F30",
+              "variants": "Sedan · F31 Touring · F34 GT",
+              "years": [
+                2012,
+                2013,
+                2014,
+                2015,
+                2016,
+                2017,
+                2018,
+                2019,
+                2020
               ],
               "img": "bmw-f30"
             },
@@ -34,34 +103,101 @@ window.DASHREV_FIT_LIST = {
               "years": [
                 2014,
                 2015,
-                2016
+                2016,
+                2017,
+                2018,
+                2019,
+                2020
               ],
               "img": "bmw-f32"
             },
             {
               "model": "5 Series",
-              "chassis": "F10",
-              "variants": "Sedan · F11 Touring",
+              "chassis": "E60",
+              "variants": "Sedan · E61 Touring",
               "years": [
+                2005,
+                2006,
+                2007,
+                2008,
+                2009,
+                2010
+              ],
+              "img": "bmw-e60"
+            },
+            {
+              "model": "5 Series",
+              "chassis": "F10",
+              "variants": "Sedan · F11 Touring · F07 GT",
+              "years": [
+                2009,
+                2010,
+                2011,
                 2012,
                 2013,
                 2014,
                 2015,
-                2016
+                2016,
+                2017
               ],
               "img": "bmw-f10"
+            },
+            {
+              "model": "5 Series",
+              "chassis": "G30",
+              "variants": "Sedan · G31 Touring",
+              "years": [
+                2017,
+                2018,
+                2019,
+                2020
+              ],
+              "img": "bmw-g30"
             },
             {
               "model": "6 Series",
               "chassis": "F06",
               "variants": "Gran Coupe · F12 · F13",
               "years": [
+                2012,
                 2013,
                 2014,
                 2015,
-                2016
+                2016,
+                2017,
+                2018,
+                2019
               ],
               "img": "bmw-f06"
+            },
+            {
+              "model": "7 Series",
+              "chassis": "F01",
+              "variants": "Sedan · F02 LWB · F03 · F04",
+              "years": [
+                2008,
+                2009,
+                2010,
+                2011,
+                2012,
+                2013,
+                2014,
+                2015
+              ],
+              "img": "bmw-f01"
+            },
+            {
+              "model": "7 Series",
+              "chassis": "G12",
+              "variants": "Sedan LWB · G11",
+              "years": [
+                2016,
+                2017,
+                2018,
+                2019,
+                2020
+              ],
+              "img": "bmw-g12"
             }
           ]
         },
@@ -70,12 +206,30 @@ window.DASHREV_FIT_LIST = {
           "models": [
             {
               "model": "X1",
+              "chassis": "E84",
+              "variants": "SAV",
+              "years": [
+                2009,
+                2010,
+                2011,
+                2012,
+                2013,
+                2014,
+                2015
+              ],
+              "img": "bmw-e84"
+            },
+            {
+              "model": "X1",
               "chassis": "F48",
               "variants": "SAV",
               "years": [
+                2015,
                 2016,
                 2017,
-                2018
+                2018,
+                2019,
+                2020
               ],
               "img": "bmw-f48"
             },
@@ -89,9 +243,21 @@ window.DASHREV_FIT_LIST = {
                 2013,
                 2014,
                 2015,
-                2016
+                2016,
+                2017
               ],
               "img": "bmw-f25"
+            },
+            {
+              "model": "X3",
+              "chassis": "G01",
+              "variants": "SAV",
+              "years": [
+                2018,
+                2019,
+                2020
+              ],
+              "img": "bmw-g01"
             },
             {
               "model": "X4",
@@ -100,7 +266,9 @@ window.DASHREV_FIT_LIST = {
               "years": [
                 2014,
                 2015,
-                2016
+                2016,
+                2017,
+                2018
               ],
               "img": "bmw-f26"
             },
@@ -109,6 +277,8 @@ window.DASHREV_FIT_LIST = {
               "chassis": "E70",
               "variants": "SAV",
               "years": [
+                2007,
+                2008,
                 2009,
                 2010,
                 2011,
@@ -124,7 +294,9 @@ window.DASHREV_FIT_LIST = {
               "years": [
                 2014,
                 2015,
-                2016
+                2016,
+                2017,
+                2018
               ],
               "img": "bmw-f15"
             },
@@ -133,6 +305,7 @@ window.DASHREV_FIT_LIST = {
               "chassis": "E71",
               "variants": "SAC",
               "years": [
+                2008,
                 2009,
                 2010,
                 2011,
@@ -147,8 +320,12 @@ window.DASHREV_FIT_LIST = {
               "chassis": "F16",
               "variants": "SAC",
               "years": [
+                2014,
                 2015,
-                2016
+                2016,
+                2017,
+                2018,
+                2019
               ],
               "img": "bmw-f16"
             }
@@ -158,6 +335,22 @@ window.DASHREV_FIT_LIST = {
           "name": "BMW i",
           "models": [
             {
+              "model": "i3",
+              "chassis": "I01",
+              "variants": "Hatchback",
+              "years": [
+                2013,
+                2014,
+                2015,
+                2016,
+                2017,
+                2018,
+                2019,
+                2020
+              ],
+              "img": "bmw-i01"
+            },
+            {
               "model": "i8",
               "chassis": "I12",
               "variants": "Coupe",
@@ -165,9 +358,33 @@ window.DASHREV_FIT_LIST = {
                 2014,
                 2015,
                 2016,
-                2017
+                2017,
+                2018,
+                2019,
+                2020
               ],
               "img": "bmw-i12"
+            }
+          ]
+        },
+        {
+          "name": "Roadsters",
+          "models": [
+            {
+              "model": "Z4",
+              "chassis": "E89",
+              "variants": "Roadster",
+              "years": [
+                2009,
+                2010,
+                2011,
+                2012,
+                2013,
+                2014,
+                2015,
+                2016
+              ],
+              "img": "bmw-e89"
             }
           ]
         }
@@ -241,9 +458,14 @@ window.DASHREV_FIT_LIST = {
               "chassis": "W204",
               "variants": "Sedan",
               "years": [
+                2008,
+                2009,
+                2010,
+                2011,
                 2012,
                 2013,
-                2014
+                2014,
+                2015
               ],
               "img": "mercedes-benz-c-class-w204"
             },
@@ -267,10 +489,13 @@ window.DASHREV_FIT_LIST = {
               "chassis": "C117",
               "variants": "4-door coupe",
               "years": [
+                2013,
                 2014,
                 2015,
                 2016,
-                2017
+                2017,
+                2018,
+                2019
               ],
               "img": "mercedes-benz-cla-c117"
             },
@@ -291,9 +516,14 @@ window.DASHREV_FIT_LIST = {
               "chassis": "C218",
               "variants": "4-door coupe",
               "years": [
+                2011,
                 2012,
                 2013,
-                2014
+                2014,
+                2015,
+                2016,
+                2017,
+                2018
               ],
               "img": "mercedes-benz-cls-c218"
             },
@@ -315,6 +545,9 @@ window.DASHREV_FIT_LIST = {
               "chassis": "W212",
               "variants": "Sedan",
               "years": [
+                2009,
+                2010,
+                2011,
                 2012,
                 2013,
                 2014,
@@ -335,6 +568,22 @@ window.DASHREV_FIT_LIST = {
               "img": "mercedes-benz-e-class-w213"
             },
             {
+              "model": "E-Class Coupe",
+              "chassis": "C207",
+              "variants": "Coupe · A207 Cabriolet",
+              "years": [
+                2010,
+                2011,
+                2012,
+                2013,
+                2014,
+                2015,
+                2016,
+                2017
+              ],
+              "img": "mercedes-benz-e-class-coupe-c207"
+            },
+            {
               "model": "S-Class",
               "chassis": "W222",
               "variants": "Sedan",
@@ -342,7 +591,8 @@ window.DASHREV_FIT_LIST = {
                 2014,
                 2015,
                 2016,
-                2017
+                2017,
+                2018
               ],
               "img": "mercedes-benz-s-class-w222"
             },
@@ -363,12 +613,32 @@ window.DASHREV_FIT_LIST = {
           "name": "Hatchbacks & estates",
           "models": [
             {
+              "model": "A-Class",
+              "chassis": "W176",
+              "variants": "Hatchback",
+              "years": [
+                2012,
+                2013,
+                2014,
+                2015,
+                2016,
+                2017,
+                2018
+              ],
+              "img": "mercedes-benz-a-class-w176"
+            },
+            {
               "model": "B-Class",
               "chassis": "W246",
               "variants": "Compact MPV",
               "years": [
+                2012,
                 2013,
-                2014
+                2014,
+                2015,
+                2016,
+                2017,
+                2018
               ],
               "img": "mercedes-benz-b-class-w246"
             }
@@ -403,6 +673,7 @@ window.DASHREV_FIT_LIST = {
               "chassis": "R172",
               "variants": "Roadster",
               "years": [
+                2011,
                 2012,
                 2013,
                 2014,
@@ -421,10 +692,13 @@ window.DASHREV_FIT_LIST = {
               "chassis": "W463",
               "variants": "SUV",
               "years": [
+                2012,
                 2013,
                 2014,
                 2015,
-                2016
+                2016,
+                2017,
+                2018
               ],
               "img": "mercedes-benz-g-class-w463"
             },
@@ -433,6 +707,7 @@ window.DASHREV_FIT_LIST = {
               "chassis": "X166",
               "variants": "SUV",
               "years": [
+                2012,
                 2013,
                 2014,
                 2015,
@@ -445,10 +720,13 @@ window.DASHREV_FIT_LIST = {
               "chassis": "X156",
               "variants": "SUV",
               "years": [
+                2013,
                 2014,
                 2015,
                 2016,
-                2017
+                2017,
+                2018,
+                2019
               ],
               "img": "mercedes-benz-gla-x156"
             },
@@ -480,6 +758,10 @@ window.DASHREV_FIT_LIST = {
               "chassis": "X253",
               "variants": "SUV",
               "years": [
+                2015,
+                2016,
+                2017,
+                2018,
                 2019,
                 2020,
                 2021,
@@ -492,6 +774,7 @@ window.DASHREV_FIT_LIST = {
               "chassis": "W166",
               "variants": "SUV",
               "years": [
+                2015,
                 2016,
                 2017,
                 2018,
@@ -516,6 +799,10 @@ window.DASHREV_FIT_LIST = {
               "chassis": "X204",
               "variants": "SUV",
               "years": [
+                2009,
+                2010,
+                2011,
+                2012,
                 2013,
                 2014,
                 2015
@@ -527,6 +814,7 @@ window.DASHREV_FIT_LIST = {
               "chassis": "X166",
               "variants": "SUV",
               "years": [
+                2016,
                 2017,
                 2018,
                 2019
@@ -558,6 +846,25 @@ window.DASHREV_FIT_LIST = {
               "img": "mercedes-benz-ml-w166"
             }
           ]
+        },
+        {
+          "name": "Vans",
+          "models": [
+            {
+              "model": "V-Class",
+              "chassis": "W447",
+              "variants": "MPV · Vito · Metris",
+              "years": [
+                2014,
+                2015,
+                2016,
+                2017,
+                2018,
+                2019
+              ],
+              "img": "mercedes-benz-v-class-w447"
+            }
+          ]
         }
       ],
       "logo": "assets/brand-logos/mercedes-benz.png"
@@ -574,10 +881,13 @@ window.DASHREV_FIT_LIST = {
               "chassis": "8V",
               "variants": "Sedan",
               "years": [
+                2013,
+                2014,
                 2015,
                 2016,
                 2017,
-                2018
+                2018,
+                2019
               ],
               "img": "audi-a3-8v"
             },
@@ -586,6 +896,10 @@ window.DASHREV_FIT_LIST = {
               "chassis": "B8",
               "variants": "Sedan",
               "years": [
+                2009,
+                2010,
+                2011,
+                2012,
                 2013,
                 2014,
                 2015,
@@ -594,10 +908,29 @@ window.DASHREV_FIT_LIST = {
               "img": "audi-a4-b8"
             },
             {
+              "model": "A4",
+              "chassis": "B9",
+              "variants": "Sedan · Avant",
+              "years": [
+                2016,
+                2017,
+                2018,
+                2019,
+                2020,
+                2021
+              ],
+              "img": "audi-a4-b9"
+            },
+            {
               "model": "A5",
               "chassis": "8T",
               "variants": "Coupe",
               "years": [
+                2008,
+                2009,
+                2010,
+                2011,
+                2012,
                 2013,
                 2014,
                 2015,
@@ -606,16 +939,42 @@ window.DASHREV_FIT_LIST = {
               "img": "audi-a5-8t"
             },
             {
+              "model": "A5",
+              "chassis": "F5",
+              "variants": "Coupe · Sportback",
+              "years": [
+                2017,
+                2018,
+                2019,
+                2020,
+                2021
+              ],
+              "img": "audi-a5-f5"
+            },
+            {
+              "model": "A6",
+              "chassis": "C6",
+              "variants": "Sedan",
+              "years": [
+                2009,
+                2010,
+                2011
+              ],
+              "img": "audi-a6-c6"
+            },
+            {
               "model": "A6",
               "chassis": "C7",
               "variants": "Sedan",
               "years": [
+                2011,
                 2012,
                 2013,
                 2014,
                 2015,
                 2016,
-                2017
+                2017,
+                2018
               ],
               "img": "audi-a6-c7"
             },
@@ -624,12 +983,15 @@ window.DASHREV_FIT_LIST = {
               "chassis": "4G",
               "variants": "Sportback",
               "years": [
+                2010,
+                2011,
                 2012,
                 2013,
                 2014,
                 2015,
                 2016,
-                2017
+                2017,
+                2018
               ],
               "img": "audi-a7-4g"
             },
@@ -677,10 +1039,12 @@ window.DASHREV_FIT_LIST = {
               "chassis": "8V",
               "variants": "Sedan",
               "years": [
+                2014,
                 2015,
                 2016,
                 2017,
-                2018
+                2018,
+                2019
               ],
               "img": "audi-s3-8v"
             },
@@ -742,10 +1106,23 @@ window.DASHREV_FIT_LIST = {
           "name": "SUVs & crossovers",
           "models": [
             {
+              "model": "Q2",
+              "chassis": "GA",
+              "variants": "SUV",
+              "years": [
+                2016,
+                2017,
+                2018
+              ],
+              "img": "audi-q2-ga"
+            },
+            {
               "model": "Q3",
               "chassis": "8U",
               "variants": "SUV",
               "years": [
+                2013,
+                2014,
                 2015,
                 2016,
                 2017,
@@ -758,6 +1135,10 @@ window.DASHREV_FIT_LIST = {
               "chassis": "8R",
               "variants": "SUV",
               "years": [
+                2009,
+                2010,
+                2011,
+                2012,
                 2013,
                 2014,
                 2015,
@@ -767,16 +1148,41 @@ window.DASHREV_FIT_LIST = {
               "img": "audi-q5-8r"
             },
             {
+              "model": "Q5",
+              "chassis": "FY",
+              "variants": "SUV",
+              "years": [
+                2018,
+                2019,
+                2020
+              ],
+              "img": "audi-q5-fy"
+            },
+            {
               "model": "Q7",
               "chassis": "4L",
               "variants": "SUV",
               "years": [
+                2010,
+                2011,
                 2012,
                 2013,
                 2014,
                 2015
               ],
               "img": "audi-q7-4l"
+            },
+            {
+              "model": "Q7",
+              "chassis": "4M",
+              "variants": "SUV",
+              "years": [
+                2016,
+                2017,
+                2018,
+                2019
+              ],
+              "img": "audi-q7-4m"
             },
             {
               "model": "SQ5",
@@ -790,6 +1196,26 @@ window.DASHREV_FIT_LIST = {
                 2017
               ],
               "img": "audi-sq5-8r"
+            }
+          ]
+        },
+        {
+          "name": "Hatchbacks & estates",
+          "models": [
+            {
+              "model": "A1",
+              "chassis": "8X",
+              "variants": "Hatchback · Sportback",
+              "years": [
+                2012,
+                2013,
+                2014,
+                2015,
+                2016,
+                2017,
+                2018
+              ],
+              "img": "audi-a1-8x"
             }
           ]
         }
@@ -808,6 +1234,7 @@ window.DASHREV_FIT_LIST = {
               "chassis": "997",
               "variants": "Coupe",
               "years": [
+                2008,
                 2009,
                 2010,
                 2011,
@@ -845,6 +1272,7 @@ window.DASHREV_FIT_LIST = {
               "chassis": "981",
               "variants": "Coupe",
               "years": [
+                2013,
                 2014,
                 2015,
                 2016
@@ -930,6 +1358,18 @@ window.DASHREV_FIT_LIST = {
           "models": [
             {
               "model": "Cayenne",
+              "chassis": "957",
+              "variants": "SUV",
+              "years": [
+                2007,
+                2008,
+                2009,
+                2010
+              ],
+              "img": "porsche-cayenne-957"
+            },
+            {
+              "model": "Cayenne",
               "chassis": "958",
               "variants": "SUV",
               "years": [
@@ -969,6 +1409,16 @@ window.DASHREV_FIT_LIST = {
         {
           "name": "SUVs & crossovers",
           "models": [
+            {
+              "model": "Discovery",
+              "chassis": "L462",
+              "variants": "SUV",
+              "years": [
+                2017,
+                2018
+              ],
+              "img": "land-rover-discovery-l462"
+            },
             {
               "model": "Discovery Sport",
               "chassis": "L550",
@@ -1016,7 +1466,8 @@ window.DASHREV_FIT_LIST = {
                 2014,
                 2015,
                 2016,
-                2017
+                2017,
+                2018
               ],
               "img": "land-rover-range-rover-evoque-l538"
             },
@@ -1037,7 +1488,9 @@ window.DASHREV_FIT_LIST = {
               "years": [
                 2014,
                 2015,
-                2016
+                2016,
+                2017,
+                2018
               ],
               "img": "land-rover-range-rover-sport-l494"
             },
@@ -1046,9 +1499,13 @@ window.DASHREV_FIT_LIST = {
               "chassis": "L405",
               "variants": "SUV",
               "years": [
+                2012,
+                2013,
                 2014,
                 2015,
-                2016
+                2016,
+                2017,
+                2018
               ],
               "img": "land-rover-range-rover-vogue-l405"
             }
@@ -1084,10 +1541,12 @@ window.DASHREV_FIT_LIST = {
               "chassis": "X152",
               "variants": "Convertible",
               "years": [
+                2013,
                 2014,
                 2015,
                 2016,
-                2017
+                2017,
+                2018
               ],
               "img": "jaguar-f-type-x152"
             }
@@ -1101,6 +1560,7 @@ window.DASHREV_FIT_LIST = {
               "chassis": "X760",
               "variants": "Sedan",
               "years": [
+                2015,
                 2016,
                 2017,
                 2018
@@ -1118,6 +1578,17 @@ window.DASHREV_FIT_LIST = {
                 2015
               ],
               "img": "jaguar-xf-x250"
+            },
+            {
+              "model": "XF",
+              "chassis": "X260",
+              "variants": "Sedan",
+              "years": [
+                2016,
+                2017,
+                2018
+              ],
+              "img": "jaguar-xf-x260"
             },
             {
               "model": "XFR",
@@ -1155,6 +1626,21 @@ window.DASHREV_FIT_LIST = {
           "models": [
             {
               "model": "Convertible",
+              "chassis": "R57",
+              "variants": "Convertible",
+              "years": [
+                2009,
+                2010,
+                2011,
+                2012,
+                2013,
+                2014,
+                2015
+              ],
+              "img": "mini-convertible-r57"
+            },
+            {
+              "model": "Convertible",
               "chassis": "F57",
               "variants": "Convertible",
               "years": [
@@ -1162,6 +1648,30 @@ window.DASHREV_FIT_LIST = {
                 2018
               ],
               "img": "mini-convertible-f57"
+            },
+            {
+              "model": "Coupe",
+              "chassis": "R58",
+              "variants": "Coupe",
+              "years": [
+                2012,
+                2013,
+                2014,
+                2015
+              ],
+              "img": "mini-coupe-r58"
+            },
+            {
+              "model": "Roadster",
+              "chassis": "R59",
+              "variants": "Roadster",
+              "years": [
+                2012,
+                2013,
+                2014,
+                2015
+              ],
+              "img": "mini-roadster-r59"
             }
           ]
         },
@@ -1170,36 +1680,115 @@ window.DASHREV_FIT_LIST = {
           "models": [
             {
               "model": "Cooper",
+              "chassis": "R56",
+              "variants": "Hardtop",
+              "years": [
+                2008,
+                2009,
+                2010,
+                2011,
+                2012,
+                2013
+              ],
+              "img": "mini-cooper-r56"
+            },
+            {
+              "model": "Cooper",
               "chassis": "F56",
-              "variants": "Hatchback",
+              "variants": "Hatchback · F55 4 Door",
               "years": [
                 2014,
                 2015,
-                2016
+                2016,
+                2017,
+                2018,
+                2019,
+                2020,
+                2021,
+                2022,
+                2023
               ],
               "img": "mini-cooper-f56"
+            },
+            {
+              "model": "Cooper Clubman",
+              "chassis": "R55",
+              "variants": "Estate",
+              "years": [
+                2008,
+                2009,
+                2010,
+                2011,
+                2012,
+                2013,
+                2014
+              ],
+              "img": "mini-cooper-clubman-r55"
             },
             {
               "model": "Cooper Clubman",
               "chassis": "F54",
               "variants": "Estate",
               "years": [
+                2016,
                 2017,
                 2018,
                 2019,
-                2020
+                2020,
+                2021,
+                2022,
+                2023
               ],
               "img": "mini-cooper-clubman-f54"
             },
             {
               "model": "Cooper Hardtop",
               "chassis": "F56",
-              "variants": "Hatchback",
+              "variants": "Hatchback · F55 4 Door",
               "years": [
+                2014,
+                2015,
+                2016,
                 2017,
-                2018
+                2018,
+                2019,
+                2020,
+                2021,
+                2022,
+                2023
               ],
               "img": "mini-cooper-hardtop-f56"
+            }
+          ]
+        },
+        {
+          "name": "SUVs & crossovers",
+          "models": [
+            {
+              "model": "Countryman",
+              "chassis": "R60",
+              "variants": "Crossover",
+              "years": [
+                2011,
+                2012,
+                2013,
+                2014,
+                2015,
+                2016
+              ],
+              "img": "mini-countryman-r60"
+            },
+            {
+              "model": "Paceman",
+              "chassis": "R61",
+              "variants": "3-door crossover",
+              "years": [
+                2013,
+                2014,
+                2015,
+                2016
+              ],
+              "img": "mini-paceman-r61"
             }
           ]
         }
@@ -1300,12 +1889,22 @@ window.DASHREV_FIT_LIST = {
               "chassis": "XV60",
               "variants": "Sedan",
               "years": [
+                2014,
                 2015,
                 2016,
                 2017,
                 2018
               ],
               "img": "lexus-es-xv60"
+            },
+            {
+              "model": "ES",
+              "chassis": "XZ10",
+              "variants": "Sedan",
+              "years": [
+                2019
+              ],
+              "img": "lexus-es-xz10"
             },
             {
               "model": "GS",
@@ -1315,7 +1914,10 @@ window.DASHREV_FIT_LIST = {
                 2013,
                 2014,
                 2015,
-                2016
+                2016,
+                2017,
+                2018,
+                2019
               ],
               "img": "lexus-gs-l10"
             },
@@ -1324,6 +1926,9 @@ window.DASHREV_FIT_LIST = {
               "chassis": "XE30",
               "variants": "Sedan",
               "years": [
+                2014,
+                2015,
+                2016,
                 2017,
                 2018,
                 2019
@@ -1331,13 +1936,49 @@ window.DASHREV_FIT_LIST = {
               "img": "lexus-is-xe30"
             },
             {
+              "model": "LC",
+              "chassis": "Z100",
+              "variants": "Coupe",
+              "years": [
+                2017,
+                2018,
+                2019
+              ],
+              "img": "lexus-lc-z100"
+            },
+            {
+              "model": "LS",
+              "chassis": "XF40",
+              "variants": "Sedan",
+              "years": [
+                2014,
+                2015,
+                2016,
+                2017
+              ],
+              "img": "lexus-ls-xf40"
+            },
+            {
+              "model": "LS",
+              "chassis": "XF50",
+              "variants": "Sedan",
+              "years": [
+                2018,
+                2019
+              ],
+              "img": "lexus-ls-xf50"
+            },
+            {
               "model": "RC",
               "chassis": "XC10",
               "variants": "Coupe",
               "years": [
+                2014,
                 2015,
                 2016,
-                2017
+                2017,
+                2018,
+                2019
               ],
               "img": "lexus-rc-xc10"
             }
@@ -1351,6 +1992,8 @@ window.DASHREV_FIT_LIST = {
               "chassis": "J200",
               "variants": "SUV",
               "years": [
+                2014,
+                2015,
                 2016,
                 2017,
                 2018,
@@ -1365,9 +2008,12 @@ window.DASHREV_FIT_LIST = {
               "chassis": "AZ10",
               "variants": "SUV",
               "years": [
+                2014,
                 2015,
                 2016,
-                2017
+                2017,
+                2018,
+                2019
               ],
               "img": "lexus-nx-az10"
             },
@@ -1382,6 +2028,365 @@ window.DASHREV_FIT_LIST = {
                 2019
               ],
               "img": "lexus-rx-al20"
+            },
+            {
+              "model": "UX",
+              "chassis": "ZA10",
+              "variants": "SUV",
+              "years": [
+                2018,
+                2019
+              ],
+              "img": "lexus-ux-za10"
+            }
+          ]
+        },
+        {
+          "name": "Hatchbacks & estates",
+          "models": [
+            {
+              "model": "CT",
+              "chassis": "A10",
+              "variants": "Hatchback",
+              "years": [
+                2015,
+                2016,
+                2017,
+                2018,
+                2019
+              ],
+              "img": "lexus-ct-a10"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toyota",
+      "name": "Toyota",
+      "groups": [
+        {
+          "name": "Sedans & coupes",
+          "models": [
+            {
+              "model": "86",
+              "chassis": "ZN6",
+              "variants": "Coupe",
+              "years": [
+                2017,
+                2018,
+                2019
+              ],
+              "img": "toyota-86-zn6"
+            },
+            {
+              "model": "Avalon",
+              "chassis": "XX40",
+              "variants": "Sedan",
+              "years": [
+                2015,
+                2016,
+                2017,
+                2018
+              ],
+              "img": "toyota-avalon-xx40"
+            },
+            {
+              "model": "Avensis",
+              "chassis": "T270",
+              "variants": "Sedan · Touring Sports",
+              "years": [
+                2014,
+                2015,
+                2016,
+                2017,
+                2018,
+                2019
+              ],
+              "img": "toyota-avensis-t270"
+            },
+            {
+              "model": "Camry",
+              "chassis": "XV50",
+              "variants": "Sedan",
+              "years": [
+                2014,
+                2015,
+                2016,
+                2017
+              ],
+              "img": "toyota-camry-xv50"
+            },
+            {
+              "model": "Corolla",
+              "chassis": "E170",
+              "variants": "Sedan",
+              "years": [
+                2014,
+                2015,
+                2016,
+                2017,
+                2018,
+                2019
+              ],
+              "img": "toyota-corolla-e170"
+            }
+          ]
+        },
+        {
+          "name": "Hatchbacks & estates",
+          "models": [
+            {
+              "model": "Auris",
+              "chassis": "E180",
+              "variants": "Hatchback · Touring Sports",
+              "years": [
+                2014,
+                2015,
+                2016,
+                2017,
+                2018,
+                2019
+              ],
+              "img": "toyota-auris-e180"
+            },
+            {
+              "model": "Prius",
+              "chassis": "XW50",
+              "variants": "Hatchback",
+              "years": [
+                2016,
+                2017,
+                2018,
+                2019
+              ],
+              "img": "toyota-prius-xw50"
+            },
+            {
+              "model": "Prius c",
+              "chassis": "NHP10",
+              "variants": "Hatchback",
+              "years": [
+                2016,
+                2017,
+                2018,
+                2019
+              ],
+              "img": "toyota-prius-c-nhp10"
+            },
+            {
+              "model": "Prius v",
+              "chassis": "ZVW40",
+              "variants": "Wagon",
+              "years": [
+                2016,
+                2017
+              ],
+              "img": "toyota-prius-v-zvw40"
+            },
+            {
+              "model": "Verso",
+              "chassis": "AR20",
+              "variants": "MPV",
+              "years": [
+                2014,
+                2015,
+                2016,
+                2017,
+                2018,
+                2019
+              ],
+              "img": "toyota-verso-ar20"
+            },
+            {
+              "model": "Verso-S",
+              "chassis": "XP120",
+              "variants": "MPV",
+              "years": [
+                2014,
+                2015,
+                2016,
+                2017,
+                2018,
+                2019
+              ],
+              "img": "toyota-verso-s-xp120"
+            },
+            {
+              "model": "Yaris",
+              "chassis": "XP130",
+              "variants": "Hatchback",
+              "years": [
+                2014,
+                2015,
+                2016,
+                2017,
+                2018
+              ],
+              "img": "toyota-yaris-xp130"
+            }
+          ]
+        },
+        {
+          "name": "SUVs & crossovers",
+          "models": [
+            {
+              "model": "4Runner",
+              "chassis": "N280",
+              "variants": "SUV",
+              "years": [
+                2014,
+                2015,
+                2016,
+                2017,
+                2018,
+                2019
+              ],
+              "img": "toyota-4runner-n280"
+            },
+            {
+              "model": "C-HR",
+              "chassis": "AX10",
+              "variants": "SUV",
+              "years": [
+                2016,
+                2017,
+                2018,
+                2019
+              ],
+              "img": "toyota-c-hr-ax10"
+            },
+            {
+              "model": "Highlander",
+              "chassis": "XU50",
+              "variants": "SUV",
+              "years": [
+                2014,
+                2015,
+                2016,
+                2017,
+                2018,
+                2019
+              ],
+              "img": "toyota-highlander-xu50"
+            },
+            {
+              "model": "Land Cruiser",
+              "chassis": "J200",
+              "variants": "SUV",
+              "years": [
+                2014,
+                2015,
+                2016,
+                2017,
+                2018,
+                2019
+              ],
+              "img": "toyota-land-cruiser-j200"
+            },
+            {
+              "model": "Land Cruiser Prado",
+              "chassis": "J150",
+              "variants": "SUV",
+              "years": [
+                2014,
+                2015,
+                2016,
+                2017,
+                2018,
+                2019
+              ],
+              "img": "toyota-land-cruiser-prado-j150"
+            },
+            {
+              "model": "RAV4",
+              "chassis": "XA40",
+              "variants": "SUV",
+              "years": [
+                2014,
+                2015,
+                2016,
+                2017,
+                2018
+              ],
+              "img": "toyota-rav4-xa40"
+            },
+            {
+              "model": "Sequoia",
+              "chassis": "XK60",
+              "variants": "SUV",
+              "years": [
+                2014,
+                2015,
+                2016,
+                2017,
+                2018,
+                2019
+              ],
+              "img": "toyota-sequoia-xk60"
+            }
+          ]
+        },
+        {
+          "name": "Trucks & vans",
+          "models": [
+            {
+              "model": "Alphard",
+              "chassis": "AH30",
+              "variants": "Minivan",
+              "years": [
+                2015,
+                2016,
+                2017
+              ],
+              "img": "toyota-alphard-ah30"
+            },
+            {
+              "model": "Sienna",
+              "chassis": "XL30",
+              "variants": "Minivan",
+              "years": [
+                2015,
+                2016,
+                2017
+              ],
+              "img": "toyota-sienna-xl30"
+            },
+            {
+              "model": "Tacoma",
+              "chassis": "N220",
+              "variants": "Pickup",
+              "years": [
+                2014,
+                2015
+              ],
+              "img": "toyota-tacoma-n220"
+            },
+            {
+              "model": "Tacoma",
+              "chassis": "N300",
+              "variants": "Pickup",
+              "years": [
+                2016,
+                2017,
+                2018,
+                2019
+              ],
+              "img": "toyota-tacoma-n300"
+            },
+            {
+              "model": "Tundra",
+              "chassis": "XK50",
+              "variants": "Pickup",
+              "years": [
+                2014,
+                2015,
+                2016,
+                2017,
+                2018,
+                2019
+              ],
+              "img": "toyota-tundra-xk50"
             }
           ]
         }
@@ -1620,9 +2625,182 @@ window.DASHREV_FIT_LIST = {
               "years": [
                 2014,
                 2015,
-                2016
+                2016,
+                2017
               ],
               "img": "cadillac-ats-alpha"
+            },
+            {
+              "model": "CTS",
+              "chassis": "Alpha",
+              "variants": "Sedan",
+              "years": [
+                2014,
+                2015,
+                2016,
+                2017
+              ],
+              "img": "cadillac-cts-alpha"
+            },
+            {
+              "model": "XTS",
+              "chassis": "Epsilon II",
+              "variants": "Sedan",
+              "years": [
+                2013,
+                2014,
+                2015,
+                2016,
+                2017
+              ],
+              "img": "cadillac-xts-epsilon-ii"
+            }
+          ]
+        },
+        {
+          "name": "SUVs & crossovers",
+          "models": [
+            {
+              "model": "SRX",
+              "chassis": "Theta",
+              "variants": "SUV",
+              "years": [
+                2013,
+                2014,
+                2015,
+                2016
+              ],
+              "img": "cadillac-srx-theta"
+            },
+            {
+              "model": "XT5",
+              "chassis": "C1XX",
+              "variants": "SUV",
+              "years": [
+                2016,
+                2017,
+                2018,
+                2019
+              ],
+              "img": "cadillac-xt5-c1xx"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "buick",
+      "name": "Buick",
+      "groups": [
+        {
+          "name": "Sedans & coupes",
+          "models": [
+            {
+              "model": "LaCrosse",
+              "chassis": "Epsilon II",
+              "variants": "Sedan",
+              "years": [
+                2013,
+                2014,
+                2015,
+                2016
+              ],
+              "img": "buick-lacrosse-epsilon-ii"
+            },
+            {
+              "model": "LaCrosse",
+              "chassis": "P2XX",
+              "variants": "Sedan",
+              "years": [
+                2017,
+                2018,
+                2019
+              ],
+              "img": "buick-lacrosse-p2xx"
+            },
+            {
+              "model": "Regal",
+              "chassis": "Epsilon II",
+              "variants": "Sedan",
+              "years": [
+                2013,
+                2014,
+                2015,
+                2016,
+                2017
+              ],
+              "img": "buick-regal-epsilon-ii"
+            },
+            {
+              "model": "Verano",
+              "chassis": "D2XX",
+              "variants": "Sedan",
+              "years": [
+                2015,
+                2016,
+                2017,
+                2018,
+                2019
+              ],
+              "img": "buick-verano-d2xx"
+            }
+          ]
+        },
+        {
+          "name": "SUVs & crossovers",
+          "models": [
+            {
+              "model": "Envision",
+              "chassis": "D2XX",
+              "variants": "SUV",
+              "years": [
+                2014,
+                2015,
+                2016,
+                2017,
+                2018,
+                2019
+              ],
+              "img": "buick-envision-d2xx"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chevrolet",
+      "name": "Chevrolet",
+      "groups": [
+        {
+          "name": "Sedans & coupes",
+          "models": [
+            {
+              "model": "Malibu",
+              "chassis": "E2XX",
+              "variants": "Sedan",
+              "years": [
+                2016,
+                2017,
+                2018,
+                2019
+              ],
+              "img": "chevrolet-malibu-e2xx"
+            }
+          ]
+        },
+        {
+          "name": "SUVs & crossovers",
+          "models": [
+            {
+              "model": "Equinox",
+              "chassis": "D2XX",
+              "variants": "SUV",
+              "years": [
+                2017,
+                2018,
+                2019
+              ],
+              "img": "chevrolet-equinox-d2xx"
             }
           ]
         }

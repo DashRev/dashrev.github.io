@@ -1640,6 +1640,1028 @@
           "license_url": "https://creativecommons.org/licenses/by/2.0/"
         }
       ]
+    },
+    {
+      "asset": "bmw-e82",
+      "make": "BMW",
+      "label": "BMW 1 Series E82",
+      "references": [
+        {
+          "title": "File:BMW 135i coupe (E82) front.JPG",
+          "artist": "Tokumeigakarinoaoshima",
+          "source": "https://commons.wikimedia.org/wiki/File:BMW_135i_coupe_(E82)_front.JPG",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ]
+    },
+    {
+      "asset": "bmw-f20",
+      "make": "BMW",
+      "label": "BMW 1 Series F20",
+      "references": [
+        {
+          "title": "File:BMW 1 SERIES (F20) China (4).jpg",
+          "artist": "Dinkun Chen",
+          "source": "https://commons.wikimedia.org/wiki/File:BMW_1_SERIES_(F20)_China_(4).jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "bmw-f22",
+      "make": "BMW",
+      "label": "BMW 2 Series F22",
+      "references": [
+        {
+          "title": "File:2014-2018 BMW M235i (F22) coupe (2018-07-30) 01.jpg",
+          "artist": "EurovisionNim",
+          "source": "https://commons.wikimedia.org/wiki/File:2014-2018_BMW_M235i_(F22)_coupe_(2018-07-30)_01.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "bmw-e60",
+      "make": "BMW",
+      "label": "BMW 5 Series E60",
+      "references": [
+        {
+          "title": "File:2007-2010 BMW 520d (E60) sedan 01.jpg",
+          "artist": "OSX",
+          "source": "https://commons.wikimedia.org/wiki/File:2007-2010_BMW_520d_(E60)_sedan_01.jpg",
+          "license": "Public domain",
+          "license_url": "https://commons.wikimedia.org/wiki/File:2007-2010_BMW_520d_(E60)_sedan_01.jpg#Licensing"
+        }
+      ]
+    },
+    {
+      "asset": "bmw-e89",
+      "make": "BMW",
+      "label": "BMW Z4 E89",
+      "references": [
+        {
+          "title": "File:BMW Z4 (E89) front 20100815.jpg",
+          "artist": "M 93",
+          "source": "https://commons.wikimedia.org/wiki/File:BMW_Z4_(E89)_front_20100815.jpg",
+          "license": "Attribution",
+          "license_url": "https://commons.wikimedia.org/wiki/File:BMW_Z4_(E89)_front_20100815.jpg#Licensing"
+        }
+      ]
+    },
+    {
+      "asset": "bmw-e90",
+      "make": "BMW",
+      "label": "BMW 3 Series E90",
+      "references": [
+        {
+          "title": "File:BMW E90 LCI 3 Series Arctic Metallic (2).jpg",
+          "artist": "Damian B Oh",
+          "source": "https://commons.wikimedia.org/wiki/File:BMW_E90_LCI_3_Series_Arctic_Metallic_(2).jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "bmw-f01",
+      "make": "BMW",
+      "label": "BMW 7 Series F01",
+      "references": [
+        {
+          "title": "File:BMW 7 SERIES LWB (F01) China (14).jpg",
+          "artist": "Dinkun Chen",
+          "source": "https://commons.wikimedia.org/wiki/File:BMW_7_SERIES_LWB_(F01)_China_(14).jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "bmw-g12",
+      "make": "BMW",
+      "label": "BMW 7 Series G12",
+      "references": [
+        {
+          "title": "File:BMW 7 Series (G12).jpg",
+          "artist": "Rutger van der Maar",
+          "source": "https://commons.wikimedia.org/wiki/File:BMW_7_Series_(G12).jpg",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0"
+        }
+      ]
+    },
+    {
+      "asset": "bmw-g30",
+      "make": "BMW",
+      "label": "BMW 5 Series G30",
+      "references": [
+        {
+          "title": "File:BMW G30 520d M Sport Alpine White (1).jpg",
+          "artist": "Damian B Oh",
+          "source": "https://commons.wikimedia.org/wiki/File:BMW_G30_520d_M_Sport_Alpine_White_(1).jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "audi-q2-ga",
+      "make": "Audi",
+      "label": "Audi Q2 GA",
+      "references": [
+        {
+          "title": "File:Audi Q2 35 TDI Premium GA Nano Gray Metallic (3).jpg",
+          "artist": "Damian B Oh",
+          "source": "https://commons.wikimedia.org/wiki/File:Audi_Q2_35_TDI_Premium_GA_Nano_Gray_Metallic_(3).jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "audi-q7-4m",
+      "make": "Audi",
+      "label": "Audi Q7 4M",
+      "references": [
+        {
+          "title": "File:2017 Audi Q7 S Line Quattro 3.0 Front.jpg",
+          "artist": "Vauxford",
+          "source": "https://commons.wikimedia.org/wiki/File:2017_Audi_Q7_S_Line_Quattro_3.0_Front.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "audi-q5-fy",
+      "make": "Audi",
+      "label": "Audi Q5 FY",
+      "references": [
+        {
+          "title": "File:Audi Q5 (FY) Washington DC Metro Area, USA (1).jpg",
+          "artist": "OWS Photography",
+          "source": "https://commons.wikimedia.org/wiki/File:Audi_Q5_(FY)_Washington_DC_Metro_Area,_USA_(1).jpg",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "audi-a1-8x",
+      "make": "Audi",
+      "label": "Audi A1 8X",
+      "references": [
+        {
+          "title": "File:AUDI A1 8X China.jpg",
+          "artist": "Dinkun Chen",
+          "source": "https://commons.wikimedia.org/wiki/File:AUDI_A1_8X_China.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "porsche-cayenne-957",
+      "make": "Porsche",
+      "label": "Porsche Cayenne 957",
+      "references": [
+        {
+          "title": "File:Porsche 957 Cayenne S Black (1).jpg",
+          "artist": "Damian B Oh",
+          "source": "https://commons.wikimedia.org/wiki/File:Porsche_957_Cayenne_S_Black_(1).jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "mercedes-benz-e-class-coupe-c207",
+      "make": "Mercedes-Benz",
+      "label": "Mercedes-Benz E-Class Coupe C207",
+      "references": [
+        {
+          "title": "File:Mercedes-Benz C207 E 350 CDI Iridiumsilber.JPG",
+          "artist": "Thomas doerfer",
+          "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_C207_E_350_CDI_Iridiumsilber.JPG",
+          "license": "CC BY-SA 3.0",
+          "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      ]
+    },
+    {
+      "asset": "lexus-es-xz10",
+      "make": "Lexus",
+      "label": "Lexus ES XZ10",
+      "references": [
+        {
+          "title": "File:LEXUS ES 300h(XZ10) China (179).jpg",
+          "artist": "Dinkun Chen",
+          "source": "https://commons.wikimedia.org/wiki/File:LEXUS_ES_300h(XZ10)_China_(179).jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "lexus-lc-z100",
+      "make": "Lexus",
+      "label": "Lexus LC Z100",
+      "references": [
+        {
+          "title": "File:Lexus LC 500 Sport + Auto 2017 1.jpg",
+          "artist": "Calreyn88",
+          "source": "https://commons.wikimedia.org/wiki/File:Lexus_LC_500_Sport_%2B_Auto_2017_1.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "lexus-ct-a10",
+      "make": "Lexus",
+      "label": "Lexus CT A10",
+      "references": [
+        {
+          "title": "File:Lexus CT 200h 2014 (36591119466).jpg",
+          "artist": "RL GNZLZ from Chile",
+          "source": "https://commons.wikimedia.org/wiki/File:Lexus_CT_200h_2014_(36591119466).jpg",
+          "license": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
+    },
+    {
+      "asset": "lexus-ls-xf40",
+      "make": "Lexus",
+      "label": "Lexus LS XF40",
+      "references": [
+        {
+          "title": "File:2013 Lexus LS 460 launch Cannes 01.jpg",
+          "artist": "Lexus_LS_2013_launch_Cannes_01.jpg: Kārlis Dambrāns from Latvia derivative work: Altair78",
+          "source": "https://commons.wikimedia.org/wiki/File:2013_Lexus_LS_460_launch_Cannes_01.jpg",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0"
+        }
+      ]
+    },
+    {
+      "asset": "buick-lacrosse-epsilon-ii",
+      "make": "Buick",
+      "label": "Buick LaCrosse Epsilon II",
+      "references": [
+        {
+          "title": "File:14 Buick LaCrosse (14344035480).jpg",
+          "artist": "Greg Gjerdingen from Willmar, USA",
+          "source": "https://commons.wikimedia.org/wiki/File:14_Buick_LaCrosse_(14344035480).jpg",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0"
+        }
+      ]
+    },
+    {
+      "asset": "chevrolet-malibu-e2xx",
+      "make": "Chevrolet",
+      "label": "Chevrolet Malibu E2XX",
+      "references": [
+        {
+          "title": "File:Chevrolet Malibu XL 3 China 2016-04-10.jpg",
+          "artist": "Navigator84",
+          "source": "https://commons.wikimedia.org/wiki/File:Chevrolet_Malibu_XL_3_China_2016-04-10.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "bmw-e84",
+      "make": "BMW",
+      "label": "BMW X1 E84",
+      "references": [
+        {
+          "title": "File:BMW X1 (E84) China (8).jpg",
+          "artist": "Dinkun Chen",
+          "source": "https://commons.wikimedia.org/wiki/File:BMW_X1_(E84)_China_(8).jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "bmw-g01",
+      "make": "BMW",
+      "label": "BMW X3 G01",
+      "references": [
+        {
+          "title": "File:2018 BMW X3 xDrive30d M Sport Automatic 3.0 Front.jpg",
+          "artist": "Vauxford",
+          "source": "https://commons.wikimedia.org/wiki/File:2018_BMW_X3_xDrive30d_M_Sport_Automatic_3.0_Front.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "bmw-i01",
+      "make": "BMW",
+      "label": "BMW i3 I01",
+      "references": [
+        {
+          "title": "File:BMW i3 (I01) China (4).jpg",
+          "artist": "Dinkun Chen",
+          "source": "https://commons.wikimedia.org/wiki/File:BMW_i3_(I01)_China_(4).jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "mini-cooper-r56",
+      "make": "MINI",
+      "label": "MINI Cooper R56",
+      "references": [
+        {
+          "title": "File:MINI COOPER (R56) China (2).jpg",
+          "artist": "Dinkun Chen",
+          "source": "https://commons.wikimedia.org/wiki/File:MINI_COOPER_(R56)_China_(2).jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "mini-cooper-clubman-r55",
+      "make": "MINI",
+      "label": "MINI Cooper Clubman R55",
+      "references": [
+        {
+          "title": "File:0 Mini Clubman (R55) Cooper 1.jpg",
+          "artist": "Benespit",
+          "source": "https://commons.wikimedia.org/wiki/File:0_Mini_Clubman_(R55)_Cooper_1.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "mini-convertible-r57",
+      "make": "MINI",
+      "label": "MINI Convertible R57",
+      "references": [
+        {
+          "title": "File:2009 Mini Cooper Convertible, front left, 08-25-2023.jpg",
+          "artist": "MercurySable99",
+          "source": "https://commons.wikimedia.org/wiki/File:2009_Mini_Cooper_Convertible,_front_left,_08-25-2023.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "mini-coupe-r58",
+      "make": "MINI",
+      "label": "MINI Coupe R58",
+      "references": [
+        {
+          "title": "File:Mini Coupé 02 China 2018-03-06.jpg",
+          "artist": "Navigator84",
+          "source": "https://commons.wikimedia.org/wiki/File:Mini_Coup%C3%A9_02_China_2018-03-06.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "mini-roadster-r59",
+      "make": "MINI",
+      "label": "MINI Roadster R59",
+      "references": [
+        {
+          "title": "File:Mini Cooper S Roadster (7319334020-cropped).jpg",
+          "artist": "nakhon100",
+          "source": "https://commons.wikimedia.org/wiki/File:Mini_Cooper_S_Roadster_(7319334020-cropped).jpg",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0"
+        }
+      ]
+    },
+    {
+      "asset": "mini-countryman-r60",
+      "make": "MINI",
+      "label": "MINI Countryman R60",
+      "references": [
+        {
+          "title": "File:Mini R60 LCI Countryman Cooper D ALL4 Light White (4).jpg",
+          "artist": "Damian B Oh",
+          "source": "https://commons.wikimedia.org/wiki/File:Mini_R60_LCI_Countryman_Cooper_D_ALL4_Light_White_(4).jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "mini-paceman-r61",
+      "make": "MINI",
+      "label": "MINI Paceman R61",
+      "references": [
+        {
+          "title": "File:MINI R61 Paceman Cooper SD Light White (6) cropped.jpg",
+          "artist": "Damian B Oh",
+          "source": "https://commons.wikimedia.org/wiki/File:MINI_R61_Paceman_Cooper_SD_Light_White_(6)_cropped.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "mercedes-benz-a-class-w176",
+      "make": "Mercedes-Benz",
+      "label": "Mercedes-Benz A-Class W176",
+      "references": [
+        {
+          "title": "File:Mercedes-Benz A 250 Sport (W176) – Frontansicht.jpg",
+          "artist": "Livefields",
+          "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_A_250_Sport_(W176)_%E2%80%93_Frontansicht.jpg",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ]
+    },
+    {
+      "asset": "mercedes-benz-v-class-w447",
+      "make": "Mercedes-Benz",
+      "label": "Mercedes-Benz V-Class W447",
+      "references": [
+        {
+          "title": "File:Mercedes-Benz V-Klasse Avantgarde Lang (V 447) – Frontansicht, 18. Oktober 2015, Düsseldorf.jpg",
+          "artist": "M 93",
+          "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_V-Klasse_Avantgarde_Lang_(V_447)_%E2%80%93_Frontansicht,_18._Oktober_2015,_D%C3%BCsseldorf.jpg",
+          "license": "CC BY-SA 3.0 de",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+        }
+      ]
+    },
+    {
+      "asset": "audi-a4-b9",
+      "make": "Audi",
+      "label": "Audi A4 B9",
+      "references": [
+        {
+          "title": "File:Audi A4 B9.jpg",
+          "artist": "KGC626",
+          "source": "https://commons.wikimedia.org/wiki/File:Audi_A4_B9.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "audi-a5-f5",
+      "make": "Audi",
+      "label": "Audi A5 F5",
+      "references": [
+        {
+          "title": "File:Audi A5 II 2016.jpg",
+          "artist": "Kārlis Dambrāns",
+          "source": "https://commons.wikimedia.org/wiki/File:Audi_A5_II_2016.jpg",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0"
+        }
+      ]
+    },
+    {
+      "asset": "audi-a6-c6",
+      "make": "Audi",
+      "label": "Audi A6 C6",
+      "references": [
+        {
+          "title": "File:Audi A6 C6 Facelift 20090712 front.JPG",
+          "artist": "M 93",
+          "source": "https://commons.wikimedia.org/wiki/File:Audi_A6_C6_Facelift_20090712_front.JPG",
+          "license": "Attribution",
+          "license_url": "https://commons.wikimedia.org/wiki/File:Audi_A6_C6_Facelift_20090712_front.JPG#Licensing"
+        }
+      ]
+    },
+    {
+      "asset": "land-rover-discovery-l462",
+      "make": "Land Rover",
+      "label": "Land Rover Discovery L462",
+      "references": [
+        {
+          "title": "File:Land Rover Discovery (L462) Washington DC Metro Area, USA (1).jpg",
+          "artist": "OWS Photography",
+          "source": "https://commons.wikimedia.org/wiki/File:Land_Rover_Discovery_(L462)_Washington_DC_Metro_Area,_USA_(1).jpg",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "jaguar-xf-x260",
+      "make": "Jaguar",
+      "label": "Jaguar XF X260",
+      "references": [
+        {
+          "title": "File:Jaguar XF (X260) 1999cc diesel registered November 2015.JPG",
+          "artist": "Charles01",
+          "source": "https://commons.wikimedia.org/wiki/File:Jaguar_XF_(X260)_1999cc_diesel_registered_November_2015.JPG",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "lexus-ls-xf50",
+      "make": "Lexus",
+      "label": "Lexus LS XF50",
+      "references": [
+        {
+          "title": "File:Lexus LS 500 VXFA50 F Sport White Nova 01.jpg",
+          "artist": "Ethan Llamas",
+          "source": "https://commons.wikimedia.org/wiki/File:Lexus_LS_500_VXFA50_F_Sport_White_Nova_01.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "lexus-ux-za10",
+      "make": "Lexus",
+      "label": "Lexus UX ZA10",
+      "references": [
+        {
+          "title": "File:Lexus UX 250h 1X7A0837.jpg",
+          "artist": "Alexander-93",
+          "source": "https://commons.wikimedia.org/wiki/File:Lexus_UX_250h_1X7A0837.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "cadillac-cts-alpha",
+      "make": "Cadillac",
+      "label": "Cadillac CTS Alpha",
+      "references": [
+        {
+          "title": "File:CADILLAC CTS THIRD GENERATION China.jpg",
+          "artist": "Dinkun Chen",
+          "source": "https://commons.wikimedia.org/wiki/File:CADILLAC_CTS_THIRD_GENERATION_China.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "cadillac-xts-epsilon-ii",
+      "make": "Cadillac",
+      "label": "Cadillac XTS Epsilon II",
+      "references": [
+        {
+          "title": "File:CADILLAC XTS China (18).jpg",
+          "artist": "Dinkun Chen",
+          "source": "https://commons.wikimedia.org/wiki/File:CADILLAC_XTS_China_(18).jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "cadillac-srx-theta",
+      "make": "Cadillac",
+      "label": "Cadillac SRX Theta",
+      "references": [
+        {
+          "title": "File:CADILLAC SRX SECOND GENERATION China (9).jpg",
+          "artist": "Dinkun Chen",
+          "source": "https://commons.wikimedia.org/wiki/File:CADILLAC_SRX_SECOND_GENERATION_China_(9).jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "cadillac-xt5-c1xx",
+      "make": "Cadillac",
+      "label": "Cadillac XT5 C1XX",
+      "references": [
+        {
+          "title": "File:CADILLAC XT5 China (32).jpg",
+          "artist": "Dinkun Chen",
+          "source": "https://commons.wikimedia.org/wiki/File:CADILLAC_XT5_China_(32).jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "buick-lacrosse-p2xx",
+      "make": "Buick",
+      "label": "Buick LaCrosse P2XX",
+      "references": [
+        {
+          "title": "File:2017 SAIC-GM Buick LaCrosse (front).jpg",
+          "artist": "User3204",
+          "source": "https://commons.wikimedia.org/wiki/File:2017_SAIC-GM_Buick_LaCrosse_(front).jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "buick-regal-epsilon-ii",
+      "make": "Buick",
+      "label": "Buick Regal Epsilon II",
+      "references": [
+        {
+          "title": "File:Buick Regal CN II facelift 01 China 2014-04-14.jpg",
+          "artist": "Navigator84",
+          "source": "https://commons.wikimedia.org/wiki/File:Buick_Regal_CN_II_facelift_01_China_2014-04-14.jpg",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ]
+    },
+    {
+      "asset": "buick-verano-d2xx",
+      "make": "Buick",
+      "label": "Buick Verano D2XX",
+      "references": [
+        {
+          "title": "File:Buick Verano II sedan 3 China 2016-04-16.jpg",
+          "artist": "Navigator84",
+          "source": "https://commons.wikimedia.org/wiki/File:Buick_Verano_II_sedan_3_China_2016-04-16.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "buick-envision-d2xx",
+      "make": "Buick",
+      "label": "Buick Envision D2XX",
+      "references": [
+        {
+          "title": "File:Buick Envision China 2016-04-13.jpg",
+          "artist": "Navigator84",
+          "source": "https://commons.wikimedia.org/wiki/File:Buick_Envision_China_2016-04-13.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "chevrolet-equinox-d2xx",
+      "make": "Chevrolet",
+      "label": "Chevrolet Equinox D2XX",
+      "references": [
+        {
+          "title": "File:Chevrolet Equinox (third generation) 1X7A6226.jpg",
+          "artist": "Alexander Migl",
+          "source": "https://commons.wikimedia.org/wiki/File:Chevrolet_Equinox_(third_generation)_1X7A6226.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "toyota-corolla-e170",
+      "make": "Toyota",
+      "label": "Toyota Corolla E170",
+      "references": [
+        {
+          "title": "File:2014 Toyota Corolla S (1.8, CVT).jpg",
+          "artist": "Mr.choppers",
+          "source": "https://commons.wikimedia.org/wiki/File:2014_Toyota_Corolla_S_(1.8,_CVT).jpg",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ]
+    },
+    {
+      "asset": "toyota-avensis-t270",
+      "make": "Toyota",
+      "label": "Toyota Avensis T270",
+      "references": [
+        {
+          "title": "File:Toyota Avensis Combi (III, Facelift) – Frontansicht, 1. April 2012, Essen.jpg",
+          "artist": "M 93",
+          "source": "https://commons.wikimedia.org/wiki/File:Toyota_Avensis_Combi_(III,_Facelift)_%E2%80%93_Frontansicht,_1._April_2012,_Essen.jpg",
+          "license": "CC BY-SA 3.0 de",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+        }
+      ]
+    },
+    {
+      "asset": "toyota-camry-xv50",
+      "make": "Toyota",
+      "label": "Toyota Camry XV50",
+      "references": [
+        {
+          "title": "File:15-17 Toyota Camry SE.jpg",
+          "artist": "MercurySable99",
+          "source": "https://commons.wikimedia.org/wiki/File:15-17_Toyota_Camry_SE.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "toyota-avalon-xx40",
+      "make": "Toyota",
+      "label": "Toyota Avalon XX40",
+      "references": [
+        {
+          "title": "File:Toyota Avalon XX40.jpg",
+          "artist": "Alexander Migl",
+          "source": "https://commons.wikimedia.org/wiki/File:Toyota_Avalon_XX40.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "toyota-86-zn6",
+      "make": "Toyota",
+      "label": "Toyota 86 ZN6",
+      "references": [
+        {
+          "title": "File:2017 Toyota 86, front left, 07-09-2024.jpg",
+          "artist": "MercurySable99",
+          "source": "https://commons.wikimedia.org/wiki/File:2017_Toyota_86,_front_left,_07-09-2024.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "toyota-prius-xw50",
+      "make": "Toyota",
+      "label": "Toyota Prius XW50",
+      "references": [
+        {
+          "title": "File:15 Toyota Prius (XW50) 1.jpg",
+          "artist": "Benespit",
+          "source": "https://commons.wikimedia.org/wiki/File:15_Toyota_Prius_(XW50)_1.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "toyota-prius-c-nhp10",
+      "make": "Toyota",
+      "label": "Toyota Prius c NHP10",
+      "references": [
+        {
+          "title": "File:2018 Toyota Prius c (NHP10R) hatchback (2018-10-29) 01.jpg",
+          "artist": "EurovisionNim",
+          "source": "https://commons.wikimedia.org/wiki/File:2018_Toyota_Prius_c_(NHP10R)_hatchback_(2018-10-29)_01.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "toyota-prius-v-zvw40",
+      "make": "Toyota",
+      "label": "Toyota Prius v ZVW40",
+      "references": [
+        {
+          "title": "File:17 Toyota Prius v Five.jpg",
+          "artist": "HJUdall",
+          "source": "https://commons.wikimedia.org/wiki/File:17_Toyota_Prius_v_Five.jpg",
+          "license": "CC0",
+          "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      ]
+    },
+    {
+      "asset": "toyota-auris-e180",
+      "make": "Toyota",
+      "label": "Toyota Auris E180",
+      "references": [
+        {
+          "title": "File:Techelsberg Sankt Martin Sportplatz Toyota Auris 28022015 0212.jpg",
+          "artist": "Johann Jaritz",
+          "source": "https://commons.wikimedia.org/wiki/File:Techelsberg_Sankt_Martin_Sportplatz_Toyota_Auris_28022015_0212.jpg",
+          "license": "CC BY-SA 3.0 at",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/at/deed.en"
+        }
+      ]
+    },
+    {
+      "asset": "toyota-yaris-xp130",
+      "make": "Toyota",
+      "label": "Toyota Yaris XP130",
+      "references": [
+        {
+          "title": "File:Toyota Yaris 1.33 Dual VVT-i Comfort (XP130, Facelift) – Frontansicht, 17. August 2014, Düsseldorf.jpg",
+          "artist": "M 93",
+          "source": "https://commons.wikimedia.org/wiki/File:Toyota_Yaris_1.33_Dual_VVT-i_Comfort_(XP130,_Facelift)_%E2%80%93_Frontansicht,_17._August_2014,_D%C3%BCsseldorf.jpg",
+          "license": "CC BY-SA 3.0 de",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+        }
+      ]
+    },
+    {
+      "asset": "toyota-verso-ar20",
+      "make": "Toyota",
+      "label": "Toyota Verso AR20",
+      "references": [
+        {
+          "title": "File:Toyota Verso (Facelift) – Frontansicht, 1. März 2014, Wuppertal.jpg",
+          "artist": "M 93",
+          "source": "https://commons.wikimedia.org/wiki/File:Toyota_Verso_(Facelift)_%E2%80%93_Frontansicht,_1._M%C3%A4rz_2014,_Wuppertal.jpg",
+          "license": "CC BY-SA 3.0 de",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+        }
+      ]
+    },
+    {
+      "asset": "toyota-verso-s-xp120",
+      "make": "Toyota",
+      "label": "Toyota Verso-S XP120",
+      "references": [
+        {
+          "title": "File:Toyota Verso-S 1.33 VVT-i Life – Frontansicht (1), 31. März 2011, Mettmann.jpg",
+          "artist": "M 93",
+          "source": "https://commons.wikimedia.org/wiki/File:Toyota_Verso-S_1.33_VVT-i_Life_%E2%80%93_Frontansicht_(1),_31._M%C3%A4rz_2011,_Mettmann.jpg",
+          "license": "Attribution",
+          "license_url": "https://commons.wikimedia.org/wiki/File:Toyota_Verso-S_1.33_VVT-i_Life_%E2%80%93_Frontansicht_(1),_31._M%C3%A4rz_2011,_Mettmann.jpg#Licensing"
+        }
+      ]
+    },
+    {
+      "asset": "toyota-highlander-xu50",
+      "make": "Toyota",
+      "label": "Toyota Highlander XU50",
+      "references": [
+        {
+          "title": "File:Toyota Highlander XU50.jpg",
+          "artist": "Bull-Doser",
+          "source": "https://commons.wikimedia.org/wiki/File:Toyota_Highlander_XU50.jpg",
+          "license": "Public domain",
+          "license_url": "https://commons.wikimedia.org/wiki/File:Toyota_Highlander_XU50.jpg#Licensing"
+        }
+      ]
+    },
+    {
+      "asset": "toyota-rav4-xa40",
+      "make": "Toyota",
+      "label": "Toyota RAV4 XA40",
+      "references": [
+        {
+          "title": "File:2016 Toyota RAV4 XLE AWD, front left, 11-15-2022.jpg",
+          "artist": "MercurySable99",
+          "source": "https://commons.wikimedia.org/wiki/File:2016_Toyota_RAV4_XLE_AWD,_front_left,_11-15-2022.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "toyota-c-hr-ax10",
+      "make": "Toyota",
+      "label": "Toyota C-HR AX10",
+      "references": [
+        {
+          "title": "File:TOYOTA C-HR China (23).jpg",
+          "artist": "Dinkun Chen",
+          "source": "https://commons.wikimedia.org/wiki/File:TOYOTA_C-HR_China_(23).jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "toyota-sequoia-xk60",
+      "make": "Toyota",
+      "label": "Toyota Sequoia XK60",
+      "references": [
+        {
+          "title": "File:TOYOTA SEQUOIA (XK60) China.jpg",
+          "artist": "Dinkun Chen",
+          "source": "https://commons.wikimedia.org/wiki/File:TOYOTA_SEQUOIA_(XK60)_China.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "toyota-4runner-n280",
+      "make": "Toyota",
+      "label": "Toyota 4Runner N280",
+      "references": [
+        {
+          "title": "File:2014 Toyota 4Runner Limited 4.0L front 4.20.19.jpg",
+          "artist": "Kevauto",
+          "source": "https://commons.wikimedia.org/wiki/File:2014_Toyota_4Runner_Limited_4.0L_front_4.20.19.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "toyota-land-cruiser-j200",
+      "make": "Toyota",
+      "label": "Toyota Land Cruiser J200",
+      "references": [
+        {
+          "title": "File:Toyota Land Cruiser 200 4x4 VXR 2016 (3).jpg",
+          "artist": "Captainmorlypogi1959",
+          "source": "https://commons.wikimedia.org/wiki/File:Toyota_Land_Cruiser_200_4x4_VXR_2016_(3).jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "toyota-land-cruiser-prado-j150",
+      "make": "Toyota",
+      "label": "Toyota Land Cruiser Prado J150",
+      "references": [
+        {
+          "title": "File:Toyota Land Cruiser Prado J150 facelift China 2014-04-24.jpg",
+          "artist": "Navigator84",
+          "source": "https://commons.wikimedia.org/wiki/File:Toyota_Land_Cruiser_Prado_J150_facelift_China_2014-04-24.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "toyota-tacoma-n220",
+      "make": "Toyota",
+      "label": "Toyota Tacoma N220",
+      "references": [
+        {
+          "title": "File:Toyota Tacoma V6 TRD Sport Crew Cab 2013 (15557471928).jpg",
+          "artist": "order_242 from Chile",
+          "source": "https://commons.wikimedia.org/wiki/File:Toyota_Tacoma_V6_TRD_Sport_Crew_Cab_2013_(15557471928).jpg",
+          "license": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
+    },
+    {
+      "asset": "toyota-tacoma-n300",
+      "make": "Toyota",
+      "label": "Toyota Tacoma N300",
+      "references": [
+        {
+          "title": "File:'16 Toyota Tacoma Crew Cab.jpg",
+          "artist": "Bull-Doser",
+          "source": "https://commons.wikimedia.org/wiki/File:%2716_Toyota_Tacoma_Crew_Cab.jpg",
+          "license": "Public domain",
+          "license_url": "https://commons.wikimedia.org/wiki/File:%2716_Toyota_Tacoma_Crew_Cab.jpg#Licensing"
+        }
+      ]
+    },
+    {
+      "asset": "toyota-tundra-xk50",
+      "make": "Toyota",
+      "label": "Toyota Tundra XK50",
+      "references": [
+        {
+          "title": "File:2014 Toyota Tundra 5.7 V8.jpg",
+          "artist": "Rutger van der Maar",
+          "source": "https://commons.wikimedia.org/wiki/File:2014_Toyota_Tundra_5.7_V8.jpg",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0"
+        }
+      ]
+    },
+    {
+      "asset": "toyota-sienna-xl30",
+      "make": "Toyota",
+      "label": "Toyota Sienna XL30",
+      "references": [
+        {
+          "title": "File:0 Toyota Sienna (XL30) 1.jpg",
+          "artist": "Benespit",
+          "source": "https://commons.wikimedia.org/wiki/File:0_Toyota_Sienna_(XL30)_1.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "toyota-alphard-ah30",
+      "make": "Toyota",
+      "label": "Toyota Alphard AH30",
+      "references": [
+        {
+          "title": "File:TOYOTA ALPHARD HYBRID (AH30) China (9).jpg",
+          "artist": "Dinkun Chen",
+          "source": "https://commons.wikimedia.org/wiki/File:TOYOTA_ALPHARD_HYBRID_(AH30)_China_(9).jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     }
   ]
 }

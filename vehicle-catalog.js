@@ -190,15 +190,42 @@ window.DASHREV_VEHICLES = {
       "name": "Audi",
       "models": [
         {
-          "name": "A3",
+          "name": "A1",
           "sourceNames": [
-            "Audi / A3"
+            "Roadtop"
           ],
           "catalogYears": [
             2018,
             2017,
             2016,
             2015,
+            2014,
+            2013,
+            2012
+          ],
+          "carplayYears": [
+            2018,
+            2017,
+            2016,
+            2015,
+            2014,
+            2013,
+            2012
+          ]
+        },
+        {
+          "name": "A3",
+          "sourceNames": [
+            "Audi / A3"
+          ],
+          "catalogYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014,
+            2013,
             2008,
             2007,
             2006,
@@ -206,10 +233,13 @@ window.DASHREV_VEHICLES = {
             2004
           ],
           "carplayYears": [
+            2019,
             2018,
             2017,
             2016,
-            2015
+            2015,
+            2014,
+            2013
           ]
         },
         {
@@ -218,10 +248,19 @@ window.DASHREV_VEHICLES = {
             "Audi / A4"
           ],
           "catalogYears": [
+            2021,
+            2020,
+            2019,
+            2018,
+            2017,
             2016,
             2015,
             2014,
             2013,
+            2012,
+            2011,
+            2010,
+            2009,
             2008,
             2007,
             2006,
@@ -229,10 +268,19 @@ window.DASHREV_VEHICLES = {
             2004
           ],
           "carplayYears": [
+            2021,
+            2020,
+            2019,
+            2018,
+            2017,
             2016,
             2015,
             2014,
-            2013
+            2013,
+            2012,
+            2011,
+            2010,
+            2009
           ]
         },
         {
@@ -241,10 +289,19 @@ window.DASHREV_VEHICLES = {
             "Audi / A5"
           ],
           "catalogYears": [
+            2021,
+            2020,
+            2019,
+            2018,
+            2017,
             2016,
             2015,
             2014,
             2013,
+            2012,
+            2011,
+            2010,
+            2009,
             2008,
             2007,
             2006,
@@ -252,10 +309,20 @@ window.DASHREV_VEHICLES = {
             2004
           ],
           "carplayYears": [
+            2021,
+            2020,
+            2019,
+            2018,
+            2017,
             2016,
             2015,
             2014,
-            2013
+            2013,
+            2012,
+            2011,
+            2010,
+            2009,
+            2008
           ]
         },
         {
@@ -264,12 +331,16 @@ window.DASHREV_VEHICLES = {
             "Audi / A6"
           ],
           "catalogYears": [
+            2018,
             2017,
             2016,
             2015,
             2014,
             2013,
             2012,
+            2011,
+            2010,
+            2009,
             2008,
             2007,
             2006,
@@ -277,12 +348,16 @@ window.DASHREV_VEHICLES = {
             2004
           ],
           "carplayYears": [
+            2018,
             2017,
             2016,
             2015,
             2014,
             2013,
-            2012
+            2012,
+            2011,
+            2010,
+            2009
           ]
         },
         {
@@ -291,20 +366,26 @@ window.DASHREV_VEHICLES = {
             "Audi / A7"
           ],
           "catalogYears": [
+            2018,
             2017,
             2016,
             2015,
             2014,
             2013,
-            2012
+            2012,
+            2011,
+            2010
           ],
           "carplayYears": [
+            2018,
             2017,
             2016,
             2015,
             2014,
             2013,
-            2012
+            2012,
+            2011,
+            2010
           ]
         },
         {
@@ -332,6 +413,22 @@ window.DASHREV_VEHICLES = {
           ]
         },
         {
+          "name": "Q2",
+          "sourceNames": [
+            "Roadtop"
+          ],
+          "catalogYears": [
+            2018,
+            2017,
+            2016
+          ],
+          "carplayYears": [
+            2018,
+            2017,
+            2016
+          ]
+        },
+        {
           "name": "Q3",
           "sourceNames": [
             "Audi / Q3"
@@ -340,13 +437,17 @@ window.DASHREV_VEHICLES = {
             2018,
             2017,
             2016,
-            2015
+            2015,
+            2014,
+            2013
           ],
           "carplayYears": [
             2018,
             2017,
             2016,
-            2015
+            2015,
+            2014,
+            2013
           ]
         },
         {
@@ -355,18 +456,32 @@ window.DASHREV_VEHICLES = {
             "Audi / Q5"
           ],
           "catalogYears": [
+            2020,
+            2019,
+            2018,
             2017,
             2016,
             2015,
             2014,
-            2013
+            2013,
+            2012,
+            2011,
+            2010,
+            2009
           ],
           "carplayYears": [
+            2020,
+            2019,
+            2018,
             2017,
             2016,
             2015,
             2014,
-            2013
+            2013,
+            2012,
+            2011,
+            2010,
+            2009
           ]
         },
         {
@@ -375,16 +490,28 @@ window.DASHREV_VEHICLES = {
             "Audi / Q7"
           ],
           "catalogYears": [
+            2019,
+            2018,
+            2017,
+            2016,
             2015,
             2014,
             2013,
-            2012
+            2012,
+            2011,
+            2010
           ],
           "carplayYears": [
+            2019,
+            2018,
+            2017,
+            2016,
             2015,
             2014,
             2013,
-            2012
+            2012,
+            2011,
+            2010
           ]
         },
         {
@@ -433,16 +560,20 @@ window.DASHREV_VEHICLES = {
             "Audi / S3"
           ],
           "catalogYears": [
+            2019,
             2018,
             2017,
             2016,
-            2015
+            2015,
+            2014
           ],
           "carplayYears": [
+            2019,
             2018,
             2017,
             2016,
-            2015
+            2015,
+            2014
           ]
         },
         {
@@ -581,11 +712,14 @@ window.DASHREV_VEHICLES = {
       "name": "BMW",
       "models": [
         {
-          "name": "3 Series",
+          "name": "1 Series",
           "sourceNames": [
-            "BMW / 3-series"
+            "Roadtop"
           ],
           "catalogYears": [
+            2019,
+            2018,
+            2017,
             2016,
             2015,
             2014,
@@ -595,14 +729,94 @@ window.DASHREV_VEHICLES = {
             2010,
             2009,
             2008,
-            2007
+            2007,
+            2006,
+            2005,
+            2004
           ],
           "carplayYears": [
+            2019,
+            2018,
+            2017,
             2016,
             2015,
             2014,
             2013,
-            2012
+            2012,
+            2011,
+            2010,
+            2009,
+            2008,
+            2007,
+            2006,
+            2005,
+            2004
+          ]
+        },
+        {
+          "name": "2 Series",
+          "sourceNames": [
+            "Roadtop"
+          ],
+          "catalogYears": [
+            2020,
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014
+          ],
+          "carplayYears": [
+            2020,
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014
+          ]
+        },
+        {
+          "name": "3 Series",
+          "sourceNames": [
+            "BMW / 3-series"
+          ],
+          "catalogYears": [
+            2020,
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014,
+            2013,
+            2012,
+            2011,
+            2010,
+            2009,
+            2008,
+            2007,
+            2006,
+            2005
+          ],
+          "carplayYears": [
+            2020,
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014,
+            2013,
+            2012,
+            2011,
+            2010,
+            2009,
+            2008,
+            2007,
+            2006,
+            2005
           ]
         },
         {
@@ -611,6 +825,10 @@ window.DASHREV_VEHICLES = {
             "BMW / 4-series"
           ],
           "catalogYears": [
+            2020,
+            2019,
+            2018,
+            2017,
             2016,
             2015,
             2014,
@@ -618,6 +836,10 @@ window.DASHREV_VEHICLES = {
             2012
           ],
           "carplayYears": [
+            2020,
+            2019,
+            2018,
+            2017,
             2016,
             2015,
             2014,
@@ -631,18 +853,40 @@ window.DASHREV_VEHICLES = {
             "BMW / 5-Series"
           ],
           "catalogYears": [
+            2020,
+            2019,
+            2018,
+            2017,
             2016,
             2015,
             2014,
             2013,
-            2012
+            2012,
+            2011,
+            2010,
+            2009,
+            2008,
+            2007,
+            2006,
+            2005
           ],
           "carplayYears": [
+            2020,
+            2019,
+            2018,
+            2017,
             2016,
             2015,
             2014,
             2013,
-            2012
+            2012,
+            2011,
+            2010,
+            2009,
+            2008,
+            2007,
+            2006,
+            2005
           ]
         },
         {
@@ -651,12 +895,82 @@ window.DASHREV_VEHICLES = {
             "BMW / 6-Series"
           ],
           "catalogYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014,
+            2013,
+            2012
+          ],
+          "carplayYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014,
+            2013,
+            2012
+          ]
+        },
+        {
+          "name": "7 Series",
+          "sourceNames": [
+            "Roadtop"
+          ],
+          "catalogYears": [
+            2020,
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014,
+            2013,
+            2012,
+            2011,
+            2010,
+            2009,
+            2008
+          ],
+          "carplayYears": [
+            2020,
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014,
+            2013,
+            2012,
+            2011,
+            2010,
+            2009,
+            2008
+          ]
+        },
+        {
+          "name": "i3",
+          "sourceNames": [
+            "Roadtop"
+          ],
+          "catalogYears": [
+            2020,
+            2019,
+            2018,
+            2017,
             2016,
             2015,
             2014,
             2013
           ],
           "carplayYears": [
+            2020,
+            2019,
+            2018,
+            2017,
             2016,
             2015,
             2014,
@@ -669,12 +983,18 @@ window.DASHREV_VEHICLES = {
             "BMW / i8"
           ],
           "catalogYears": [
+            2020,
+            2019,
+            2018,
             2017,
             2016,
             2015,
             2014
           ],
           "carplayYears": [
+            2020,
+            2019,
+            2018,
             2017,
             2016,
             2015,
@@ -687,14 +1007,32 @@ window.DASHREV_VEHICLES = {
             "BMW / X1"
           ],
           "catalogYears": [
+            2020,
+            2019,
             2018,
             2017,
-            2016
+            2016,
+            2015,
+            2014,
+            2013,
+            2012,
+            2011,
+            2010,
+            2009
           ],
           "carplayYears": [
+            2020,
+            2019,
             2018,
             2017,
-            2016
+            2016,
+            2015,
+            2014,
+            2013,
+            2012,
+            2011,
+            2010,
+            2009
           ]
         },
         {
@@ -703,6 +1041,10 @@ window.DASHREV_VEHICLES = {
             "BMW / X3"
           ],
           "catalogYears": [
+            2020,
+            2019,
+            2018,
+            2017,
             2016,
             2015,
             2014,
@@ -711,6 +1053,10 @@ window.DASHREV_VEHICLES = {
             2011
           ],
           "carplayYears": [
+            2020,
+            2019,
+            2018,
+            2017,
             2016,
             2015,
             2014,
@@ -725,11 +1071,15 @@ window.DASHREV_VEHICLES = {
             "BMW / X4"
           ],
           "catalogYears": [
+            2018,
+            2017,
             2016,
             2015,
             2014
           ],
           "carplayYears": [
+            2018,
+            2017,
             2016,
             2015,
             2014
@@ -741,6 +1091,8 @@ window.DASHREV_VEHICLES = {
             "BMW / X5"
           ],
           "catalogYears": [
+            2018,
+            2017,
             2016,
             2015,
             2014,
@@ -749,6 +1101,8 @@ window.DASHREV_VEHICLES = {
             2011,
             2010,
             2009,
+            2008,
+            2007,
             2006,
             2005,
             2004,
@@ -758,6 +1112,8 @@ window.DASHREV_VEHICLES = {
             2000
           ],
           "carplayYears": [
+            2018,
+            2017,
             2016,
             2015,
             2014,
@@ -765,13 +1121,49 @@ window.DASHREV_VEHICLES = {
             2012,
             2011,
             2010,
-            2009
+            2009,
+            2008,
+            2007
           ]
         },
         {
           "name": "X6",
           "sourceNames": [
             "BMW / X6"
+          ],
+          "catalogYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014,
+            2013,
+            2012,
+            2011,
+            2010,
+            2009,
+            2008
+          ],
+          "carplayYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014,
+            2013,
+            2012,
+            2011,
+            2010,
+            2009,
+            2008
+          ]
+        },
+        {
+          "name": "Z4",
+          "sourceNames": [
+            "Roadtop"
           ],
           "catalogYears": [
             2016,
@@ -797,6 +1189,97 @@ window.DASHREV_VEHICLES = {
       ]
     },
     {
+      "name": "Buick",
+      "models": [
+        {
+          "name": "Envision",
+          "sourceNames": [
+            "Roadtop"
+          ],
+          "catalogYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014
+          ],
+          "carplayYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014
+          ]
+        },
+        {
+          "name": "LaCrosse",
+          "sourceNames": [
+            "Roadtop"
+          ],
+          "catalogYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014,
+            2013
+          ],
+          "carplayYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014,
+            2013
+          ]
+        },
+        {
+          "name": "Regal",
+          "sourceNames": [
+            "Roadtop"
+          ],
+          "catalogYears": [
+            2017,
+            2016,
+            2015,
+            2014,
+            2013
+          ],
+          "carplayYears": [
+            2017,
+            2016,
+            2015,
+            2014,
+            2013
+          ]
+        },
+        {
+          "name": "Verano",
+          "sourceNames": [
+            "Roadtop"
+          ],
+          "catalogYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015
+          ],
+          "carplayYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015
+          ]
+        }
+      ]
+    },
+    {
       "name": "Cadillac",
       "models": [
         {
@@ -805,14 +1288,129 @@ window.DASHREV_VEHICLES = {
             "Cadillac / ATS"
           ],
           "catalogYears": [
+            2017,
             2016,
             2015,
             2014
           ],
           "carplayYears": [
+            2017,
             2016,
             2015,
             2014
+          ]
+        },
+        {
+          "name": "CTS",
+          "sourceNames": [
+            "Roadtop"
+          ],
+          "catalogYears": [
+            2017,
+            2016,
+            2015,
+            2014
+          ],
+          "carplayYears": [
+            2017,
+            2016,
+            2015,
+            2014
+          ]
+        },
+        {
+          "name": "SRX",
+          "sourceNames": [
+            "Roadtop"
+          ],
+          "catalogYears": [
+            2016,
+            2015,
+            2014,
+            2013
+          ],
+          "carplayYears": [
+            2016,
+            2015,
+            2014,
+            2013
+          ]
+        },
+        {
+          "name": "XT5",
+          "sourceNames": [
+            "Roadtop"
+          ],
+          "catalogYears": [
+            2019,
+            2018,
+            2017,
+            2016
+          ],
+          "carplayYears": [
+            2019,
+            2018,
+            2017,
+            2016
+          ]
+        },
+        {
+          "name": "XTS",
+          "sourceNames": [
+            "Roadtop"
+          ],
+          "catalogYears": [
+            2017,
+            2016,
+            2015,
+            2014,
+            2013
+          ],
+          "carplayYears": [
+            2017,
+            2016,
+            2015,
+            2014,
+            2013
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chevrolet",
+      "models": [
+        {
+          "name": "Equinox",
+          "sourceNames": [
+            "Roadtop"
+          ],
+          "catalogYears": [
+            2019,
+            2018,
+            2017
+          ],
+          "carplayYears": [
+            2019,
+            2018,
+            2017
+          ]
+        },
+        {
+          "name": "Malibu",
+          "sourceNames": [
+            "Roadtop"
+          ],
+          "catalogYears": [
+            2019,
+            2018,
+            2017,
+            2016
+          ],
+          "carplayYears": [
+            2019,
+            2018,
+            2017,
+            2016
           ]
         }
       ]
@@ -1184,16 +1782,20 @@ window.DASHREV_VEHICLES = {
             "Jaguar / F-Type"
           ],
           "catalogYears": [
+            2018,
             2017,
             2016,
             2015,
-            2014
+            2014,
+            2013
           ],
           "carplayYears": [
+            2018,
             2017,
             2016,
             2015,
-            2014
+            2014,
+            2013
           ]
         },
         {
@@ -1204,12 +1806,14 @@ window.DASHREV_VEHICLES = {
           "catalogYears": [
             2018,
             2017,
-            2016
+            2016,
+            2015
           ],
           "carplayYears": [
             2018,
             2017,
-            2016
+            2016,
+            2015
           ]
         },
         {
@@ -1218,12 +1822,18 @@ window.DASHREV_VEHICLES = {
             "Jaguar / XF"
           ],
           "catalogYears": [
+            2018,
+            2017,
+            2016,
             2015,
             2014,
             2013,
             2012
           ],
           "carplayYears": [
+            2018,
+            2017,
+            2016,
             2015,
             2014,
             2013,
@@ -1294,6 +1904,20 @@ window.DASHREV_VEHICLES = {
       "name": "Land Rover",
       "models": [
         {
+          "name": "Discovery",
+          "sourceNames": [
+            "Roadtop"
+          ],
+          "catalogYears": [
+            2018,
+            2017
+          ],
+          "carplayYears": [
+            2018,
+            2017
+          ]
+        },
+        {
           "name": "Discovery Sport",
           "sourceNames": [
             "Land Rover / Discovery Sport"
@@ -1355,6 +1979,7 @@ window.DASHREV_VEHICLES = {
             "Land Rover / Evoque"
           ],
           "catalogYears": [
+            2018,
             2017,
             2016,
             2015,
@@ -1363,6 +1988,7 @@ window.DASHREV_VEHICLES = {
             2012
           ],
           "carplayYears": [
+            2018,
             2017,
             2016,
             2015,
@@ -1377,6 +2003,8 @@ window.DASHREV_VEHICLES = {
             "Range Rover / Sport"
           ],
           "catalogYears": [
+            2018,
+            2017,
             2016,
             2015,
             2014,
@@ -1384,6 +2012,8 @@ window.DASHREV_VEHICLES = {
             2012
           ],
           "carplayYears": [
+            2018,
+            2017,
             2016,
             2015,
             2014,
@@ -1397,14 +2027,22 @@ window.DASHREV_VEHICLES = {
             "Range Rover / Vogue"
           ],
           "catalogYears": [
+            2018,
+            2017,
             2016,
             2015,
-            2014
+            2014,
+            2013,
+            2012
           ],
           "carplayYears": [
+            2018,
+            2017,
             2016,
             2015,
-            2014
+            2014,
+            2013,
+            2012
           ]
         }
       ]
@@ -1413,15 +2051,37 @@ window.DASHREV_VEHICLES = {
       "name": "Lexus",
       "models": [
         {
+          "name": "CT",
+          "sourceNames": [
+            "Roadtop"
+          ],
+          "catalogYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015
+          ],
+          "carplayYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015
+          ]
+        },
+        {
           "name": "ES",
           "sourceNames": [
             "Lexus / ES"
           ],
           "catalogYears": [
+            2019,
             2018,
             2017,
             2016,
             2015,
+            2014,
             2012,
             2011,
             2010,
@@ -1433,10 +2093,12 @@ window.DASHREV_VEHICLES = {
             2004
           ],
           "carplayYears": [
+            2019,
             2018,
             2017,
             2016,
-            2015
+            2015,
+            2014
           ]
         },
         {
@@ -1445,6 +2107,9 @@ window.DASHREV_VEHICLES = {
             "Lexus / GS"
           ],
           "catalogYears": [
+            2019,
+            2018,
+            2017,
             2016,
             2015,
             2014,
@@ -1457,6 +2122,9 @@ window.DASHREV_VEHICLES = {
             2006
           ],
           "carplayYears": [
+            2019,
+            2018,
+            2017,
             2016,
             2015,
             2014,
@@ -1487,6 +2155,9 @@ window.DASHREV_VEHICLES = {
             2019,
             2018,
             2017,
+            2016,
+            2015,
+            2014,
             2013,
             2012,
             2011,
@@ -1495,6 +2166,25 @@ window.DASHREV_VEHICLES = {
             2008,
             2007,
             2006
+          ],
+          "carplayYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014
+          ]
+        },
+        {
+          "name": "LC",
+          "sourceNames": [
+            "Roadtop"
+          ],
+          "catalogYears": [
+            2019,
+            2018,
+            2017
           ],
           "carplayYears": [
             2019,
@@ -1508,13 +2198,26 @@ window.DASHREV_VEHICLES = {
             "Lexus / LS"
           ],
           "catalogYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014,
             2011,
             2010,
             2009,
             2008,
             2007
           ],
-          "carplayYears": []
+          "carplayYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014
+          ]
         },
         {
           "name": "LX",
@@ -1527,7 +2230,9 @@ window.DASHREV_VEHICLES = {
             2019,
             2018,
             2017,
-            2016
+            2016,
+            2015,
+            2014
           ],
           "carplayYears": [
             2021,
@@ -1535,7 +2240,9 @@ window.DASHREV_VEHICLES = {
             2019,
             2018,
             2017,
-            2016
+            2016,
+            2015,
+            2014
           ]
         },
         {
@@ -1544,14 +2251,20 @@ window.DASHREV_VEHICLES = {
             "Lexus / NX"
           ],
           "catalogYears": [
+            2019,
+            2018,
             2017,
             2016,
-            2015
+            2015,
+            2014
           ],
           "carplayYears": [
+            2019,
+            2018,
             2017,
             2016,
-            2015
+            2015,
+            2014
           ]
         },
         {
@@ -1560,14 +2273,20 @@ window.DASHREV_VEHICLES = {
             "Lexus / RC"
           ],
           "catalogYears": [
+            2019,
+            2018,
             2017,
             2016,
-            2015
+            2015,
+            2014
           ],
           "carplayYears": [
+            2019,
+            2018,
             2017,
             2016,
-            2015
+            2015,
+            2014
           ]
         },
         {
@@ -1611,6 +2330,20 @@ window.DASHREV_VEHICLES = {
             2005
           ],
           "carplayYears": []
+        },
+        {
+          "name": "UX",
+          "sourceNames": [
+            "Roadtop"
+          ],
+          "catalogYears": [
+            2019,
+            2018
+          ],
+          "carplayYears": [
+            2019,
+            2018
+          ]
         }
       ]
     },
@@ -1792,14 +2525,28 @@ window.DASHREV_VEHICLES = {
             2022,
             2021,
             2020,
-            2019
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014,
+            2013,
+            2012
           ],
           "carplayYears": [
             2023,
             2022,
             2021,
             2020,
-            2019
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014,
+            2013,
+            2012
           ]
         },
         {
@@ -1880,12 +2627,22 @@ window.DASHREV_VEHICLES = {
             "Mercedes / B-Class"
           ],
           "catalogYears": [
+            2018,
+            2017,
+            2016,
+            2015,
             2014,
-            2013
+            2013,
+            2012
           ],
           "carplayYears": [
+            2018,
+            2017,
+            2016,
+            2015,
             2014,
-            2013
+            2013,
+            2012
           ]
         },
         {
@@ -1905,7 +2662,11 @@ window.DASHREV_VEHICLES = {
             2015,
             2014,
             2013,
-            2012
+            2012,
+            2011,
+            2010,
+            2009,
+            2008
           ],
           "carplayYears": [
             2023,
@@ -1919,7 +2680,11 @@ window.DASHREV_VEHICLES = {
             2015,
             2014,
             2013,
-            2012
+            2012,
+            2011,
+            2010,
+            2009,
+            2008
           ]
         },
         {
@@ -1933,10 +2698,12 @@ window.DASHREV_VEHICLES = {
             2021,
             2020,
             2019,
+            2018,
             2017,
             2016,
             2015,
-            2014
+            2014,
+            2013
           ],
           "carplayYears": [
             2023,
@@ -1944,10 +2711,12 @@ window.DASHREV_VEHICLES = {
             2021,
             2020,
             2019,
+            2018,
             2017,
             2016,
             2015,
-            2014
+            2014,
+            2013
           ]
         },
         {
@@ -1961,9 +2730,14 @@ window.DASHREV_VEHICLES = {
             2021,
             2020,
             2019,
+            2018,
+            2017,
+            2016,
+            2015,
             2014,
             2013,
-            2012
+            2012,
+            2011
           ],
           "carplayYears": [
             2023,
@@ -1971,9 +2745,14 @@ window.DASHREV_VEHICLES = {
             2021,
             2020,
             2019,
+            2018,
+            2017,
+            2016,
+            2015,
             2014,
             2013,
-            2012
+            2012,
+            2011
           ]
         },
         {
@@ -2007,7 +2786,10 @@ window.DASHREV_VEHICLES = {
             2015,
             2014,
             2013,
-            2012
+            2012,
+            2011,
+            2010,
+            2009
           ],
           "carplayYears": [
             2023,
@@ -2017,7 +2799,36 @@ window.DASHREV_VEHICLES = {
             2015,
             2014,
             2013,
-            2012
+            2012,
+            2011,
+            2010,
+            2009
+          ]
+        },
+        {
+          "name": "E-Class Coupe",
+          "sourceNames": [
+            "Roadtop"
+          ],
+          "catalogYears": [
+            2017,
+            2016,
+            2015,
+            2014,
+            2013,
+            2012,
+            2011,
+            2010
+          ],
+          "carplayYears": [
+            2017,
+            2016,
+            2015,
+            2014,
+            2013,
+            2012,
+            2011,
+            2010
           ]
         },
         {
@@ -2026,16 +2837,22 @@ window.DASHREV_VEHICLES = {
             "Mercedes / G-Class"
           ],
           "catalogYears": [
+            2018,
+            2017,
             2016,
             2015,
             2014,
-            2013
+            2013,
+            2012
           ],
           "carplayYears": [
+            2018,
+            2017,
             2016,
             2015,
             2014,
-            2013
+            2013,
+            2012
           ]
         },
         {
@@ -2068,20 +2885,26 @@ window.DASHREV_VEHICLES = {
             2022,
             2021,
             2020,
+            2019,
+            2018,
             2017,
             2016,
             2015,
-            2014
+            2014,
+            2013
           ],
           "carplayYears": [
             2023,
             2022,
             2021,
             2020,
+            2019,
+            2018,
             2017,
             2016,
             2015,
-            2014
+            2014,
+            2013
           ]
         },
         {
@@ -2112,14 +2935,22 @@ window.DASHREV_VEHICLES = {
             2022,
             2021,
             2020,
-            2019
+            2019,
+            2018,
+            2017,
+            2016,
+            2015
           ],
           "carplayYears": [
             2023,
             2022,
             2021,
             2020,
-            2019
+            2019,
+            2018,
+            2017,
+            2016,
+            2015
           ]
         },
         {
@@ -2135,7 +2966,8 @@ window.DASHREV_VEHICLES = {
             2019,
             2018,
             2017,
-            2016
+            2016,
+            2015
           ],
           "carplayYears": [
             2023,
@@ -2145,7 +2977,8 @@ window.DASHREV_VEHICLES = {
             2019,
             2018,
             2017,
-            2016
+            2016,
+            2015
           ]
         },
         {
@@ -2156,12 +2989,20 @@ window.DASHREV_VEHICLES = {
           "catalogYears": [
             2015,
             2014,
-            2013
+            2013,
+            2012,
+            2011,
+            2010,
+            2009
           ],
           "carplayYears": [
             2015,
             2014,
-            2013
+            2013,
+            2012,
+            2011,
+            2010,
+            2009
           ]
         },
         {
@@ -2217,6 +3058,7 @@ window.DASHREV_VEHICLES = {
             "Mercedes / S-class"
           ],
           "catalogYears": [
+            2018,
             2017,
             2016,
             2015,
@@ -2230,6 +3072,7 @@ window.DASHREV_VEHICLES = {
             2007
           ],
           "carplayYears": [
+            2018,
             2017,
             2016,
             2015,
@@ -2282,14 +3125,38 @@ window.DASHREV_VEHICLES = {
             2015,
             2014,
             2013,
-            2012
+            2012,
+            2011
           ],
           "carplayYears": [
             2016,
             2015,
             2014,
             2013,
-            2012
+            2012,
+            2011
+          ]
+        },
+        {
+          "name": "V-Class",
+          "sourceNames": [
+            "Roadtop"
+          ],
+          "catalogYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014
+          ],
+          "carplayYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014
           ]
         }
       ]
@@ -2304,11 +3171,25 @@ window.DASHREV_VEHICLES = {
           ],
           "catalogYears": [
             2018,
-            2017
+            2017,
+            2015,
+            2014,
+            2013,
+            2012,
+            2011,
+            2010,
+            2009
           ],
           "carplayYears": [
             2018,
-            2017
+            2017,
+            2015,
+            2014,
+            2013,
+            2012,
+            2011,
+            2010,
+            2009
           ]
         },
         {
@@ -2317,14 +3198,40 @@ window.DASHREV_VEHICLES = {
             "Mini / Cooper"
           ],
           "catalogYears": [
+            2023,
+            2022,
+            2021,
+            2020,
+            2019,
+            2018,
+            2017,
             2016,
             2015,
-            2014
+            2014,
+            2013,
+            2012,
+            2011,
+            2010,
+            2009,
+            2008
           ],
           "carplayYears": [
+            2023,
+            2022,
+            2021,
+            2020,
+            2019,
+            2018,
+            2017,
             2016,
             2015,
-            2014
+            2014,
+            2013,
+            2012,
+            2011,
+            2010,
+            2009,
+            2008
           ]
         },
         {
@@ -2333,16 +3240,38 @@ window.DASHREV_VEHICLES = {
             "Mini / Cooper Clubman"
           ],
           "catalogYears": [
+            2023,
+            2022,
+            2021,
             2020,
             2019,
             2018,
-            2017
+            2017,
+            2016,
+            2014,
+            2013,
+            2012,
+            2011,
+            2010,
+            2009,
+            2008
           ],
           "carplayYears": [
+            2023,
+            2022,
+            2021,
             2020,
             2019,
             2018,
-            2017
+            2017,
+            2016,
+            2014,
+            2013,
+            2012,
+            2011,
+            2010,
+            2009,
+            2008
           ]
         },
         {
@@ -2351,12 +3280,104 @@ window.DASHREV_VEHICLES = {
             "Mini / Cooper Hardtop"
           ],
           "catalogYears": [
+            2023,
+            2022,
+            2021,
+            2020,
+            2019,
             2018,
-            2017
+            2017,
+            2016,
+            2015,
+            2014
           ],
           "carplayYears": [
+            2023,
+            2022,
+            2021,
+            2020,
+            2019,
             2018,
-            2017
+            2017,
+            2016,
+            2015,
+            2014
+          ]
+        },
+        {
+          "name": "Countryman",
+          "sourceNames": [
+            "Roadtop"
+          ],
+          "catalogYears": [
+            2016,
+            2015,
+            2014,
+            2013,
+            2012,
+            2011
+          ],
+          "carplayYears": [
+            2016,
+            2015,
+            2014,
+            2013,
+            2012,
+            2011
+          ]
+        },
+        {
+          "name": "Coupe",
+          "sourceNames": [
+            "Roadtop"
+          ],
+          "catalogYears": [
+            2015,
+            2014,
+            2013,
+            2012
+          ],
+          "carplayYears": [
+            2015,
+            2014,
+            2013,
+            2012
+          ]
+        },
+        {
+          "name": "Paceman",
+          "sourceNames": [
+            "Roadtop"
+          ],
+          "catalogYears": [
+            2016,
+            2015,
+            2014,
+            2013
+          ],
+          "carplayYears": [
+            2016,
+            2015,
+            2014,
+            2013
+          ]
+        },
+        {
+          "name": "Roadster",
+          "sourceNames": [
+            "Roadtop"
+          ],
+          "catalogYears": [
+            2015,
+            2014,
+            2013,
+            2012
+          ],
+          "carplayYears": [
+            2015,
+            2014,
+            2013,
+            2012
           ]
         }
       ]
@@ -2437,7 +3458,8 @@ window.DASHREV_VEHICLES = {
             2012,
             2011,
             2010,
-            2009
+            2009,
+            2008
           ],
           "carplayYears": [
             2016,
@@ -2447,7 +3469,8 @@ window.DASHREV_VEHICLES = {
             2012,
             2011,
             2010,
-            2009
+            2009,
+            2008
           ]
         },
         {
@@ -2502,7 +3525,11 @@ window.DASHREV_VEHICLES = {
             2014,
             2013,
             2012,
-            2011
+            2011,
+            2010,
+            2009,
+            2008,
+            2007
           ],
           "carplayYears": [
             2018,
@@ -2512,7 +3539,11 @@ window.DASHREV_VEHICLES = {
             2014,
             2013,
             2012,
-            2011
+            2011,
+            2010,
+            2009,
+            2008,
+            2007
           ]
         },
         {
@@ -2647,6 +3678,12 @@ window.DASHREV_VEHICLES = {
             "Toyota / 4Runner"
           ],
           "catalogYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014,
             2009,
             2008,
             2007,
@@ -2655,7 +3692,68 @@ window.DASHREV_VEHICLES = {
             2004,
             2003
           ],
-          "carplayYears": []
+          "carplayYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014
+          ]
+        },
+        {
+          "name": "86",
+          "sourceNames": [
+            "Roadtop"
+          ],
+          "catalogYears": [
+            2019,
+            2018,
+            2017
+          ],
+          "carplayYears": [
+            2019,
+            2018,
+            2017
+          ]
+        },
+        {
+          "name": "Alphard",
+          "sourceNames": [
+            "Roadtop"
+          ],
+          "catalogYears": [
+            2017,
+            2016,
+            2015
+          ],
+          "carplayYears": [
+            2017,
+            2016,
+            2015
+          ]
+        },
+        {
+          "name": "Auris",
+          "sourceNames": [
+            "Roadtop"
+          ],
+          "catalogYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014
+          ],
+          "carplayYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014
+          ]
         },
         {
           "name": "Avalon",
@@ -2663,6 +3761,10 @@ window.DASHREV_VEHICLES = {
             "Toyota / Avalon"
           ],
           "catalogYears": [
+            2018,
+            2017,
+            2016,
+            2015,
             2012,
             2011,
             2010,
@@ -2672,7 +3774,52 @@ window.DASHREV_VEHICLES = {
             2006,
             2005
           ],
-          "carplayYears": []
+          "carplayYears": [
+            2018,
+            2017,
+            2016,
+            2015
+          ]
+        },
+        {
+          "name": "Avensis",
+          "sourceNames": [
+            "Roadtop"
+          ],
+          "catalogYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014
+          ],
+          "carplayYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014
+          ]
+        },
+        {
+          "name": "C-HR",
+          "sourceNames": [
+            "Roadtop"
+          ],
+          "catalogYears": [
+            2019,
+            2018,
+            2017,
+            2016
+          ],
+          "carplayYears": [
+            2019,
+            2018,
+            2017,
+            2016
+          ]
         },
         {
           "name": "Camry",
@@ -2680,6 +3827,10 @@ window.DASHREV_VEHICLES = {
             "Toyota / Camry"
           ],
           "catalogYears": [
+            2017,
+            2016,
+            2015,
+            2014,
             2011,
             2010,
             2009,
@@ -2691,7 +3842,12 @@ window.DASHREV_VEHICLES = {
             2003,
             2002
           ],
-          "carplayYears": []
+          "carplayYears": [
+            2017,
+            2016,
+            2015,
+            2014
+          ]
         },
         {
           "name": "Celica",
@@ -2714,6 +3870,12 @@ window.DASHREV_VEHICLES = {
             "Toyota / Corolla"
           ],
           "catalogYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014,
             2013,
             2012,
             2011,
@@ -2729,7 +3891,14 @@ window.DASHREV_VEHICLES = {
             1999,
             1998
           ],
-          "carplayYears": []
+          "carplayYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014
+          ]
         },
         {
           "name": "Echo",
@@ -2769,6 +3938,12 @@ window.DASHREV_VEHICLES = {
             "Toyota / Highlander"
           ],
           "catalogYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014,
             2013,
             2012,
             2011,
@@ -2783,7 +3958,58 @@ window.DASHREV_VEHICLES = {
             2002,
             2001
           ],
-          "carplayYears": []
+          "carplayYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014
+          ]
+        },
+        {
+          "name": "Land Cruiser",
+          "sourceNames": [
+            "Roadtop"
+          ],
+          "catalogYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014
+          ],
+          "carplayYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014
+          ]
+        },
+        {
+          "name": "Land Cruiser Prado",
+          "sourceNames": [
+            "Roadtop"
+          ],
+          "catalogYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014
+          ],
+          "carplayYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014
+          ]
         },
         {
           "name": "Matrix",
@@ -2809,6 +4035,10 @@ window.DASHREV_VEHICLES = {
             "Toyota / Prius"
           ],
           "catalogYears": [
+            2019,
+            2018,
+            2017,
+            2016,
             2011,
             2010,
             2009,
@@ -2818,7 +4048,44 @@ window.DASHREV_VEHICLES = {
             2005,
             2004
           ],
-          "carplayYears": []
+          "carplayYears": [
+            2019,
+            2018,
+            2017,
+            2016
+          ]
+        },
+        {
+          "name": "Prius c",
+          "sourceNames": [
+            "Roadtop"
+          ],
+          "catalogYears": [
+            2019,
+            2018,
+            2017,
+            2016
+          ],
+          "carplayYears": [
+            2019,
+            2018,
+            2017,
+            2016
+          ]
+        },
+        {
+          "name": "Prius v",
+          "sourceNames": [
+            "Roadtop"
+          ],
+          "catalogYears": [
+            2017,
+            2016
+          ],
+          "carplayYears": [
+            2017,
+            2016
+          ]
         },
         {
           "name": "RAV4",
@@ -2826,6 +4093,11 @@ window.DASHREV_VEHICLES = {
             "Toyota / RAV4"
           ],
           "catalogYears": [
+            2018,
+            2017,
+            2016,
+            2015,
+            2014,
             2012,
             2011,
             2010,
@@ -2839,7 +4111,13 @@ window.DASHREV_VEHICLES = {
             2002,
             2001
           ],
-          "carplayYears": []
+          "carplayYears": [
+            2018,
+            2017,
+            2016,
+            2015,
+            2014
+          ]
         },
         {
           "name": "Sequoia",
@@ -2847,6 +4125,12 @@ window.DASHREV_VEHICLES = {
             "Toyota / Sequoia"
           ],
           "catalogYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014,
             2007,
             2006,
             2005,
@@ -2855,7 +4139,14 @@ window.DASHREV_VEHICLES = {
             2002,
             2001
           ],
-          "carplayYears": []
+          "carplayYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014
+          ]
         },
         {
           "name": "Sienna",
@@ -2863,6 +4154,9 @@ window.DASHREV_VEHICLES = {
             "Toyota / Sienna"
           ],
           "catalogYears": [
+            2017,
+            2016,
+            2015,
             2010,
             2009,
             2008,
@@ -2877,7 +4171,11 @@ window.DASHREV_VEHICLES = {
             1999,
             1998
           ],
-          "carplayYears": []
+          "carplayYears": [
+            2017,
+            2016,
+            2015
+          ]
         },
         {
           "name": "Solara",
@@ -2904,6 +4202,10 @@ window.DASHREV_VEHICLES = {
             "Toyota / Tacoma"
           ],
           "catalogYears": [
+            2019,
+            2018,
+            2017,
+            2016,
             2015,
             2014,
             2013,
@@ -2923,7 +4225,14 @@ window.DASHREV_VEHICLES = {
             1999,
             1998
           ],
-          "carplayYears": []
+          "carplayYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014
+          ]
         },
         {
           "name": "Tundra",
@@ -2931,6 +4240,12 @@ window.DASHREV_VEHICLES = {
             "Toyota / Tundra"
           ],
           "catalogYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014,
             2013,
             2012,
             2011,
@@ -2943,7 +4258,58 @@ window.DASHREV_VEHICLES = {
             2004,
             2003
           ],
-          "carplayYears": []
+          "carplayYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014
+          ]
+        },
+        {
+          "name": "Verso",
+          "sourceNames": [
+            "Roadtop"
+          ],
+          "catalogYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014
+          ],
+          "carplayYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014
+          ]
+        },
+        {
+          "name": "Verso-S",
+          "sourceNames": [
+            "Roadtop"
+          ],
+          "catalogYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014
+          ],
+          "carplayYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014
+          ]
         },
         {
           "name": "Yaris",
@@ -2951,6 +4317,11 @@ window.DASHREV_VEHICLES = {
             "Toyota / Yaris"
           ],
           "catalogYears": [
+            2018,
+            2017,
+            2016,
+            2015,
+            2014,
             2011,
             2010,
             2009,
@@ -2958,7 +4329,13 @@ window.DASHREV_VEHICLES = {
             2007,
             2006
           ],
-          "carplayYears": []
+          "carplayYears": [
+            2018,
+            2017,
+            2016,
+            2015,
+            2014
+          ]
         }
       ]
     },
@@ -3092,5 +4469,7 @@ window.DASHREV_VEHICLES = {
         }
       ]
     }
-  ]
+  ],
+  "roadtopSource": "https://roadtop.com/",
+  "roadtopChecked": "2026-12-11"
 };
