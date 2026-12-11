@@ -26,7 +26,9 @@
 .hero-prices div{padding-right:28px}.hero-prices div+div{padding-left:28px}
 .hero-prices{grid-template-columns:repeat(2,auto);justify-content:start}
 .hero-help{margin-top:12px;color:var(--on-dark-muted);font-size:var(--fs-sm)}
-@media (max-width:899px){.hero-photo{order:3!important;margin:28px 0 0!important}.hero-help{order:2}}
+@media (max-width:899px){.hero-lede,.hero-help{order:2}.hero-photo{margin:20px 0 4px}}
+/* phones: photo right under the headline, short lede, and no hero buttons because the sticky bar already has them */
+@media (max-width:767px){.hero-actions,.hero-help,.lede-more{display:none}.hero-lede{font-size:1.0625rem}.hero-prices{margin-top:20px}}
 .nowrap{white-space:nowrap}
 .menu-looks{display:grid;gap:16px}
 @media (min-width:600px){.menu-looks{grid-template-columns:repeat(2,1fr)}}
@@ -104,7 +106,7 @@
       <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">DashRev</a> <span aria-hidden="true">/</span> <a href="bmw-carplay.html">BMW CarPlay</a> <span aria-hidden="true">/</span> Activation</nav>
       <a class="rating-pill" href="index.html#reviews"><span class="stars" aria-hidden="true">★★★★★</span> <span><strong>5.0</strong> on Google</span> <span aria-hidden="true">·</span> <span><strong>5.0</strong> from 23 reviews on Facebook Marketplace</span></a>
       <h1 id="hero-title">BMW CarPlay activation, from $250.</h1>
-      <p class="hero-lede">Your 2016–2020 BMW’s hardware may be able to run BMW’s own wireless CarPlay natively. We come to you and code it in, in about 30 minutes. It lives in the original iDrive menu, on the original screen. No new screen, no adapter box.</p>
+      <p class="hero-lede">Your 2016–2020 BMW’s hardware may be able to run BMW’s own wireless CarPlay natively. We come to you and code it in, in about 30 minutes.<span class="lede-more"> It lives in the original iDrive menu, on the original screen. No new screen, no adapter box.</span></p>
       <dl class="hero-prices">
         <div><dt>Wireless CarPlay</dt><dd><small>from</small> $250</dd></div>
         <div><dt>Android Auto</dt><dd>$350</dd></div>
