@@ -2060,14 +2060,22 @@ window.DASHREV_VEHICLES = {
             2018,
             2017,
             2016,
-            2015
+            2015,
+            2014,
+            2013,
+            2012,
+            2011
           ],
           "carplayYears": [
             2019,
             2018,
             2017,
             2016,
-            2015
+            2015,
+            2014,
+            2013,
+            2012,
+            2011
           ]
         },
         {
@@ -2076,12 +2084,16 @@ window.DASHREV_VEHICLES = {
             "Lexus / ES"
           ],
           "catalogYears": [
+            2022,
+            2021,
+            2020,
             2019,
             2018,
             2017,
             2016,
             2015,
             2014,
+            2013,
             2012,
             2011,
             2010,
@@ -2093,12 +2105,16 @@ window.DASHREV_VEHICLES = {
             2004
           ],
           "carplayYears": [
+            2022,
+            2021,
+            2020,
             2019,
             2018,
             2017,
             2016,
             2015,
-            2014
+            2014,
+            2013
           ]
         },
         {
@@ -2152,6 +2168,9 @@ window.DASHREV_VEHICLES = {
             "Lexus / IS"
           ],
           "catalogYears": [
+            2022,
+            2021,
+            2020,
             2019,
             2018,
             2017,
@@ -2168,6 +2187,9 @@ window.DASHREV_VEHICLES = {
             2006
           ],
           "carplayYears": [
+            2022,
+            2021,
+            2020,
             2019,
             2018,
             2017,
@@ -2251,6 +2273,8 @@ window.DASHREV_VEHICLES = {
             "Lexus / NX"
           ],
           "catalogYears": [
+            2021,
+            2020,
             2019,
             2018,
             2017,
@@ -2259,6 +2283,8 @@ window.DASHREV_VEHICLES = {
             2014
           ],
           "carplayYears": [
+            2021,
+            2020,
             2019,
             2018,
             2017,
@@ -2302,6 +2328,12 @@ window.DASHREV_VEHICLES = {
             2018,
             2017,
             2016,
+            2015,
+            2014,
+            2013,
+            2012,
+            2011,
+            2010,
             2009,
             2008,
             2007,
@@ -2310,10 +2342,19 @@ window.DASHREV_VEHICLES = {
             2004
           ],
           "carplayYears": [
+            2022,
+            2021,
+            2020,
             2019,
             2018,
             2017,
-            2016
+            2016,
+            2015,
+            2014,
+            2013,
+            2012,
+            2011,
+            2010
           ]
         },
         {
@@ -2337,10 +2378,14 @@ window.DASHREV_VEHICLES = {
             "Roadtop"
           ],
           "catalogYears": [
+            2021,
+            2020,
             2019,
             2018
           ],
           "carplayYears": [
+            2021,
+            2020,
             2019,
             2018
           ]
@@ -4471,5 +4516,7 @@ window.DASHREV_VEHICLES = {
     }
   ],
   "roadtopSource": "https://roadtop.com/",
-  "roadtopChecked": "2026-12-11"
+  "roadtopChecked": "2026-12-11",
+  "lexusScreenSource": "Supplier fitment sheet for Lexus replacement screens, dated 2026-12-11",
+  "lexusScreenChecked": "2026-12-14"
 };

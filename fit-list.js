@@ -1,7 +1,7 @@
 'use strict';
 // Supplier screening windows; confirm hardware before quoting.
 window.DASHREV_FIT_LIST = {
-  "updated": "2026-12-11",
+  "updated": "2026-12-14",
   "years": [
     2004,
     2023
@@ -1889,6 +1889,7 @@ window.DASHREV_FIT_LIST = {
               "chassis": "XV60",
               "variants": "Sedan",
               "years": [
+                2013,
                 2014,
                 2015,
                 2016,
@@ -1902,7 +1903,10 @@ window.DASHREV_FIT_LIST = {
               "chassis": "XZ10",
               "variants": "Sedan",
               "years": [
-                2019
+                2019,
+                2020,
+                2021,
+                2022
               ],
               "img": "lexus-es-xz10"
             },
@@ -1931,7 +1935,10 @@ window.DASHREV_FIT_LIST = {
                 2016,
                 2017,
                 2018,
-                2019
+                2019,
+                2020,
+                2021,
+                2022
               ],
               "img": "lexus-is-xe30"
             },
@@ -2013,7 +2020,9 @@ window.DASHREV_FIT_LIST = {
                 2016,
                 2017,
                 2018,
-                2019
+                2019,
+                2020,
+                2021
               ],
               "img": "lexus-nx-az10"
             },
@@ -2025,7 +2034,10 @@ window.DASHREV_FIT_LIST = {
                 2016,
                 2017,
                 2018,
-                2019
+                2019,
+                2020,
+                2021,
+                2022
               ],
               "img": "lexus-rx-al20"
             },
@@ -2035,7 +2047,9 @@ window.DASHREV_FIT_LIST = {
               "variants": "SUV",
               "years": [
                 2018,
-                2019
+                2019,
+                2020,
+                2021
               ],
               "img": "lexus-ux-za10"
             }
@@ -2049,6 +2063,10 @@ window.DASHREV_FIT_LIST = {
               "chassis": "A10",
               "variants": "Hatchback",
               "years": [
+                2011,
+                2012,
+                2013,
+                2014,
                 2015,
                 2016,
                 2017,
