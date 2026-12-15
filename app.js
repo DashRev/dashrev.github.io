@@ -60,6 +60,110 @@ async function copyMessage(message, status) {
     status.textContent = 'Your message is selected. Use your device’s Copy command.';
   }
 }
+// Optional details live only in this result. No tracking, form submission or saved answers.
+function prepareOwnerReply(result, { make, model, year, car, listed, activation, manual = false }) {
+  const data = window.DASHREV_FIT_DATA;
+  const brand = listed && data?.options[make];
+  const variants = make === 'Lexus' ? data?.lexus[model] : null;
+  const choices = Object.entries(brand?.prices || {}).filter(([kind]) =>
+    make !== 'Lexus' || variants?.[kind]?.includes(year));
+  const labels = { kept: 'Keep my screen', new: 'New screen' };
+  const examples = (data?.examples || []).filter(item => !manual && item.make === make &&
+    item.model === model && (item.year === year ||
+      (make === 'BMW' && model === 'X5' && [2012, 2013].includes(year) && [2012, 2013].includes(item.year))));
+  examples.sort((a, b) => Math.abs(a.year - year) - Math.abs(b.year - year));
+  result.querySelector('.fit-options')?.remove();
+  const box = document.createElement('div');
+  box.className = 'fit-options';
+  box.innerHTML = `
+    <div class="fit-prices"></div>
+    <div class="fit-proof"></div>
+    <details class="fit-more"><summary>Phone and city (optional)</summary>
+      <div><label>Phone<select data-platform><option value="">Choose</option>
+        <option>iPhone</option><option>Android</option><option>Both</option></select></label>
+      <label>City<input data-city type="text" autocomplete="address-level2" maxlength="60"></label></div>
+    </details>`;
+  result.querySelector('.actions').before(box);
+  const prices = box.querySelector('.fit-prices');
+  let preference = '';
+  if (choices.length > 1) {
+    prices.setAttribute('role', 'group');
+    prices.setAttribute('aria-label', 'Screen preference, optional');
+    for (const [kind, price] of choices) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.dataset.screen = kind;
+      btn.setAttribute('aria-pressed', 'false');
+      btn.textContent = labels[kind];
+      const cost = document.createElement('span');
+      cost.textContent = 'From $' + price + ' installed';
+      btn.append(cost);
+      prices.append(btn);
+    }
+    const neutral = document.createElement('button');
+    neutral.type = 'button';
+    neutral.dataset.screen = '';
+    neutral.textContent = 'Not sure yet';
+    neutral.setAttribute('aria-pressed', 'true');
+    prices.append(neutral);
+    prices.addEventListener('click', e => {
+      const button = e.target.closest('button');
+      if (!button) return;
+      preference = button.dataset.screen;
+      for (const b of prices.children) b.setAttribute('aria-pressed', String(b === button));
+      updateProof();
+      updateReply();
+    });
+  } else if (choices.length && (make === 'Lexus' || !ownerForm.hasAttribute('data-brand-fit'))) {
+    const [kind, price] = choices[0];
+    prices.textContent = (kind === 'kept' ? 'Factory screen' : 'New screen') + ' from $' + price + ' installed';
+  } else prices.hidden = true;
+  const proof = box.querySelector('.fit-proof');
+  function updateProof() {
+    const example = examples.find(item => !preference || item.kind === preference);
+    proof.replaceChildren();
+    proof.hidden = !example;
+    if (!example) return;
+    // Open separately so the in-progress reply, city and checker stay in place.
+    const link = document.createElement('a');
+    link.href = 'index.html#' + example.anchor;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    const image = document.createElement('img');
+    image.src = example.image;
+    image.alt = '';
+    const caption = document.createElement('span');
+    caption.textContent = 'View ' + example.label + '\u00a0↗';
+    const detail = document.createElement('small');
+    detail.textContent = (example.kind === 'new' ? 'New display' : 'Original screen') + ' · Previous install';
+    caption.append(detail);
+    link.append(image, caption);
+    proof.append(link);
+  }
+  function updateReply() {
+    const phone = box.querySelector('[data-platform]').value;
+    const city = box.querySelector('[data-city]').value.trim();
+    const want = {kept: 'I’d like to keep my screen.', new: 'I’d like a new screen.'}[preference];
+    const platform = {iPhone: 'I use an iPhone.', Android: 'I use Android and would like Android Auto.',
+                      Both: 'I use both iPhone and Android.'}[phone];
+    const ask = listed ? 'Can you confirm fit and the installed price?' : 'Could you check what fits and the installed price?';
+    const vin = activation && phone !== 'Android' ? 'Please also check CarPlay activation. My VIN is [add VIN].' : '';
+    const location = city ? 'My installation location is ' + city + '.' : 'My installation location is: ';
+    const text = ['Hi DashRev! My vehicle is ' + car + '.', want, platform, ask,
+      'I’ll attach photos of my main menu and the controls by the shifter.', vin, location].filter(Boolean).join(' ');
+    setContactLinks(result, text);
+    result.querySelector('#owner-message').value = text;
+    result.querySelector('[data-owner-copy-status]').textContent = '';
+    const mobile = document.querySelector('.mobile-bar .btn');
+    if (mobile && !result.hidden) mobile.href = result.querySelector('[data-sms]').href;
+  }
+  box.addEventListener('input', updateReply);
+  box.addEventListener('change', updateReply);
+  result.querySelector('.message-preview').open = false;
+  updateProof();
+  updateReply();
+}
+
 function showResult(form, result, heading) {
   form.hidden = true; result.hidden = false;
   document.querySelector('.mobile-bar')?.classList.remove('form-active');
@@ -98,7 +202,7 @@ if (ownerForm && !ownerForm.hasAttribute('data-brand-fit')) {
     result.dataset.availability = available ? 'yes' : 'no';
     document.querySelector('#owner-verdict').textContent = available ? 'Yes, CarPlay kits are available for your car.' : 'Let’s take a closer look.';
     document.querySelector('#owner-verdict-note').textContent = available
-      ? 'Send us a photo of your screen and we’ll reply with the right kit and your exact price.'
+      ? 'Send two photos, one of your main menu and one of the controls by the shifter. We’ll confirm fit and your exact price.'
       : 'Send us a photo of your main menu and center console, and we’ll tell you which CarPlay kit or screen fits.';
     // 2016-2020 BMWs may take factory CarPlay activation (NBT Evo iDrive 5/6 or EntryNav2); the VIN decides.
     const year = Number(data.get('year'));
@@ -110,17 +214,11 @@ if (ownerForm && !ownerForm.hasAttribute('data-brand-fit')) {
     }
     activationNote.hidden = !activation;
     activationNote.innerHTML = activation
-      ? '<strong>Activation may be an option too.</strong> Many 2016–2020 BMWs can run BMW’s own wireless CarPlay, coded in from $250 with no new screen or adapter box. Add your VIN to the message and we’ll check. <a class="text-link" href="bmw-carplay-activation.html">See BMW CarPlay activation</a>'
+      ? '<strong>Activation may be an option too.</strong> We need your VIN to check the hardware and connection type. <a class="text-link" href="bmw-carplay-activation.html#vin-check">Check your VIN for BMW CarPlay activation</a>'
       : '';
     result.querySelector('[data-sms]').textContent = 'Send via text';
     result.querySelector('[data-whatsapp]').textContent = 'Send via WhatsApp';
-    const activationAsk = activation ? ' Please also check if my car can get CarPlay activation. My VIN is: [add VIN].' : '';
-    const request = available
-      ? 'Your checker shows a listed CarPlay option. Please confirm my factory setup and installed price. I will attach a photo of the main menu and center console.'
-      : 'Your checker recommends a manual check. Could you check other CarPlay kits or screen upgrades? I will attach a photo of the main menu and center console.';
-    setContactLinks(result, `Hi DashRev! My vehicle is ${vehicle}. ${request}${activationAsk} My installation location is: `);
-    document.querySelector('#owner-message').value = result.dataset.message;
-    document.querySelector('[data-owner-copy-status]').textContent = '';
+    prepareOwnerReply(result, { make: data.get('make'), model, year, car: vehicle, listed: available, activation, manual });
     showResult(ownerForm, result, heading);
   }
   ownerForm.addEventListener('submit', event => {

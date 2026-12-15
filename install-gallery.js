@@ -55,8 +55,12 @@ document.querySelectorAll('[data-ig]').forEach(gallery => {
     if (chip.left >= box.left && chip.right <= box.right) return;
     picker.scrollTo({ left: picker.scrollLeft + chip.left - box.left, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
   }
-  function select(index, { scroll = false, focus = false } = {}) {
+  function select(index, { scroll = false, focus = false, share = false } = {}) {
     selected = index;
+    if (share) {
+      try { history.replaceState(null, '', location.pathname + location.search + '#' + cards[index].id); }
+      catch (error) { /* Local file previews can restrict history. */ }
+    }
     render();
     revealChip();
     if (scroll) picker.scrollIntoView({ block: 'start', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
@@ -93,7 +97,7 @@ document.querySelectorAll('[data-ig]').forEach(gallery => {
     revealChip();
   }
 
-  chips.forEach((chip, i) => chip.addEventListener('click', () => select(i)));
+  chips.forEach((chip, i) => chip.addEventListener('click', () => select(i, { share: true })));
   bar.addEventListener('click', event => {
     const button = event.target.closest('button[data-value]');
     if (!button || button.disabled) return;
@@ -108,7 +112,7 @@ document.querySelectorAll('[data-ig]').forEach(gallery => {
       next.dataset.ready = '';
       next.addEventListener('click', () => {
         const order = shown();
-        select(order[(order.indexOf(i) + 1) % order.length], { scroll: true, focus: true });
+        select(order[(order.indexOf(i) + 1) % order.length], { scroll: true, focus: true, share: true });
       });
     }
     const compare = card.querySelector('.ig-compare');

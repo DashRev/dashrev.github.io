@@ -78,14 +78,14 @@
     if (guide) guide.hidden = true;
     if (!listed) {
       verdict.textContent = 'Let’s check your setup.';
-      addNote('Text us a photo of your main menu and center console. We’ll check what fits and send your price.');
+      addNote('Text us two photos, one of the main menu and one of the controls by the shifter. We’ll check what fits and send your price.');
     } else if (make === 'Lexus') {
       lexusOptions(data, y);
     } else {
       verdict.textContent = form.dataset.start
         ? 'CarPlay on your factory screen from $' + form.dataset.start + ' installed.'
         : 'CarPlay kits are listed for your BMW.';
-      addNote('Text us a photo of your main menu and center console to confirm the kit and installed price.');
+      addNote('Text us two photos, one of the main menu and one of the controls by the shifter to confirm the kit and installed price.');
     }
     const vinLink = document.querySelector('[data-vin-link]');
     if (vinLink) vinLink.hidden = activation;
@@ -96,12 +96,8 @@
       link.textContent = 'Check your VIN for BMW CarPlay activation';
       addNote('').append(link);
     }
-    const request = 'Can you confirm what fits and the installed price? I’ll attach photos of my main menu and center console.';
-    setContactLinks(result, 'Hi DashRev! I have a ' + car + '. ' + request + ' My installation location is: ');
+    prepareOwnerReply(result, { make, model: model.value, year: y, car, listed, activation });
     result.querySelector('[data-sms]').textContent = listed ? 'Text us for a price' : 'Text us to check';
-    message.value = result.dataset.message;
-    status.textContent = '';
-    result.querySelector('.message-preview').open = false;
     showResult(form, result, title);
   });
 
