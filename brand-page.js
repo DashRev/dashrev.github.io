@@ -56,7 +56,7 @@
     } else if (screen) {
       addNote('Looking for a new screen? We’ll check the size against your center console.');
     }
-    addNote('Text us photos of your main menu and the controls by your shifter to confirm fit and price.');
+    addNote('Text us a photo of your main menu to confirm fit and price.');
   }
 
   form.addEventListener('submit', event => {
@@ -78,14 +78,14 @@
     if (guide) guide.hidden = true;
     if (!listed) {
       verdict.textContent = 'Let’s check your setup.';
-      addNote('Text us two photos, one of the main menu and one of the controls by the shifter. We’ll check what fits and send your price.');
+      addNote('Text us a photo of your main menu. We’ll check what fits and send your price.');
     } else if (make === 'Lexus') {
       lexusOptions(data, y);
     } else {
       verdict.textContent = form.dataset.start
         ? 'CarPlay on your factory screen from $' + form.dataset.start + ' installed.'
         : 'CarPlay kits are listed for your BMW.';
-      addNote('Text us two photos, one of the main menu and one of the controls by the shifter, and we’ll confirm the kit and installed price.');
+      addNote('Text us a photo of your main menu and we’ll confirm the kit and installed price.');
     }
     const vinLink = document.querySelector('[data-vin-link]');
     if (vinLink) vinLink.hidden = activation;
