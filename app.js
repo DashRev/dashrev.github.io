@@ -73,7 +73,9 @@ function showResult(form, result, heading) {
   }
 }
 function restoreForm(form, result) {
-  result.hidden = true; form.hidden = false; form.querySelector('select,input').focus();
+  result.hidden = true; form.hidden = false;
+  form.querySelector('select,input').focus();
+  if (form.hasAttribute('data-brand-fit')) form.closest('#owner-check').scrollIntoView({block: 'start'});
   const mobileButton = document.querySelector('.mobile-bar .btn');
   if (mobileButton?.dataset.originalHref) { mobileButton.href = mobileButton.dataset.originalHref; mobileButton.textContent = mobileButton.dataset.originalLabel; }
 }
@@ -83,7 +85,7 @@ function checkVehicleAvailability(make, model, year) {
   return Boolean(entry?.carplayYears.includes(Number(year)));
 }
 const ownerForm = document.querySelector('#owner-form');
-if (ownerForm) {
+if (ownerForm && !ownerForm.hasAttribute('data-brand-fit')) {
   setupVehicleSelectors(ownerForm);
   const result = document.querySelector('#owner-result');
   function renderOwnerResult(manual = false) {
@@ -204,7 +206,7 @@ document.querySelectorAll('[data-form-jump]').forEach(link => link.addEventListe
   const target = result && !result.hidden ? result : panel;
   target.scrollIntoView({block:'start', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
   // Focus the heading, not an input, so tapping the CTA doesn't open the phone keyboard.
-  const heading = target.querySelector('h3');
+  const heading = target.querySelector('h2,h3');
   if (heading) { heading.tabIndex = -1; heading.focus({preventScroll:true}); }
 }));
 // Yield screen space to the keyboard or the visible submit button on phones.
@@ -214,17 +216,25 @@ const heroAction = document.querySelector('.product-actions .btn');
 if (bottomBar && heroAction) {
   // The hero already has the primary action. Show the fixed action only after it passes.
   bottomBar.classList.add('hero-active');
-  new IntersectionObserver(entries => {
-    bottomBar.classList.toggle('hero-active', entries[0].boundingClientRect.bottom > 84);
-  }, {rootMargin:'-84px 0px 0px 0px',threshold:[0,1]}).observe(heroAction);
+  // Also observe the hero itself. A jump can skip over the button in a single frame.
+  const heroObserver = new IntersectionObserver(() => {
+    bottomBar.classList.toggle('hero-active', heroAction.getBoundingClientRect().bottom > 84);
+  }, {rootMargin:'-84px 0px 0px 0px',threshold:[0,1]});
+  heroObserver.observe(heroAction);
+  heroObserver.observe(heroAction.closest('.hero'));
 }
 if (activeForm && bottomBar) {
-  let submitVisible = false;
+  let submitVisible = false, actionsVisible = false;
   const refreshBar = () => {
     const editing = activeForm.contains(document.activeElement) && document.activeElement.matches('input,select,textarea');
-    bottomBar.classList.toggle('form-active', !activeForm.hidden && (submitVisible || editing));
+    bottomBar.classList.toggle('form-active', activeForm.hidden ? actionsVisible : submitVisible || editing);
   };
   new IntersectionObserver(entries => { submitVisible = entries[0].isIntersecting; refreshBar(); }, {rootMargin:'-90px 0px 0px 0px',threshold:0.1}).observe(activeForm.querySelector('[type=submit]'));
+  const actions = document.querySelector('.result .actions');
+  if (actions) new IntersectionObserver(entries => {
+    actionsVisible = entries[0].isIntersecting;
+    refreshBar();
+  }, {rootMargin:'-90px 0px 0px 0px'}).observe(actions);
   document.addEventListener('focusin', refreshBar);
   document.addEventListener('focusout', () => requestAnimationFrame(refreshBar));
 }

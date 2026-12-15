@@ -34,8 +34,7 @@
 
   const matches = (r) =>
     (make === 'all' || r.makeId === make) &&
-    (!year || inYear(r, year)) &&
-    (!query || `${r.model} ${r.chassis} ${r.variants} ${r.make}`.toLowerCase().includes(query));
+    (!query || `${r.make} ${r.model} ${r.chassis} ${r.variants}`.toLowerCase().includes(query));
 
   const card = (r) => `
     <li class="fit-card">
@@ -131,8 +130,8 @@
   };
 
   const render = () => {
-    const list = rows.filter(matches);
-    const tl = rows.filter((r) => (make === 'all' || r.makeId === make) && (!query || `${r.model} ${r.chassis} ${r.variants} ${r.make}`.toLowerCase().includes(query)));
+    const tl = rows.filter(matches);
+    const list = year ? tl.filter(r => inYear(r, year)) : tl;
     root.innerHTML = (view === 'timeline' ? tl.length : list.length) ? (view === 'cards' ? cards(list) : view === 'timeline' ? timeline(tl) : table(list))
       : '<p class="fit-empty">Nothing here matches yet. We fit plenty of cars that aren’t listed, so text us the model and a dashboard photo.</p>';
     verdict(list);
@@ -167,7 +166,12 @@
   const p = new URLSearchParams(location.search);
   if (['cards', 'timeline', 'list'].includes(p.get('view'))) view = p.get('view');
   if (years.includes(Number(p.get('year'))) && ysel) { year = p.get('year'); ysel.value = year; }
-  if (data.makes.some((m) => m.id === p.get('make'))) make = p.get('make');
+  if (data.makes.some((m) => m.id === p.get('make'))) {
+    make = p.get('make');
+    const active = picker?.querySelector('[data-make="' + make + '"]');
+    // Reveal the filter on a shared link without scrolling the page vertically.
+    if (active) picker.scrollLeft = active.offsetLeft - picker.offsetLeft - (picker.clientWidth - active.offsetWidth) / 2;
+  }
   if (p.get('q')) { query = p.get('q').toLowerCase(); const s = $('[data-fit-search]'); if (s) s.value = p.get('q'); }
 
   document.querySelectorAll('[data-fit-share], [data-fit-share-hero]').forEach((share) => share.addEventListener('click', async () => {
