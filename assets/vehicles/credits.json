@@ -2662,6 +2662,20 @@
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
         }
       ]
+    },
+    {
+      "asset": "lexus-rx-al10",
+      "make": "Lexus",
+      "label": "Lexus RX AL10",
+      "references": [
+        {
+          "title": "File:Lexus RX 450h F Sport (III, Facelift) – Frontansicht, 26. Oktober 2012, Düsseldorf.jpg",
+          "artist": "M 93",
+          "source": "https://commons.wikimedia.org/wiki/File:Lexus_RX_450h_F_Sport_(III,_Facelift)_%E2%80%93_Frontansicht,_26._Oktober_2012,_D%C3%BCsseldorf.jpg",
+          "license": "CC BY-SA 3.0 de",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+        }
+      ]
     }
   ]
 }
