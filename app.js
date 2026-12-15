@@ -147,7 +147,9 @@ function prepareOwnerReply(result, { make, model, year, car, listed, activation,
     const platform = {iPhone: 'I use an iPhone.', Android: 'I use Android and would like Android Auto.',
                       Both: 'I use both iPhone and Android.'}[phone];
     const ask = listed ? 'Can you confirm fit and the installed price?' : 'Could you check what fits and the installed price?';
-    const vin = activation && phone !== 'Android' ? 'Please also check CarPlay activation. My VIN is [add VIN].' : '';
+    // Activation covers Android Auto too ($350 on the activation page), so Android owners still send the VIN.
+    const coded = { Android: 'Android Auto', Both: 'CarPlay and Android Auto' }[phone] || 'CarPlay';
+    const vin = activation ? 'Please also check ' + coded + ' activation. My VIN is [add VIN].' : '';
     const location = city ? 'My installation location is ' + city + '.' : 'My installation location is: ';
     const text = ['Hi DashRev! My vehicle is ' + car + '.', want, platform, ask,
       'I’ll attach photos of my main menu and the controls by the shifter.', vin, location].filter(Boolean).join(' ');
@@ -203,7 +205,7 @@ if (ownerForm && !ownerForm.hasAttribute('data-brand-fit')) {
     document.querySelector('#owner-verdict').textContent = available ? 'Yes, CarPlay kits are available for your car.' : 'Let’s take a closer look.';
     document.querySelector('#owner-verdict-note').textContent = available
       ? 'Send two photos, one of your main menu and one of the controls by the shifter. We’ll confirm fit and your exact price.'
-      : 'Send us a photo of your main menu and center console, and we’ll tell you which CarPlay kit or screen fits.';
+      : 'Send two photos, one of your main menu and one of the controls by the shifter, and we’ll tell you which CarPlay kit or screen fits.';
     // 2016-2020 BMWs may take factory CarPlay activation (NBT Evo iDrive 5/6 or EntryNav2); the VIN decides.
     const year = Number(data.get('year'));
     const activation = !manual && data.get('make') === 'BMW' && year >= 2016 && year <= 2020;
@@ -214,7 +216,7 @@ if (ownerForm && !ownerForm.hasAttribute('data-brand-fit')) {
     }
     activationNote.hidden = !activation;
     activationNote.innerHTML = activation
-      ? '<strong>Activation may be an option too.</strong> We need your VIN to check the hardware and connection type. <a class="text-link" href="bmw-carplay-activation.html#vin-check">Check your VIN for BMW CarPlay activation</a>'
+      ? '<strong>Activation may be an option too.</strong> Many 2016–2020 BMWs can run BMW’s own CarPlay, coded in from $250 with no new screen or adapter box. We need your VIN to check. <a class="text-link" href="bmw-carplay-activation.html#vin-check">Check your VIN for BMW CarPlay activation</a>'
       : '';
     result.querySelector('[data-sms]').textContent = 'Send via text';
     result.querySelector('[data-whatsapp]').textContent = 'Send via WhatsApp';

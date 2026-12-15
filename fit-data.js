@@ -58,7 +58,7 @@ window.DASHREV_FIT_DATA = {
     {
       "anchor": "install-x6m-2012",
       "make": "BMW",
-      "model": "X6 M",
+      "model": "X6",
       "year": 2012,
       "label": "2012 BMW X6 M",
       "kind": "new",
@@ -76,7 +76,7 @@ window.DASHREV_FIT_DATA = {
     {
       "anchor": "install-535i-gt-2015",
       "make": "BMW",
-      "model": "5 Series GT",
+      "model": "5 Series",
       "year": 2015,
       "label": "2015 BMW 535i GT",
       "kind": "new",
@@ -121,7 +121,7 @@ window.DASHREV_FIT_DATA = {
     {
       "anchor": "install-328i-2015",
       "make": "BMW",
-      "model": "3 Series GT",
+      "model": "3 Series",
       "year": 2015,
       "label": "2015 BMW 328i GT",
       "kind": "kept",

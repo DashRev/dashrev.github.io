@@ -85,7 +85,7 @@
       verdict.textContent = form.dataset.start
         ? 'CarPlay on your factory screen from $' + form.dataset.start + ' installed.'
         : 'CarPlay kits are listed for your BMW.';
-      addNote('Text us two photos, one of the main menu and one of the controls by the shifter to confirm the kit and installed price.');
+      addNote('Text us two photos, one of the main menu and one of the controls by the shifter, and we’ll confirm the kit and installed price.');
     }
     const vinLink = document.querySelector('[data-vin-link]');
     if (vinLink) vinLink.hidden = activation;
