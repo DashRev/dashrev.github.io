@@ -2676,6 +2676,76 @@
           "license_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
         }
       ]
+    },
+    {
+      "asset": "volkswagen-touareg-7p",
+      "make": "Volkswagen",
+      "label": "Volkswagen Touareg 7P",
+      "references": [
+        {
+          "title": "File:VOLKSWAGEN TOUAREG (7P) China (9).jpg",
+          "artist": "Dinkun Chen",
+          "source": "https://commons.wikimedia.org/wiki/File:VOLKSWAGEN_TOUAREG_(7P)_China_(9).jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "volkswagen-golf-mk7",
+      "make": "Volkswagen",
+      "label": "Volkswagen Golf Mk7",
+      "references": [
+        {
+          "title": "File:2017 Volkswagen Golf (5G MY18) 110TSI Highline hatchback (2018-10-12).jpg",
+          "artist": "EurovisionNim",
+          "source": "https://commons.wikimedia.org/wiki/File:2017_Volkswagen_Golf_(5G_MY18)_110TSI_Highline_hatchback_(2018-10-12).jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "volkswagen-gti-mk7",
+      "make": "Volkswagen",
+      "label": "Volkswagen GTI Mk7",
+      "references": [
+        {
+          "title": "File:VOLKSWAGEN GOLF GTI (Mk7, Typ 5G) MACAU.jpg",
+          "artist": "Dinkun Chen",
+          "source": "https://commons.wikimedia.org/wiki/File:VOLKSWAGEN_GOLF_GTI_(Mk7,_Typ_5G)_MACAU.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "asset": "volkswagen-tiguan-mk2",
+      "make": "Volkswagen",
+      "label": "Volkswagen Tiguan Mk2",
+      "references": [
+        {
+          "title": "File:2018 Volkswagen Tiguan S 4Motion (US), front left.jpg",
+          "artist": "Mr.choppers",
+          "source": "https://commons.wikimedia.org/wiki/File:2018_Volkswagen_Tiguan_S_4Motion_(US),_front_left.jpg",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ]
+    },
+    {
+      "asset": "volkswagen-atlas-ca1",
+      "make": "Volkswagen",
+      "label": "Volkswagen Atlas CA1",
+      "references": [
+        {
+          "title": "File:VOLKSWAGEN ATLAS TERAMONT China (24).jpg",
+          "artist": "Dinkun Chen",
+          "source": "https://commons.wikimedia.org/wiki/File:VOLKSWAGEN_ATLAS_TERAMONT_China_(24).jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     }
   ]
 }

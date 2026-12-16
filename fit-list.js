@@ -1,7 +1,7 @@
 'use strict';
 // Supplier screening windows; confirm hardware before quoting.
 window.DASHREV_FIT_LIST = {
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "years": [
     2004,
     2023
@@ -1223,6 +1223,85 @@ window.DASHREV_FIT_LIST = {
       "logo": "assets/brand-logos/audi.png"
     },
     {
+      "id": "volkswagen",
+      "name": "Volkswagen",
+      "groups": [
+        {
+          "name": "Hatchbacks & estates",
+          "models": [
+            {
+              "model": "Golf",
+              "chassis": "Mk7",
+              "variants": "Hatchback · SportWagen · Alltrack",
+              "years": [
+                2015,
+                2016,
+                2017,
+                2018,
+                2019
+              ],
+              "img": "volkswagen-golf-mk7"
+            },
+            {
+              "model": "GTI",
+              "chassis": "Mk7",
+              "variants": "Hatchback",
+              "years": [
+                2015,
+                2016,
+                2017,
+                2018,
+                2019
+              ],
+              "img": "volkswagen-gti-mk7"
+            }
+          ]
+        },
+        {
+          "name": "SUVs & crossovers",
+          "models": [
+            {
+              "model": "Atlas",
+              "chassis": "CA1",
+              "variants": "SUV",
+              "years": [
+                2018,
+                2019
+              ],
+              "img": "volkswagen-atlas-ca1"
+            },
+            {
+              "model": "Tiguan",
+              "chassis": "Mk2",
+              "variants": "SUV",
+              "years": [
+                2018,
+                2019,
+                2020,
+                2021
+              ],
+              "img": "volkswagen-tiguan-mk2"
+            },
+            {
+              "model": "Touareg",
+              "chassis": "7P",
+              "variants": "SUV",
+              "years": [
+                2011,
+                2012,
+                2013,
+                2014,
+                2015,
+                2016,
+                2017
+              ],
+              "img": "volkswagen-touareg-7p"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "porsche",
       "name": "Porsche",
       "groups": [
@@ -1495,7 +1574,7 @@ window.DASHREV_FIT_LIST = {
               "img": "land-rover-range-rover-sport-l494"
             },
             {
-              "model": "Range Rover Vogue",
+              "model": "Range Rover",
               "chassis": "L405",
               "variants": "SUV",
               "years": [

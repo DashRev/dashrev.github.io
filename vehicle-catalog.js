@@ -1419,18 +1419,350 @@ window.DASHREV_VEHICLES = {
       "name": "Ford",
       "models": [
         {
-          "name": "F150",
+          "name": "Bronco",
+          "sourceNames": [
+            "carabc"
+          ],
+          "catalogYears": [
+            2024,
+            2023,
+            2022,
+            2021
+          ],
+          "carplayYears": [
+            2024,
+            2023,
+            2022,
+            2021
+          ]
+        },
+        {
+          "name": "C-Max",
+          "sourceNames": [
+            "carabc"
+          ],
+          "catalogYears": [
+            2015,
+            2014,
+            2013
+          ],
+          "carplayYears": [
+            2015,
+            2014,
+            2013
+          ]
+        },
+        {
+          "name": "Edge",
+          "sourceNames": [
+            "carabc"
+          ],
+          "catalogYears": [
+            2015,
+            2014,
+            2013,
+            2012,
+            2011
+          ],
+          "carplayYears": [
+            2015,
+            2014,
+            2013,
+            2012,
+            2011
+          ]
+        },
+        {
+          "name": "Escape",
+          "sourceNames": [
+            "carabc"
+          ],
+          "catalogYears": [
+            2015,
+            2014,
+            2013
+          ],
+          "carplayYears": [
+            2015,
+            2014,
+            2013
+          ]
+        },
+        {
+          "name": "Expedition",
+          "sourceNames": [
+            "carabc"
+          ],
+          "catalogYears": [
+            2021,
+            2020,
+            2019,
+            2018,
+            2015
+          ],
+          "carplayYears": [
+            2021,
+            2020,
+            2019,
+            2018,
+            2015
+          ]
+        },
+        {
+          "name": "Explorer",
+          "sourceNames": [
+            "carabc"
+          ],
+          "catalogYears": [
+            2016,
+            2015,
+            2014,
+            2013,
+            2012,
+            2011
+          ],
+          "carplayYears": [
+            2016,
+            2015,
+            2014,
+            2013,
+            2012,
+            2011
+          ]
+        },
+        {
+          "name": "F-150",
           "sourceNames": [
             "Ford / F150"
           ],
           "catalogYears": [
+            2023,
+            2022,
+            2021,
+            2020,
             2019,
             2018,
             2017,
             2016,
+            2015,
+            2014,
+            2013
+          ],
+          "carplayYears": [
+            2023,
+            2022,
+            2021,
+            2020,
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014,
+            2013
+          ]
+        },
+        {
+          "name": "F-250 Super Duty",
+          "sourceNames": [
+            "carabc"
+          ],
+          "catalogYears": [
+            2022,
+            2021,
+            2020,
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014,
+            2013
+          ],
+          "carplayYears": [
+            2022,
+            2021,
+            2020,
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014,
+            2013
+          ]
+        },
+        {
+          "name": "F-350 Super Duty",
+          "sourceNames": [
+            "carabc"
+          ],
+          "catalogYears": [
+            2022,
+            2021,
+            2020,
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014,
+            2013
+          ],
+          "carplayYears": [
+            2022,
+            2021,
+            2020,
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014,
+            2013
+          ]
+        },
+        {
+          "name": "F-450 Super Duty",
+          "sourceNames": [
+            "carabc"
+          ],
+          "catalogYears": [
+            2022,
+            2021,
+            2020,
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014,
+            2013
+          ],
+          "carplayYears": [
+            2022,
+            2021,
+            2020,
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014,
+            2013
+          ]
+        },
+        {
+          "name": "Fiesta",
+          "sourceNames": [
+            "carabc"
+          ],
+          "catalogYears": [
+            2015,
+            2014
+          ],
+          "carplayYears": [
+            2015,
+            2014
+          ]
+        },
+        {
+          "name": "Flex",
+          "sourceNames": [
+            "carabc"
+          ],
+          "catalogYears": [
+            2015,
+            2014,
+            2013
+          ],
+          "carplayYears": [
+            2015,
+            2014,
+            2013
+          ]
+        },
+        {
+          "name": "Focus",
+          "sourceNames": [
+            "carabc"
+          ],
+          "catalogYears": [
+            2015,
+            2014,
+            2013,
+            2012
+          ],
+          "carplayYears": [
+            2015,
+            2014,
+            2013,
+            2012
+          ]
+        },
+        {
+          "name": "Fusion",
+          "sourceNames": [
+            "carabc"
+          ],
+          "catalogYears": [
+            2016,
+            2015,
+            2014,
+            2013
+          ],
+          "carplayYears": [
+            2016,
+            2015,
+            2014,
+            2013
+          ]
+        },
+        {
+          "name": "Maverick",
+          "sourceNames": [
+            "carabc"
+          ],
+          "catalogYears": [
+            2024,
+            2023,
+            2022
+          ],
+          "carplayYears": [
+            2024,
+            2023,
+            2022
+          ]
+        },
+        {
+          "name": "Mustang",
+          "sourceNames": [
+            "carabc"
+          ],
+          "catalogYears": [
             2015
           ],
-          "carplayYears": []
+          "carplayYears": [
+            2015
+          ]
+        },
+        {
+          "name": "Taurus",
+          "sourceNames": [
+            "carabc"
+          ],
+          "catalogYears": [
+            2016,
+            2015,
+            2014,
+            2013
+          ],
+          "carplayYears": [
+            2016,
+            2015,
+            2014,
+            2013
+          ]
         }
       ]
     },
@@ -1974,6 +2306,30 @@ window.DASHREV_VEHICLES = {
           ]
         },
         {
+          "name": "Range Rover",
+          "sourceNames": [
+            "Range Rover / Vogue"
+          ],
+          "catalogYears": [
+            2018,
+            2017,
+            2016,
+            2015,
+            2014,
+            2013,
+            2012
+          ],
+          "carplayYears": [
+            2018,
+            2017,
+            2016,
+            2015,
+            2014,
+            2013,
+            2012
+          ]
+        },
+        {
           "name": "Range Rover Evoque",
           "sourceNames": [
             "Land Rover / Evoque"
@@ -2001,30 +2357,6 @@ window.DASHREV_VEHICLES = {
           "name": "Range Rover Sport",
           "sourceNames": [
             "Range Rover / Sport"
-          ],
-          "catalogYears": [
-            2018,
-            2017,
-            2016,
-            2015,
-            2014,
-            2013,
-            2012
-          ],
-          "carplayYears": [
-            2018,
-            2017,
-            2016,
-            2015,
-            2014,
-            2013,
-            2012
-          ]
-        },
-        {
-          "name": "Range Rover Vogue",
-          "sourceNames": [
-            "Range Rover / Vogue"
           ],
           "catalogYears": [
             2018,
@@ -4388,6 +4720,60 @@ window.DASHREV_VEHICLES = {
       "name": "Volkswagen",
       "models": [
         {
+          "name": "Atlas",
+          "sourceNames": [
+            "VW MIB supplier list"
+          ],
+          "catalogYears": [
+            2019,
+            2018
+          ],
+          "carplayYears": [
+            2019,
+            2018
+          ]
+        },
+        {
+          "name": "Golf",
+          "sourceNames": [
+            "VW MIB supplier list"
+          ],
+          "catalogYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015
+          ],
+          "carplayYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015
+          ]
+        },
+        {
+          "name": "GTI",
+          "sourceNames": [
+            "VW MIB supplier list"
+          ],
+          "catalogYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015
+          ],
+          "carplayYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015
+          ]
+        },
+        {
           "name": "Jetta",
           "sourceNames": [
             "Volkswagen / Jetta"
@@ -4405,12 +4791,36 @@ window.DASHREV_VEHICLES = {
           "carplayYears": []
         },
         {
+          "name": "Tiguan",
+          "sourceNames": [
+            "VW MIB supplier list"
+          ],
+          "catalogYears": [
+            2021,
+            2020,
+            2019,
+            2018
+          ],
+          "carplayYears": [
+            2021,
+            2020,
+            2019,
+            2018
+          ]
+        },
+        {
           "name": "Touareg",
           "sourceNames": [
             "Volkswagen / Touareg"
           ],
           "catalogYears": [
+            2017,
+            2016,
+            2015,
+            2014,
+            2013,
             2012,
+            2011,
             2010,
             2009,
             2008,
@@ -4422,7 +4832,13 @@ window.DASHREV_VEHICLES = {
             2002
           ],
           "carplayYears": [
-            2012
+            2017,
+            2016,
+            2015,
+            2014,
+            2013,
+            2012,
+            2011
           ]
         }
       ]
@@ -4518,5 +4934,9 @@ window.DASHREV_VEHICLES = {
   "roadtopSource": "https://roadtop.com/",
   "roadtopChecked": "2026-12-11",
   "lexusScreenSource": "Supplier fitment sheet for Lexus replacement screens, dated 2026-12-11",
-  "lexusScreenChecked": "2026-12-14"
+  "lexusScreenChecked": "2026-12-14",
+  "fordSource": "https://carabc.cn/collections/ford",
+  "fordChecked": "2026-12-15",
+  "vwSource": "Supplier MIB module fit list (image from David) + VW of America SSP 890153; Touareg RNS 850 per David",
+  "vwChecked": "2026-12-15"
 };
