@@ -20,6 +20,15 @@ window.DASHREV_FIT_DATA = {
       "image": "assets/installations/audi-a7-c7-2015-carplay-640.webp"
     },
     {
+      "anchor": "install-audi-a3-2016",
+      "make": "Audi",
+      "model": "A3",
+      "year": 2016,
+      "label": "2016 Audi A3 e-tron",
+      "kind": "new",
+      "image": "assets/installations/audi-a3-etron-8v-2016-carplay-640.webp"
+    },
+    {
       "anchor": "install-x5-2012",
       "make": "BMW",
       "model": "X5",
@@ -98,7 +107,7 @@ window.DASHREV_FIT_DATA = {
       "year": 2015,
       "label": "2015 BMW X3",
       "kind": "new",
-      "image": "assets/installations/bmw-x3-f25-2015-carplay-640.webp"
+      "image": "assets/installations/bmw-x3-f25-2015-widescreen-after-640.webp"
     },
     {
       "anchor": "screen-upgrade",
