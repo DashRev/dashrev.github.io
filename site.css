@@ -238,6 +238,7 @@ select:focus,input:focus,textarea:focus{outline:none;border-color:var(--ink);box
 .faq-grid{display:grid;gap:24px}
 .faq-grid h2{font-size:var(--fs-h2)}
 @media (min-width:900px){.faq-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:64px}}
+.warranty-lead{margin-top:16px;color:var(--muted)}
 .faq details{border-bottom:1px solid var(--line)}
 .faq details:first-child{border-top:1px solid var(--line)}
 .faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:12px 0;cursor:pointer;list-style:none;font-weight:700;font-size:var(--fs-lg);line-height:1.35}
