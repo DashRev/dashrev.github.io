@@ -264,6 +264,8 @@
       <a href="land-rover-carplay.html">Range Rover CarPlay</a>
       <a href="vw-carplay.html">VW CarPlay</a>
       <a href="lexus-carplay.html">Lexus CarPlay</a>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="terms.html">Terms of service</a>
     </nav>
   </div>
   <div class="wrap footer-base"><p>© 2026 DashRev</p><p class="footer-legal">CarPlay is a trademark of Apple Inc. Android Auto is a trademark of Google LLC. DashRev is an independent installer and is not affiliated with, sponsored by, or endorsed by Apple Inc. or Google LLC. Vehicle names and logos are trademarks of their respective owners.</p></div>
@@ -310,6 +312,8 @@
   var errBox = document.getElementById('vin-error');
   var PRICES = {"iDrive 5/6": [250, 280], "EntryNav2": [300, null]};
   var WIRED_PRICE = 300;
+  var CONSENT_NOTE = "Optional. DashRev will only use it to text you this price: one message, no marketing. Message and data rates may apply. Reply STOP to opt out or HELP for help. <a class=\"text-link\" href=\"privacy.html\">Privacy policy</a> · <a class=\"text-link\" href=\"terms.html#sms\">Terms</a>";
+  var CONSENT_VERSION = "vin-price-v2";
   var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var BODY_ACTIVATE = 'Hi, can you activate CarPlay on my BMW?';
   var BODY_INSTALL = 'Hi, can you install CarPlay on my BMW?';
@@ -425,7 +429,7 @@
         '<input id="vin-phone-input" type="tel" inputmode="tel" autocomplete="tel" maxlength="32" placeholder="Mobile number">' +
         '<button class="btn" type="submit">Text me the price</button>' +
       '</form>' +
-      '<p class="small" id="vin-phone-note">Optional. Only used to text you this price. No marketing.</p>' +
+      '<p class="small" id="vin-phone-note">' + CONSENT_NOTE + '</p>' +
       '<p class="small vin-phone-status" id="vin-phone-status" role="status"></p>' +
       '<p class="vin-alt">Or <a class="text-link" href="' + smsLink(last.vin, book) + '">text us to book</a> <span class="nowrap">or <a class="text-link" href="tel:+16199537761">call (619) 953-7761</a></span></p>');
   }
@@ -448,7 +452,7 @@
       fetch(api + '/phone', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ vin: last.vin, phone: num, car: last.car })
+        body: JSON.stringify({ vin: last.vin, phone: num, car: last.car, consent: CONSENT_VERSION })
       }).then(function (r) {
         return r.json().then(function (body) { return { ok: r.ok, body: body }; });
       }).then(function (res) {
