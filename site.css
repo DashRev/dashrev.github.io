@@ -265,6 +265,7 @@ select:focus,input:focus,textarea:focus{outline:none;border-color:var(--ink);box
 .footer-links a{color:var(--on-dark-muted);text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
 .footer-links a:hover,.footer-contact a:hover{color:#fff}
 .footer-base{margin-top:32px;padding-top:20px;border-top:1px solid var(--ink-line);font-size:var(--fs-sm)}
+.footer-legal{margin-top:8px;max-width:80ch;line-height:1.5}
 @media (min-width:768px){.footer-grid{grid-template-columns:1.6fr 1fr 1fr}}
 @media (max-width:767px){.site-footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}.footer-links{grid-template-columns:1fr 1fr;column-gap:16px}}
 
