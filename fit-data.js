@@ -101,6 +101,15 @@ window.DASHREV_FIT_DATA = {
       "image": "assets/installations/bmw-550i-e60-thumb-640.webp"
     },
     {
+      "anchor": "install-m3-2015",
+      "make": "BMW",
+      "model": "M3",
+      "year": 2015,
+      "label": "2015 BMW M3",
+      "kind": "new",
+      "image": "assets/installations/bmw-m3-f80-2015-after-640.webp"
+    },
+    {
       "anchor": "install-x3-2015",
       "make": "BMW",
       "model": "X3",
