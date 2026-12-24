@@ -60,7 +60,89 @@ async function copyMessage(message, status) {
     status.textContent = 'Your message is selected. Use your device’s Copy command.';
   }
 }
-// Optional details live only in this result. No tracking, form submission or saved answers.
+// ---- Fit checker capture: the picks behind a message, saved under a short ref the message carries.
+// The one exception to the first line of this file: sent when the visitor taps Text, WhatsApp or Copy, or asks for the
+// price by text. Nothing is sent before that.
+const FIT_API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8788' : 'https://dashrev-vin.dashrev.workers.dev';
+const FIT_CONSENT = 'fit-price-v1';   // wording under the number field; change both together (dashrev-phone docs/consent-wording.md)
+let fitPicks = null, fitSent = '';
+function newRef() {   // no 0/O/1/I, so it survives being read aloud or retyped
+  const letters = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+  return [...crypto.getRandomValues(new Uint8Array(4))].map(n => letters[n % 32]).join('');
+}
+function sendFitTap(via) {
+  if (!fitPicks) return;
+  const body = JSON.stringify({ ...fitPicks(), via });
+  if (body === fitSent) return;   // the same button again with nothing changed
+  fitSent = body;
+  // Leaves in the background as the messaging app opens. If it can't, the customer's message still works.
+  try {
+    if (!navigator.sendBeacon?.(FIT_API + '/fit', body)) fetch(FIT_API + '/fit', { method: 'POST', body, keepalive: true }).catch(() => {});
+  } catch {}
+}
+document.addEventListener('click', event => {
+  const result = document.querySelector('#owner-result');
+  if (!result || result.hidden) return;
+  const link = event.target.closest?.('a,button');
+  if (!link || !(result.contains(link) || link.closest('.mobile-bar'))) return;
+  if (link.matches('[data-whatsapp]')) sendFitTap('whatsapp');
+  else if (link.matches('[data-copy-owner]')) sendFitTap('copy');
+  else if (link.matches('[data-sms]') || (link.matches('.mobile-bar .btn') && link.href.startsWith('sms:'))) sendFitTap('sms');
+});
+// VINs never contain I, O or Q, so those are a misread 1 or 0.
+function readVin(raw) {
+  const typed = raw.toUpperCase().replace(/^\s*VIN\b/, '').replace(/[^A-Z0-9]/g, '');
+  const vin = typed.replace(/I/g, '1').replace(/[OQ]/g, '0');
+  const values = { A:1, B:2, C:3, D:4, E:5, F:6, G:7, H:8, J:1, K:2, L:3, M:4, N:5, P:7, R:9, S:2, T:3, U:4, V:5, W:6, X:7, Y:8, Z:9 };
+  const weights = [8,7,6,5,4,3,2,10,0,9,8,7,6,5,4,3,2];
+  const rest = [...vin].reduce((sum, c, i) => sum + (/\d/.test(c) ? Number(c) : values[c]) * (weights[i] || 0), 0) % 11;
+  const note = !vin ? '' : vin.length !== 17 ? 'That’s ' + vin.length + ' character' + (vin.length === 1 ? '' : 's') + '. A VIN has 17.'
+    : vin[8] !== (rest === 10 ? 'X' : String(rest)) ? 'That VIN doesn’t check out. One wrong character is enough, so compare it once more.'
+    : vin !== typed ? 'Looks good. VINs never use the letters I, O or Q, so we changed them to 1 and 0.' : 'Looks good.';
+  return { vin, note, ok: note.startsWith('Looks good') };
+}
+// "Text me the price": the one way to reach us here without sending a message first.
+function addPriceForm(result) {
+  result.querySelector('.fit-price')?.remove();
+  const form = document.createElement('form');
+  form.className = 'fit-price';
+  form.noValidate = true;
+  form.innerHTML = `
+    <label for="fit-price-phone">Or have us text you the price</label>
+    <div class="fit-price-row"><input id="fit-price-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="32" placeholder="Mobile number" aria-describedby="fit-price-note">
+      <button class="btn btn-outline" type="submit">Text me the price</button></div>
+    <div class="fit-hp" aria-hidden="true"><label>Company<input name="company" type="text" tabindex="-1" autocomplete="off"></label></div>
+    <p class="small" id="fit-price-note">Optional. DashRev will only use it to text you this price: one message, no marketing. Message and data rates may apply. Reply STOP to opt out or HELP for help. <a class="text-link" href="privacy.html">Privacy policy</a> · <a class="text-link" href="terms.html#sms">Terms</a></p>
+    <p class="status-note" role="status"></p>`;
+  result.querySelector('.message-preview').before(form);
+  const input = form.querySelector('[type=tel]'), button = form.querySelector('button'), status = form.querySelector('[role=status]');
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (button.disabled) return;
+    const phone = input.value.trim(), digits = phone.replace(/\D/g, '').length;
+    if (digits < 10 || digits > 15 || /[a-z]/i.test(phone)) {
+      status.textContent = 'That number doesn’t look right. Check it and try again.';
+      input.focus();
+      return;
+    }
+    button.disabled = true; button.textContent = 'Sending…'; status.textContent = '';
+    let answer = '';
+    try {
+      const response = await fetch(FIT_API + '/fit', { method: 'POST', body: JSON.stringify({ ...fitPicks(), via: 'price', phone,
+        consent: FIT_CONSENT, company: form.elements.company.value }), signal: AbortSignal.timeout?.(15000) });
+      answer = (await response.json()).status;
+    } catch {}
+    if (answer === 'ok') {
+      for (const part of form.children) part.hidden = part !== status;
+      status.classList.add('fit-price-ok');
+      status.textContent = 'Got it. We’ll text ' + phone + ', usually within the hour.';
+      return;
+    }
+    button.disabled = false; button.textContent = 'Text me the price';
+    status.textContent = (answer === 'rate_limited' ? 'Too many tries from this connection.' : 'That didn’t go through.') + ' Use the text button above instead.';
+  });
+}
+// Optional details live only in this result until the visitor taps one of its buttons.
 function prepareOwnerReply(result, { make, model, year, car, listed, activation, manual = false }) {
   const data = window.DASHREV_FIT_DATA;
   const brand = listed && data?.options[make];
@@ -84,6 +166,36 @@ function prepareOwnerReply(result, { make, model, year, car, listed, activation,
       <label>City<input data-city type="text" autocomplete="address-level2" maxlength="60"></label></div>
     </details>`;
   result.querySelector('.actions').before(box);
+  const ref = newRef();
+  let vinField = null;
+  if (activation) {
+    const field = document.createElement('div');
+    field.className = 'fit-vin';
+    field.innerHTML = `<label for="fit-vin">Your VIN, to check activation (optional)</label>
+      <input id="fit-vin" data-vin type="text" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="17 characters" aria-describedby="fit-vin-note">
+      <p class="small" id="fit-vin-note" role="status">On your registration or the driver’s door jamb.</p>`;
+    box.querySelector('.fit-more').before(field);
+    vinField = field.querySelector('input');
+    const vinNote = field.querySelector('p');
+    const judge = () => {
+      const { vin, note, ok } = readVin(vinField.value);
+      if (ok) vinField.value = vin;
+      vinNote.textContent = note || 'On your registration or the driver’s door jamb.';
+      vinNote.classList.toggle('fit-vin-ok', ok);
+      vinField.setAttribute('aria-invalid', String(Boolean(note) && !ok));
+    };
+    vinField.addEventListener('change', judge);
+    // Speak up while typing only once the VIN is complete.
+    vinField.addEventListener('input', () => { if (readVin(vinField.value).vin.length >= 17) judge(); });
+  }
+  addPriceForm(result);
+  let tapNote = result.querySelector('.fit-ref');
+  if (!tapNote) {
+    tapNote = document.createElement('p');
+    tapNote.className = 'small fit-ref';
+    (result.querySelector('.handoff-note') || result.querySelector('.actions')).after(tapNote);
+  }
+  tapNote.textContent = 'When you tap Text, WhatsApp or Copy, we also get these details as Ref ' + ref + ', so we can match your message.';
   const prices = box.querySelector('.fit-prices');
   let preference = '';
   if (choices.length > 1) {
@@ -149,10 +261,15 @@ function prepareOwnerReply(result, { make, model, year, car, listed, activation,
     const ask = listed ? 'Can you confirm fit and the installed price?' : 'Could you check what fits and the installed price?';
     // Activation covers Android Auto too ($350 on the activation page), so Android owners still send the VIN.
     const coded = { Android: 'Android Auto', Both: 'CarPlay and Android Auto' }[phone] || 'CarPlay';
-    const vin = activation ? 'Please also check ' + coded + ' activation. My VIN is [add VIN].' : '';
-    const location = city ? 'My installation location is ' + city + '.' : 'My installation location is: ';
+    const typedVin = vinField ? readVin(vinField.value).vin : '';
+    const vin = activation ? 'Please also check ' + coded + ' activation. ' + (typedVin ? 'My VIN is ' + typedVin + '.' : 'I’ll send my VIN.') : '';
+    const code = 'Ref ' + ref + '.';
+    // Without a city the message ends on the open question, so it can be typed right there.
+    const location = city ? ['My installation location is ' + city + '.', code] : [code, 'My installation location is: '];
     const text = ['Hi DashRev! My vehicle is ' + car + '.', want, platform, ask,
-      'I’ll attach a photo of my main menu.', vin, location].filter(Boolean).join(' ');
+      'I’ll attach a photo of my main menu.', vin, ...location].filter(Boolean).join(' ');
+    fitPicks = () => ({ ref, car, want: preference, platform: phone, city, vin: typedVin,
+      page: window.location.pathname.split('/').pop().replace('.html', '') || 'index' });
     setContactLinks(result, text);
     result.querySelector('#owner-message').value = text;
     result.querySelector('[data-owner-copy-status]').textContent = '';

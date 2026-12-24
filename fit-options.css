@@ -18,3 +18,17 @@ body[data-make] #pricing { scroll-margin-top: 112px; }
 .fit-proof a { text-decoration: none; font-size: 1rem; }
 .fit-proof a:hover span { text-decoration: underline; }
 .fit-prices button:last-child[aria-pressed=true] { background: var(--bg-soft); border-color: var(--ink); color: var(--ink); }
+/* VIN box, "Text me the price" and the ref note (fit checker capture). */
+.fit-vin label, .fit-price > label { display: block; font-size: .9rem; font-weight: 600; margin-bottom: 4px; }
+.fit-vin input { min-width: 0; width: 100%; font-size: 16px; text-transform: uppercase; }
+.fit-vin input::placeholder { text-transform: none; }
+.fit-vin p { margin-top: 4px; }
+.fit-vin input[aria-invalid=true] { border-color: var(--red); }
+.fit-vin .fit-vin-ok, .fit-price .fit-price-ok { color: #127A3A; font-weight: 600; }
+.fit-price { display: grid; gap: 6px; min-width: 0; padding-top: 14px; border-top: 1px solid var(--line); }
+.fit-price [hidden] { display: none; }
+.fit-price-row { display: flex; gap: 10px; }
+.fit-price-row input { flex: 1; min-width: 0; font-size: 16px; }
+.fit-price-row .btn { flex: none; }
+.fit-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+@media (max-width: 560px) { .fit-price-row { flex-direction: column; } .fit-price-row .btn { width: 100%; } }
