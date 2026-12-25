@@ -1002,6 +1002,138 @@ window.DASHREV_VEHICLES = {
           ]
         },
         {
+          "name": "M2",
+          "sourceNames": [
+            "DashRev: same dash as the regular model"
+          ],
+          "catalogYears": [
+            2020,
+            2019,
+            2018,
+            2017,
+            2016
+          ],
+          "carplayYears": [
+            2020,
+            2019,
+            2018,
+            2017,
+            2016
+          ]
+        },
+        {
+          "name": "M3",
+          "sourceNames": [
+            "DashRev: same dash as the regular model"
+          ],
+          "catalogYears": [
+            2018,
+            2017,
+            2016,
+            2015,
+            2013,
+            2012,
+            2011,
+            2010,
+            2009,
+            2008
+          ],
+          "carplayYears": [
+            2018,
+            2017,
+            2016,
+            2015,
+            2013,
+            2012,
+            2011,
+            2010,
+            2009,
+            2008
+          ]
+        },
+        {
+          "name": "M4",
+          "sourceNames": [
+            "DashRev: same dash as the regular model"
+          ],
+          "catalogYears": [
+            2020,
+            2019,
+            2018,
+            2017,
+            2016,
+            2015
+          ],
+          "carplayYears": [
+            2020,
+            2019,
+            2018,
+            2017,
+            2016,
+            2015
+          ]
+        },
+        {
+          "name": "M5",
+          "sourceNames": [
+            "DashRev: same dash as the regular model"
+          ],
+          "catalogYears": [
+            2020,
+            2019,
+            2018,
+            2016,
+            2015,
+            2014,
+            2013,
+            2010,
+            2009,
+            2008,
+            2007,
+            2006
+          ],
+          "carplayYears": [
+            2020,
+            2019,
+            2018,
+            2016,
+            2015,
+            2014,
+            2013,
+            2010,
+            2009,
+            2008,
+            2007,
+            2006
+          ]
+        },
+        {
+          "name": "M6",
+          "sourceNames": [
+            "DashRev: same dash as the regular model"
+          ],
+          "catalogYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014,
+            2013,
+            2012
+          ],
+          "carplayYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014,
+            2013,
+            2012
+          ]
+        },
+        {
           "name": "X1",
           "sourceNames": [
             "BMW / X1"
@@ -1127,6 +1259,32 @@ window.DASHREV_VEHICLES = {
           ]
         },
         {
+          "name": "X5 M",
+          "sourceNames": [
+            "DashRev: same dash as the regular model"
+          ],
+          "catalogYears": [
+            2018,
+            2017,
+            2016,
+            2015,
+            2013,
+            2012,
+            2011,
+            2010
+          ],
+          "carplayYears": [
+            2018,
+            2017,
+            2016,
+            2015,
+            2013,
+            2012,
+            2011,
+            2010
+          ]
+        },
+        {
           "name": "X6",
           "sourceNames": [
             "BMW / X6"
@@ -1158,6 +1316,36 @@ window.DASHREV_VEHICLES = {
             2010,
             2009,
             2008
+          ]
+        },
+        {
+          "name": "X6 M",
+          "sourceNames": [
+            "DashRev: same dash as the regular model"
+          ],
+          "catalogYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014,
+            2013,
+            2012,
+            2011,
+            2010
+          ],
+          "carplayYears": [
+            2019,
+            2018,
+            2017,
+            2016,
+            2015,
+            2014,
+            2013,
+            2012,
+            2011,
+            2010
           ]
         },
         {
@@ -4938,5 +5126,7 @@ window.DASHREV_VEHICLES = {
   "fordSource": "https://carabc.cn/collections/ford",
   "fordChecked": "2026-12-15",
   "vwSource": "Supplier MIB module fit list (image from David) + VW of America SSP 890153; Touareg RNS 850 per David",
-  "vwChecked": "2026-12-15"
+  "vwChecked": "2026-12-15",
+  "bmwMSource": "David, 2026-12-24: M cars use the same interior parts as the regular model. Years = the regular body's years here, limited to US model years (NHTSA vPIC model lists).",
+  "bmwMChecked": "2026-12-24"
 };

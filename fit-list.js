@@ -1,7 +1,7 @@
 'use strict';
 // Supplier screening windows; confirm hardware before quoting.
 window.DASHREV_FIT_LIST = {
-  "updated": "2026-12-15",
+  "updated": "2026-12-24",
   "years": [
     2004,
     2023
@@ -60,7 +60,20 @@ window.DASHREV_FIT_LIST = {
                 2019,
                 2020
               ],
-              "img": "bmw-f22"
+              "img": "bmw-f22",
+              "m": [
+                {
+                  "model": "M2",
+                  "chassis": "F87",
+                  "years": [
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ]
+                }
+              ]
             },
             {
               "model": "3 Series",
@@ -77,7 +90,21 @@ window.DASHREV_FIT_LIST = {
                 2012,
                 2013
               ],
-              "img": "bmw-e90"
+              "img": "bmw-e90",
+              "m": [
+                {
+                  "model": "M3",
+                  "chassis": "E90 · E92 · E93",
+                  "years": [
+                    2008,
+                    2009,
+                    2010,
+                    2011,
+                    2012,
+                    2013
+                  ]
+                }
+              ]
             },
             {
               "model": "3 Series",
@@ -94,7 +121,19 @@ window.DASHREV_FIT_LIST = {
                 2019,
                 2020
               ],
-              "img": "bmw-f30"
+              "img": "bmw-f30",
+              "m": [
+                {
+                  "model": "M3",
+                  "chassis": "F80",
+                  "years": [
+                    2015,
+                    2016,
+                    2017,
+                    2018
+                  ]
+                }
+              ]
             },
             {
               "model": "4 Series",
@@ -109,7 +148,21 @@ window.DASHREV_FIT_LIST = {
                 2019,
                 2020
               ],
-              "img": "bmw-f32"
+              "img": "bmw-f32",
+              "m": [
+                {
+                  "model": "M4",
+                  "chassis": "F82 · F83",
+                  "years": [
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ]
+                }
+              ]
             },
             {
               "model": "5 Series",
@@ -123,7 +176,20 @@ window.DASHREV_FIT_LIST = {
                 2009,
                 2010
               ],
-              "img": "bmw-e60"
+              "img": "bmw-e60",
+              "m": [
+                {
+                  "model": "M5",
+                  "chassis": "E60",
+                  "years": [
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010
+                  ]
+                }
+              ]
             },
             {
               "model": "5 Series",
@@ -140,7 +206,19 @@ window.DASHREV_FIT_LIST = {
                 2016,
                 2017
               ],
-              "img": "bmw-f10"
+              "img": "bmw-f10",
+              "m": [
+                {
+                  "model": "M5",
+                  "chassis": "F10",
+                  "years": [
+                    2013,
+                    2014,
+                    2015,
+                    2016
+                  ]
+                }
+              ]
             },
             {
               "model": "5 Series",
@@ -152,7 +230,18 @@ window.DASHREV_FIT_LIST = {
                 2019,
                 2020
               ],
-              "img": "bmw-g30"
+              "img": "bmw-g30",
+              "m": [
+                {
+                  "model": "M5",
+                  "chassis": "F90",
+                  "years": [
+                    2018,
+                    2019,
+                    2020
+                  ]
+                }
+              ]
             },
             {
               "model": "6 Series",
@@ -168,7 +257,23 @@ window.DASHREV_FIT_LIST = {
                 2018,
                 2019
               ],
-              "img": "bmw-f06"
+              "img": "bmw-f06",
+              "m": [
+                {
+                  "model": "M6",
+                  "chassis": "F06 · F12 · F13",
+                  "years": [
+                    2012,
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019
+                  ]
+                }
+              ]
             },
             {
               "model": "7 Series",
@@ -285,7 +390,19 @@ window.DASHREV_FIT_LIST = {
                 2012,
                 2013
               ],
-              "img": "bmw-e70"
+              "img": "bmw-e70",
+              "m": [
+                {
+                  "model": "X5 M",
+                  "chassis": "E70",
+                  "years": [
+                    2010,
+                    2011,
+                    2012,
+                    2013
+                  ]
+                }
+              ]
             },
             {
               "model": "X5",
@@ -298,7 +415,19 @@ window.DASHREV_FIT_LIST = {
                 2017,
                 2018
               ],
-              "img": "bmw-f15"
+              "img": "bmw-f15",
+              "m": [
+                {
+                  "model": "X5 M",
+                  "chassis": "F85",
+                  "years": [
+                    2015,
+                    2016,
+                    2017,
+                    2018
+                  ]
+                }
+              ]
             },
             {
               "model": "X6",
@@ -313,7 +442,20 @@ window.DASHREV_FIT_LIST = {
                 2013,
                 2014
               ],
-              "img": "bmw-e71"
+              "img": "bmw-e71",
+              "m": [
+                {
+                  "model": "X6 M",
+                  "chassis": "E71",
+                  "years": [
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014
+                  ]
+                }
+              ]
             },
             {
               "model": "X6",
@@ -327,7 +469,20 @@ window.DASHREV_FIT_LIST = {
                 2018,
                 2019
               ],
-              "img": "bmw-f16"
+              "img": "bmw-f16",
+              "m": [
+                {
+                  "model": "X6 M",
+                  "chassis": "F86",
+                  "years": [
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019
+                  ]
+                }
+              ]
             }
           ]
         },

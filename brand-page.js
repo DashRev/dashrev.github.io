@@ -38,7 +38,6 @@
     const line = document.createElement('p');
     line.textContent = text;
     note.append(line);
-    return line;
   }
 
   function lexusOptions(data, y) {
@@ -84,19 +83,12 @@
     } else {
       verdict.textContent = form.dataset.start
         ? 'CarPlay on your factory screen from $' + form.dataset.start + ' installed.'
-        : 'CarPlay kits are listed for your BMW.';
+        : 'CarPlay kits are listed for your ' + make + '.';
       if (data.hint) addNote(data.hint);
       addNote('Text us a photo of your main menu and we’ll confirm the kit and installed price.');
     }
     const vinLink = document.querySelector('[data-vin-link]');
-    if (vinLink) vinLink.hidden = activation;
-    if (activation) {
-      const link = document.createElement('a');
-      link.className = 'text-link';
-      link.href = 'bmw-carplay-activation.html#vin-check';
-      link.textContent = 'Check your VIN for BMW CarPlay activation';
-      addNote('').append(link);
-    }
+    if (vinLink) vinLink.hidden = activation;   // the result has its own VIN box
     prepareOwnerReply(result, { make, model: model.value, year: y, car, listed, activation });
     result.querySelector('[data-sms]').textContent = listed ? 'Text us for a price' : 'Text us to check';
     showResult(form, result, title);

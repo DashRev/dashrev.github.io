@@ -4,153 +4,196 @@ window.DASHREV_FIT_DATA = {
     {
       "anchor": "install-range-rover-2015",
       "make": "Land Rover",
-      "model": "Range Rover",
       "year": 2015,
       "label": "2015 Range Rover",
+      "fits": {
+        "Range Rover": [2013,2014,2015,2016,2017,2018]
+      },
       "kind": "kept",
       "image": "assets/installations/range-rover-l405-2015-carplay-640.webp"
     },
     {
       "anchor": "install-audi-a7-2015",
       "make": "Audi",
-      "model": "A7",
       "year": 2015,
       "label": "2015 Audi A7",
+      "fits": {
+        "A7": [2010,2011,2012,2013,2014,2015,2016,2017,2018],
+        "S7": [2012,2013,2014,2015,2016,2017]
+      },
       "kind": "kept",
       "image": "assets/installations/audi-a7-c7-2015-carplay-640.webp"
     },
     {
       "anchor": "install-audi-a3-2016",
       "make": "Audi",
-      "model": "A3",
       "year": 2016,
       "label": "2016 Audi A3 e-tron",
+      "fits": {
+        "A3": [2014,2015,2016,2017,2018,2019],
+        "S3": [2014,2015,2016,2017,2018,2019]
+      },
       "kind": "new",
       "image": "assets/installations/audi-a3-etron-8v-2016-carplay-640.webp"
     },
     {
       "anchor": "install-x5-2012",
       "make": "BMW",
-      "model": "X5",
       "year": 2012,
       "label": "2012 BMW X5",
+      "fits": {
+        "X5": [2007,2008,2009,2010,2011,2012,2013],
+        "X5 M": [2010,2011,2012,2013]
+      },
       "kind": "new",
       "image": "assets/installations/bmw-x5-e70-2012-after-640.webp"
     },
     {
       "anchor": "install-328d-wagon-f31",
       "make": "BMW",
-      "model": "3 Series",
       "year": 2015,
       "label": "2015 BMW 328d Wagon",
+      "fits": {
+        "3 Series": [2014,2015,2016,2017,2018]
+      },
       "kind": "new",
       "image": "assets/installations/bmw-328d-wagon-f31-after-640.webp"
     },
     {
       "anchor": "install-328i-convertible-2011",
       "make": "BMW",
-      "model": "3 Series",
       "year": 2011,
       "label": "2011 BMW 328i Convertible",
+      "fits": {
+        "3 Series": [2006,2007,2008,2009,2010,2011],
+        "M3": [2008,2009,2010,2011,2012,2013]
+      },
       "kind": "new",
       "image": "assets/installations/bmw-328i-convertible-e93-2011-after-640.webp"
     },
     {
       "anchor": "install-3-series-2013",
       "make": "BMW",
-      "model": "3 Series",
       "year": 2013,
       "label": "2013 BMW 3 Series",
+      "fits": {
+        "3 Series": [2014,2015,2016,2017,2018]
+      },
       "kind": "new",
       "image": "assets/installations/bmw-3-series-f30-2013-after-640.webp"
     },
     {
       "anchor": "install-x6m-2012",
       "make": "BMW",
-      "model": "X6",
       "year": 2012,
       "label": "2012 BMW X6 M",
+      "fits": {
+        "X6": [2008,2009,2010,2011,2012,2013,2014],
+        "X6 M": [2010,2011,2012,2013,2014]
+      },
       "kind": "new",
       "image": "assets/installations/bmw-x6m-e71-2012-after-640.webp"
     },
     {
       "anchor": "install-750li-2015",
       "make": "BMW",
-      "model": "7 Series",
       "year": 2015,
       "label": "2015 BMW 750Li",
+      "fits": {
+        "7 Series": [2009,2010,2011,2012,2013,2014,2015]
+      },
       "kind": "new",
       "image": "assets/installations/bmw-750li-f02-2015-after-640.webp"
     },
     {
-      "anchor": "install-535i-gt-2015",
+      "anchor": "install-activehybrid5-f10",
       "make": "BMW",
-      "model": "5 Series",
-      "year": 2015,
-      "label": "2015 BMW 535i GT",
+      "year": null,
+      "label": "BMW ActiveHybrid 5",
+      "fits": {
+        "5 Series": [2011,2012,2013,2014,2015,2016],
+        "M5": [2013,2014,2015,2016]
+      },
       "kind": "new",
-      "image": "assets/installations/bmw-535i-gt-f07-2015-after-640.webp?v=2"
+      "image": "assets/installations/bmw-activehybrid5-f10-after-640.webp"
     },
     {
       "anchor": "install-550i-e60",
       "make": "BMW",
-      "model": "5 Series",
       "year": 2007,
       "label": "2007 BMW 550i",
+      "fits": {
+        "5 Series": [2005,2006,2007,2008,2009],
+        "M5": [2006,2007,2008,2009,2010]
+      },
       "kind": "new",
       "image": "assets/installations/bmw-550i-e60-thumb-640.webp"
     },
     {
       "anchor": "install-m3-2015",
       "make": "BMW",
-      "model": "M3",
       "year": 2015,
       "label": "2015 BMW M3",
+      "fits": {
+        "M3": [2015,2016,2017,2018]
+      },
       "kind": "new",
       "image": "assets/installations/bmw-m3-f80-2015-after-640.webp"
     },
     {
       "anchor": "install-x3-2015",
       "make": "BMW",
-      "model": "X3",
       "year": 2015,
       "label": "2015 BMW X3",
+      "fits": {
+        "X3": [2011,2012,2013,2014,2015,2016,2017]
+      },
       "kind": "new",
       "image": "assets/installations/bmw-x3-f25-2015-widescreen-after-640.webp"
     },
     {
       "anchor": "screen-upgrade",
       "make": "BMW",
-      "model": "X5",
       "year": 2009,
       "label": "2009 BMW X5",
+      "fits": {
+        "X5": [2007,2008,2009,2010,2011,2012,2013],
+        "X5 M": [2010,2011,2012,2013]
+      },
       "kind": "new",
       "image": "assets/bmw-x5-e70-2009-after.jpg"
     },
     {
       "anchor": "install-x5-2013",
       "make": "BMW",
-      "model": "X5",
       "year": 2013,
       "label": "2013 BMW X5",
+      "fits": {
+        "X5": [2007,2008,2009,2010,2011,2012,2013],
+        "X5 M": [2010,2011,2012,2013]
+      },
       "kind": "kept",
       "image": "assets/installations/bmw-x5-e70-2013-carplay-640.webp"
     },
     {
       "anchor": "install-328i-2015",
       "make": "BMW",
-      "model": "3 Series",
       "year": 2015,
       "label": "2015 BMW 328i GT",
+      "fits": {
+        "3 Series": [2014,2015,2016,2017,2018]
+      },
       "kind": "kept",
       "image": "assets/installations/bmw-328i-gt-f34-2015-carplay-640.webp"
     },
     {
       "anchor": "install-touareg-2012",
       "make": "Volkswagen",
-      "model": "Touareg",
       "year": 2012,
       "label": "2012 VW Touareg",
+      "fits": {
+        "Touareg": [2011,2012,2013,2014,2015,2016,2017]
+      },
       "kind": "kept",
       "image": "assets/installations/vw-touareg-7p-2012-carplay-640.webp"
     }
@@ -161,11 +204,13 @@ window.DASHREV_FIT_DATA = {
         "kept": 400,
         "new": 500
       },
-      "page": "bmw-carplay.html"
+      "page": "bmw-carplay.html",
+      "activation": 250
     },
     "Audi": {
       "prices": {
-        "kept": 500
+        "kept": 500,
+        "new": 500
       },
       "page": "audi-carplay.html"
     },
@@ -189,194 +234,56 @@ window.DASHREV_FIT_DATA = {
       "page": "lexus-carplay.html"
     }
   },
-  "lexus": {
-    "CT": {
-      "kept": [
-        2015,
-        2016,
-        2017,
-        2018,
-        2019
-      ],
-      "new": [
-        2019,
-        2018,
-        2017,
-        2016,
-        2015,
-        2014,
-        2013,
-        2012,
-        2011
-      ]
+  "years": {
+    "Audi": {
+      "new": {
+        "A3": [2014,2015,2016,2017,2018,2019],
+        "A4": [2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021],
+        "A5": [2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021],
+        "A6": [2012,2013,2014,2015,2016,2017,2018],
+        "A7": [2011,2012,2013,2014,2015,2016,2017,2018],
+        "Q5": [2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020],
+        "Q3": [2014,2015,2016,2017,2018],
+        "A1": [2013,2014,2015,2016,2017,2018],
+        "S3": [2014,2015,2016,2017,2018,2019],
+        "S4": [2013,2014,2015,2016],
+        "S5": [2013,2014,2015,2016],
+        "S6": [2012,2013,2014,2015,2016,2017],
+        "S7": [2012,2013,2014,2015,2016,2017],
+        "SQ5": [2013,2014,2015,2016,2017]
+      }
     },
-    "ES": {
-      "kept": [
-        2014,
-        2015,
-        2016,
-        2017,
-        2018,
-        2019
-      ],
-      "new": [
-        2022,
-        2021,
-        2020,
-        2019,
-        2018,
-        2017,
-        2016,
-        2015,
-        2014,
-        2013
-      ]
-    },
-    "GS": {
-      "kept": [
-        2013,
-        2014,
-        2015,
-        2016,
-        2017,
-        2018,
-        2019
-      ],
-      "new": [
-        2019,
-        2018,
-        2017,
-        2016,
-        2015,
-        2014,
-        2013
-      ]
-    },
-    "GX": {
-      "kept": [],
-      "new": []
-    },
-    "IS": {
-      "kept": [
-        2014,
-        2015,
-        2016,
-        2017,
-        2018,
-        2019
-      ],
-      "new": [
-        2022,
-        2021,
-        2020,
-        2019,
-        2018,
-        2017,
-        2016,
-        2015,
-        2014
-      ]
-    },
-    "LC": {
-      "kept": [
-        2017,
-        2018,
-        2019
-      ],
-      "new": []
-    },
-    "LS": {
-      "kept": [
-        2014,
-        2015,
-        2016,
-        2017,
-        2018,
-        2019
-      ],
-      "new": []
-    },
-    "LX": {
-      "kept": [
-        2014,
-        2015,
-        2016,
-        2017,
-        2018,
-        2019,
-        2020,
-        2021
-      ],
-      "new": []
-    },
-    "NX": {
-      "kept": [
-        2014,
-        2015,
-        2016,
-        2017,
-        2018,
-        2019
-      ],
-      "new": [
-        2021,
-        2020,
-        2019,
-        2018,
-        2017,
-        2016,
-        2015,
-        2014
-      ]
-    },
-    "RC": {
-      "kept": [
-        2014,
-        2015,
-        2016,
-        2017,
-        2018,
-        2019
-      ],
-      "new": []
-    },
-    "RX": {
-      "kept": [
-        2016,
-        2017,
-        2018,
-        2019
-      ],
-      "new": [
-        2022,
-        2021,
-        2020,
-        2019,
-        2018,
-        2017,
-        2016,
-        2015,
-        2014,
-        2013,
-        2012,
-        2011,
-        2010
-      ]
-    },
-    "SC": {
-      "kept": [],
-      "new": []
-    },
-    "UX": {
-      "kept": [
-        2018,
-        2019
-      ],
-      "new": [
-        2021,
-        2020,
-        2019
-      ]
+    "Lexus": {
+      "kept": {
+        "CT": [2015,2016,2017,2018,2019],
+        "ES": [2014,2015,2016,2017,2018,2019],
+        "GS": [2013,2014,2015,2016,2017,2018,2019],
+        "GX": [],
+        "IS": [2014,2015,2016,2017,2018,2019],
+        "LC": [2017,2018,2019],
+        "LS": [2014,2015,2016,2017,2018,2019],
+        "LX": [2014,2015,2016,2017,2018,2019,2020,2021],
+        "NX": [2014,2015,2016,2017,2018,2019],
+        "RC": [2014,2015,2016,2017,2018,2019],
+        "RX": [2016,2017,2018,2019],
+        "SC": [],
+        "UX": [2018,2019]
+      },
+      "new": {
+        "CT": [2019,2018,2017,2016,2015,2014,2013,2012,2011],
+        "ES": [2022,2021,2020,2019,2018,2017,2016,2015,2014,2013],
+        "GS": [2019,2018,2017,2016,2015,2014,2013],
+        "GX": [],
+        "IS": [2022,2021,2020,2019,2018,2017,2016,2015,2014],
+        "LC": [],
+        "LS": [],
+        "LX": [],
+        "NX": [2021,2020,2019,2018,2017,2016,2015,2014],
+        "RC": [],
+        "RX": [2022,2021,2020,2019,2018,2017,2016,2015,2014,2013,2012,2011,2010],
+        "SC": [],
+        "UX": [2021,2020,2019]
+      }
     }
   }
 };

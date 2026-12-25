@@ -8,7 +8,7 @@
 /* Toolbar: lookup, views and make filter */
 .fit-tools{position:sticky;top:var(--fit-header-height,64px);z-index:15;background:#FFFFFFF2;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .fit-tools .wrap{display:flex;flex-direction:column;gap:12px;padding-block:14px}
-.fit-lookup{display:flex;gap:12px;align-items:end}
+.fit-lookup{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
 .fit-field{display:flex;flex-direction:column;gap:6px;font-size:var(--fs-sm);font-weight:600;color:var(--text)}
 .fit-field select,.fit-field input{min-height:48px}
 .fit-year{flex:0 0 150px}
@@ -24,12 +24,15 @@
 .fit-makes button:disabled{opacity:.4;cursor:default}
 @media (any-pointer:coarse){.fit-makes button{min-height:44px}}
 
-/* Results */
-.fit-list{padding:clamp(28px,2rem + 1vw,48px) 0 var(--section)}
-.fit-verdict{margin-bottom:28px;padding:16px 20px;border-radius:var(--radius-sm);border:1px solid var(--line);background:var(--bg-soft)}
+/* The answer, right under the search box */
+.fit-verdict{order:1;flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding:12px 16px;border-radius:var(--radius-sm);border:1px solid var(--line);background:var(--bg-soft)}
+.fit-verdict[hidden]{display:none}
+.fit-verdict p{margin:0}
 .fit-verdict.is-yes{border-left:4px solid #1E8E4E}
 .fit-verdict.is-ask{border-left:4px solid var(--red-btn)}
-.fit-verdict a{font-weight:600;text-decoration-color:var(--red)}
+
+/* Results */
+.fit-list{padding:clamp(28px,2rem + 1vw,48px) 0 var(--section)}
 .fit-make+.fit-make{margin-top:56px}
 .fit-make-head{display:flex;align-items:center;gap:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .fit-make-head img{width:40px;height:40px;object-fit:contain;filter:brightness(.25)}
@@ -126,7 +129,6 @@
 
 @media (max-width:1100px){
   .fit-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .fit-lookup{flex-wrap:wrap}
   .fit-views{margin-left:0}
   .fit-more .wrap{grid-template-columns:1fr;gap:32px}
 }
@@ -134,6 +136,8 @@
   .fit-tools{position:static}
   .fit-lookup{display:grid;grid-template-columns:120px 1fr;gap:10px}
   .fit-search{max-width:none}
+  .fit-verdict{grid-column:1/-1;order:0;padding:12px 14px}
+  .fit-verdict .btn{flex:1 1 100%}
   .fit-views{grid-column:1/-1;margin:0}
   .fit-views button{flex:1}
   .fit-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}

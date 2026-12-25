@@ -6,6 +6,7 @@ body[data-make] #pricing { scroll-margin-top: 112px; }
   background: #fff; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); cursor: pointer; }
 .fit-prices button span, .fit-proof small { display: block; font-size: .82rem; font-weight: 500; margin-top: 3px; }
 .fit-prices button:last-child { flex: 1 1 100%; text-align: center; }
+.fit-prices button[data-screen=activation] { flex-basis: 100%; }
 .fit-prices button[aria-pressed=true] { color: #fff; background: var(--ink); border-color: var(--ink); }
 .fit-proof a { display: flex; gap: 12px; align-items: center; padding: 6px 0; color: var(--ink); font-weight: 650; line-height: 1.3; }
 .fit-proof img { width: 80px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 7px; }
@@ -23,6 +24,7 @@ body[data-make] #pricing { scroll-margin-top: 112px; }
 .fit-vin input { min-width: 0; width: 100%; font-size: 16px; text-transform: uppercase; }
 .fit-vin input::placeholder { text-transform: none; }
 .fit-vin p { margin-top: 4px; }
+.fit-vin a { display: inline-flex; align-items: center; min-height: 44px; }
 .fit-vin input[aria-invalid=true] { border-color: var(--red); }
 .fit-vin .fit-vin-ok, .fit-price .fit-price-ok { color: #127A3A; font-weight: 600; }
 .fit-price { display: grid; gap: 6px; min-width: 0; padding-top: 14px; border-top: 1px solid var(--line); }
