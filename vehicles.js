@@ -75,6 +75,7 @@
     [/ evoque(?= )/g, ' range rover evoque'], [/ clubman(?= )/g, ' cooper clubman'], [/ prado(?= )/g, ' land cruiser prado'],
     [/ (?:alltrack|sportwagen|sportwagon)(?= )/g, ' golf'], [/ metris(?= )/g, ' vclass'], [/ g ?wag[oe]n(?= )/g, ' gclass'],
     [/ (?:carrera(?! gt )|targa)(?= )/g, ' 911'], [/ 718(?= )/g, ' 982'], [/ a8 ?l(?= )/g, ' a8'], [/ i3s(?= )/g, ' i3'], [/ (328|335)ci(?= )/g, ' $1i'],
+    [/ (?:tuareg|toureg|tourag|touarag|touarge|tourage)(?= )/g, ' touareg'],
   ];
   // Cars whose name contains one on the list but that are not it. x3m and x4m are there so "x3 m" isn't read as an X3.
   const NOT_THESE = [['velar'], ['lincoln'], ['mach'], ['lightning'], ['trac'], ['prime'], ['solara'], ['gr'], ['cross', 'corolla'], ['cross', 'yaris'],
@@ -124,7 +125,8 @@
       if (MAKE[w]) { if (w === 'cooper' || w === 'amg') names.add(w); }
       else if (t && (!makes.size || makes.has(t.make))) { names.add(t.unit); if (/^\d+$/.test(w)) sure = false; }
       else if (pool.some((e) => e.units.includes(w))) names.add(w);
-      else if (pool.some((e) => e.codes.includes(w)) && (w.length > 2 || makes.size)) codes.push(w);
+      // A two-character code (B8, 4G) counts next to its make or as the whole search: "c7 corvette" is not an Audi.
+      else if (pool.some((e) => e.codes.includes(w)) && (w.length > 2 || makes.size || list.length === 1)) codes.push(w);
       else rest.push(w);
     }
     if (NOT_THESE.some((car) => car.every((w) => names.has(w) || rest.includes(w)))) return none;

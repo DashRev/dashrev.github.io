@@ -186,7 +186,9 @@ function prepareOwnerReply(result, { make, model, year, car, listed, activation,
   result.querySelector('.actions').before(box);
   const ref = newRef();
   const vinBox = box.querySelector('.fit-vin'), vinField = vinBox.querySelector('input'), vinNote = vinBox.querySelector('p');
+  let judged = '';
   const judgeVin = () => {
+    if (vinField.value && vinField.value === judged) return;   // leaving the box keeps the note about what we changed
     const { vin, note, ok } = readVin(vinField.value);
     if (ok) vinField.value = vin;
     vinNote.textContent = note || 'On your registration or the driver’s door jamb.';
@@ -194,6 +196,7 @@ function prepareOwnerReply(result, { make, model, year, car, listed, activation,
     vinField.setAttribute('aria-invalid', String(Boolean(note) && !ok));
     // The VIN rides behind the #, which browsers don't send to the web server. The VIN page fills it in.
     vinBox.querySelector('a').href = 'bmw-carplay-activation.html#' + (ok ? 'vin=' + vin : 'vin-check');
+    judged = vinField.value;
   };
   judgeVin();
   vinField.addEventListener('change', judgeVin);
@@ -219,7 +222,7 @@ function prepareOwnerReply(result, { make, model, year, car, listed, activation,
       btn.setAttribute('aria-pressed', 'false');
       btn.textContent = labels[kind];
       const cost = document.createElement('span');
-      cost.textContent = 'From $' + price + (kind === 'activation' ? ', if your VIN qualifies' : ' installed');
+      if (kind !== 'activation') cost.textContent = 'From $' + price + ' installed';   // updateReply writes that one
       btn.append(cost);
       prices.append(btn);
     }
@@ -268,7 +271,9 @@ function prepareOwnerReply(result, { make, model, year, car, listed, activation,
     const phone = box.querySelector('[data-platform]').value;
     const city = box.querySelector('[data-city]').value.trim();
     const coding = preference === 'activation';
-    // Activation covers Android Auto too ($350 on the activation page).
+    // Activation covers Android Auto too, at its own price.
+    const cost = prices.querySelector('[data-screen=activation] span');
+    if (cost) cost.textContent = (phone === 'Android' ? 'Android Auto from $' + brand.activationAndroid : 'From $' + brand.activation) + ', if your VIN qualifies';
     const coded = { Android: 'Android Auto', Both: 'BMW’s own CarPlay and Android Auto' }[phone] || 'BMW’s own CarPlay';
     const want = {kept: 'I’d like to keep my screen.', new: 'I’d like a new screen.',
                   activation: 'I’d like ' + coded + ' activated, if my VIN qualifies.'}[preference];

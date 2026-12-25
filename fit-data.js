@@ -205,7 +205,8 @@ window.DASHREV_FIT_DATA = {
         "new": 500
       },
       "page": "bmw-carplay.html",
-      "activation": 250
+      "activation": 250,
+      "activationAndroid": 350
     },
     "Audi": {
       "prices": {
