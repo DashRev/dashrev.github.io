@@ -269,12 +269,12 @@ select:focus,input:focus,textarea:focus{outline:none;border-color:var(--ink);box
 @media (min-width:768px){.footer-grid{grid-template-columns:1.6fr 1fr 1fr}}
 @media (max-width:767px){.site-footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}.footer-links{grid-template-columns:1fr 1fr;column-gap:16px}}
 
-/* Mobile action bar (app.js hides it while the hero button or the form is in view) */
+/* Mobile action bar (app.js hides it while someone types and while the buttons it repeats are on screen) */
 .mobile-bar{display:none}
 @media (max-width:767px){
   .mobile-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:auto 1fr;gap:10px;padding:10px var(--gutter) calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px #0000000f;transition:transform .2s}
   .mobile-bar .call{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 20px;border-radius:var(--radius-sm);box-shadow:inset 0 0 0 1.5px #C9C6C0;color:var(--text);font-weight:700;text-decoration:none}
-  .mobile-bar.hero-active,.mobile-bar.form-active{transform:translateY(110%);visibility:hidden}
+  .mobile-bar.form-active{transform:translateY(110%);visibility:hidden}
 }
 
 /* ---------- Install gallery (markup + behaviour in install-gallery.js) ---------- */
@@ -443,6 +443,7 @@ select:focus,input:focus,textarea:focus{outline:none;border-color:var(--ink);box
 
 /* Brand landing pages (bmw-carplay.html etc., built by tools/build-seo.py) */
 .crumbs{margin-bottom:-4px;color:#B9BDC4;font-size:var(--fs-sm)}
+.crumbs+.rating-pill{margin-top:14px}
 .crumbs a{color:#fff;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px}
 .brand-models-note{margin-top:14px;max-width:68ch;color:var(--muted)}
 /* collapsed "all models" list under the make-page checker */

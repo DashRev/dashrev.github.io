@@ -1,5 +1,6 @@
 'use strict';
-// Shared editable business details. No analytics, network form submission or storage.
+// Shared editable business details. No analytics and no browser storage. The fit checker sends the picks to us only when
+// the visitor taps Text, WhatsApp or Copy, or asks for a price by text (sendFitTap and addPriceForm below).
 const DASHREV = { phone: '+16199537761' };
 const VEHICLE_CATALOG = window.DASHREV_VEHICLES?.makes || [];
 const OTHER_VEHICLE = 'Other / not sure';
@@ -35,6 +36,8 @@ function setupVehicleSelectors(container) {
   make.addEventListener('change', updateModels);
   model.addEventListener('change', () => { model.setCustomValidity(''); updateDetails(); });
   updateModels();
+  // After Back the browser can put the make back once the models are already empty. Fill them again.
+  addEventListener('pageshow', () => { if (make.value && model.disabled) updateModels(); });
 }
 function vehicleDescription(container) {
   const value = name => container.querySelector('[name=' + name + ']').value.trim();
@@ -46,9 +49,16 @@ function vehicleDescription(container) {
   if (!extra && (!value('make') || value('make') === OTHER_VEHICLE || value('model') === OTHER_VEHICLE)) known.push('vehicle — details to confirm');
   return known.join(' ');
 }
-function setContactLinks(container, message) {
+function smsLink(message) {
   const isApple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  container.querySelector('[data-sms]').href = `sms:${DASHREV.phone}${isApple ? '&' : '?'}body=${encodeURIComponent(message)}`;
+  return `sms:${DASHREV.phone}${isApple ? '&' : '?'}body=${encodeURIComponent(message)}`;
+}
+// Text links with no message of their own start one. The warranty section is left out: those texts are about a past install.
+document.querySelectorAll(`a[href="sms:${DASHREV.phone}"]`).forEach(link => {
+  if (!link.closest('#warranty')) link.href = smsLink('Hi DashRev! I’d like CarPlay in my ' + (document.body.dataset.make ? document.body.dataset.make + ' ' : ''));
+});
+function setContactLinks(container, message) {
+  container.querySelector('[data-sms]').href = smsLink(message);
   container.querySelector('[data-whatsapp]').href = `https://wa.me/${DASHREV.phone.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`;
   container.dataset.message = message;
 }
@@ -60,23 +70,113 @@ async function copyMessage(message, status) {
     status.textContent = 'Your message is selected. Use your device’s Copy command.';
   }
 }
-// Optional details live only in this result. No tracking, form submission or saved answers.
-function prepareOwnerReply(result, { make, model, year, car, listed, activation, manual = false }) {
+// ---- Fit checker capture: the picks behind a message, saved under a short ref the message carries.
+// Sent when the visitor taps Text, WhatsApp or Copy, or asks for the price by text, never before.
+const FIT_API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8788' : 'https://dashrev-vin.dashrev.workers.dev';
+const FIT_CONSENT = 'fit-price-v1';   // wording under the number field; change both together (dashrev-phone docs/consent-wording.md)
+let fitPicks = null, fitSent = '';
+function newRef() {   // no 0/O/1/I, so it survives being read aloud or retyped
+  const letters = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+  return [...crypto.getRandomValues(new Uint8Array(4))].map(n => letters[n % 32]).join('');
+}
+function sendFitTap(via) {
+  if (!fitPicks) return;
+  const body = JSON.stringify({ ...fitPicks(), via });
+  if (body === fitSent) return;   // the same button again with nothing changed
+  fitSent = body;
+  // Leaves in the background as the messaging app opens. If it can't, the customer's message still works.
+  try {
+    if (!navigator.sendBeacon?.(FIT_API + '/fit', body)) fetch(FIT_API + '/fit', { method: 'POST', body, keepalive: true }).catch(() => {});
+  } catch {}
+}
+document.addEventListener('click', event => {
+  const result = document.querySelector('#owner-result');
+  if (!result || result.hidden) return;
+  const link = event.target.closest?.('a,button');
+  if (!link || !(result.contains(link) || link.closest('.mobile-bar'))) return;
+  if (link.matches('[data-whatsapp]')) sendFitTap('whatsapp');
+  else if (link.matches('[data-copy-owner]')) sendFitTap('copy');
+  else if (link.matches('[data-sms]') || (link.matches('.mobile-bar .btn') && link.href.startsWith('sms:'))) sendFitTap('sms');
+});
+// VINs never contain I, O or Q, so those are a misread 1 or 0.
+function readVin(raw) {
+  const typed = raw.toUpperCase().replace(/^\s*VIN\b/, '').replace(/[^A-Z0-9]/g, '');
+  const vin = typed.replace(/I/g, '1').replace(/[OQ]/g, '0');
+  const values = { A:1, B:2, C:3, D:4, E:5, F:6, G:7, H:8, J:1, K:2, L:3, M:4, N:5, P:7, R:9, S:2, T:3, U:4, V:5, W:6, X:7, Y:8, Z:9 };
+  const weights = [8,7,6,5,4,3,2,10,0,9,8,7,6,5,4,3,2];
+  const rest = [...vin].reduce((sum, c, i) => sum + (/\d/.test(c) ? Number(c) : values[c]) * (weights[i] || 0), 0) % 11;
+  const note = !vin ? '' : vin.length !== 17 ? 'That’s ' + vin.length + ' character' + (vin.length === 1 ? '' : 's') + '. A VIN has 17.'
+    : vin[8] !== (rest === 10 ? 'X' : String(rest)) ? 'That VIN doesn’t check out. Look for a wrong character.' : '';
+  const ok = Boolean(vin) && !note;
+  return { vin, ok, note: !ok ? note : vin !== typed ? 'VINs never use I, O or Q, so we changed them to 1 and 0.' : 'All 17 characters are there.' };
+}
+// "Text me the price": the one way to reach us here without sending a message first.
+function addPriceForm(result) {
+  const old = result.querySelector('.fit-price');
+  if (old) { buttonsInView.delete(old.querySelector('[type=submit]')); old.remove(); }
+  const form = document.createElement('form');
+  form.className = 'fit-price';
+  form.noValidate = true;
+  form.innerHTML = `
+    <label for="fit-price-phone">Or have us text you the price</label>
+    <div class="fit-price-row"><input id="fit-price-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="32" placeholder="Mobile number" aria-describedby="fit-price-note">
+      <button class="btn btn-outline" type="submit">Text me the price</button></div>
+    <div class="fit-hp" aria-hidden="true"><label>Company<input name="company" type="text" tabindex="-1" autocomplete="off"></label></div>
+    <p class="small" id="fit-price-note">Optional. DashRev will only use it to text you this price: one message, no marketing. Message and data rates may apply. Reply STOP to opt out or HELP for help. <a class="text-link" href="privacy.html">Privacy policy</a> · <a class="text-link" href="terms.html#sms">Terms</a></p>
+    <p class="status-note" role="status"></p>`;
+  result.querySelector('.message-preview').before(form);
+  barObserver?.observe(form.querySelector('[type=submit]'));
+  const input = form.querySelector('[type=tel]'), button = form.querySelector('button'), status = form.querySelector('[role=status]');
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (button.disabled) return;
+    const phone = input.value.trim(), digits = phone.replace(/\D/g, '').length;
+    if (digits < 10 || digits > 15 || /[a-z]/i.test(phone)) {
+      status.textContent = 'That number doesn’t look right. Check it and try again.';
+      input.focus();
+      return;
+    }
+    button.disabled = true; button.textContent = 'Sending…'; status.textContent = '';
+    let answer = '';
+    try {
+      const response = await fetch(FIT_API + '/fit', { method: 'POST', body: JSON.stringify({ ...fitPicks(), via: 'price', phone,
+        consent: FIT_CONSENT, company: form.elements.company.value }), signal: AbortSignal.timeout?.(15000) });
+      answer = (await response.json()).status;
+    } catch {}
+    if (answer === 'ok') {
+      for (const part of form.children) part.hidden = part !== status;
+      status.classList.add('fit-price-ok');
+      status.textContent = 'Got it. We’ll text ' + phone + '. Reply with a photo of your main menu for your exact price.';
+      return;
+    }
+    button.disabled = false; button.textContent = 'Text me the price';
+    status.textContent = (answer === 'rate_limited' ? 'Too many tries from this connection.' : 'That didn’t go through.') + ' Use the text button above instead.';
+  });
+}
+// Optional details live only in this result until the visitor taps one of its buttons.
+// unsure = no model given: the message asks which one it is, and car holds what we do know (it can be empty).
+function prepareOwnerReply(result, { make, model, year, car, listed, activation, unsure = false, manual = false }) {
   const data = window.DASHREV_FIT_DATA;
-  const brand = listed && data?.options[make];
-  const variants = make === 'Lexus' ? data?.lexus[model] : null;
-  const choices = Object.entries(brand?.prices || {}).filter(([kind]) =>
-    make !== 'Lexus' || variants?.[kind]?.includes(year));
-  const labels = { kept: 'Keep my screen', new: 'New screen' };
-  const examples = (data?.examples || []).filter(item => !manual && item.make === make &&
-    item.model === model && (item.year === year ||
-      (make === 'BMW' && model === 'X5' && [2012, 2013].includes(year) && [2012, 2013].includes(item.year))));
-  examples.sort((a, b) => Math.abs(a.year - year) - Math.abs(b.year - year));
+  const brand = data?.options[make];
+  // data.years holds the model years for a choice that doesn't fit every listed car (Lexus, the new Audi screen).
+  const choices = !listed ? [] : Object.entries(brand?.prices || {}).filter(([kind]) =>
+    !data.years[make]?.[kind] || data.years[make][kind][model]?.includes(year));
+  if (activation && brand?.activation) choices.push(['activation', brand.activation]);
+  const labels = { kept: 'Keep my screen', new: 'New screen', activation: 'BMW’s own wireless CarPlay' };
+  // Same body as the visitor's car, closest year first. The label keeps the photo car's own year.
+  const examples = (data?.examples || []).filter(item => !manual && item.make === make && item.fits[model]?.includes(year));
+  examples.sort((a, b) => Math.abs((a.year || year) - year) - Math.abs((b.year || year) - year));
   result.querySelector('.fit-options')?.remove();
   const box = document.createElement('div');
   box.className = 'fit-options';
   box.innerHTML = `
     <div class="fit-prices"></div>
+    <div class="fit-vin" hidden>
+      <label for="fit-vin">Your VIN</label>
+      <input id="fit-vin" data-vin type="text" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="17 characters" aria-describedby="fit-vin-note">
+      <p class="small" id="fit-vin-note" role="status"></p>
+      <a class="text-link" target="_blank" rel="noopener">Check it now\u00a0↗</a>
+    </div>
     <div class="fit-proof"></div>
     <details class="fit-more"><summary>Phone and city (optional)</summary>
       <div><label>Phone<select data-platform><option value="">Choose</option>
@@ -84,9 +184,35 @@ function prepareOwnerReply(result, { make, model, year, car, listed, activation,
       <label>City<input data-city type="text" autocomplete="address-level2" maxlength="60"></label></div>
     </details>`;
   result.querySelector('.actions').before(box);
+  const ref = newRef();
+  const vinBox = box.querySelector('.fit-vin'), vinField = vinBox.querySelector('input'), vinNote = vinBox.querySelector('p');
+  let judged = '';
+  const judgeVin = () => {
+    if (vinField.value && vinField.value === judged) return;   // leaving the box keeps the note about what we changed
+    const { vin, note, ok } = readVin(vinField.value);
+    if (ok) vinField.value = vin;
+    vinNote.textContent = note || 'On your registration or the driver’s door jamb.';
+    vinNote.classList.toggle('fit-vin-ok', ok);
+    vinField.setAttribute('aria-invalid', String(Boolean(note) && !ok));
+    // The VIN rides behind the #, which browsers don't send to the web server. The VIN page fills it in.
+    vinBox.querySelector('a').href = 'bmw-carplay-activation.html#' + (ok ? 'vin=' + vin : 'vin-check');
+    judged = vinField.value;
+  };
+  judgeVin();
+  vinField.addEventListener('change', judgeVin);
+  // Speak up while typing only once the VIN is complete.
+  vinField.addEventListener('input', () => { if (readVin(vinField.value).vin.length >= 17) judgeVin(); });
+  addPriceForm(result);
+  let tapNote = result.querySelector('.fit-ref');
+  if (!tapNote) {
+    tapNote = document.createElement('p');
+    tapNote.className = 'small fit-ref';
+    result.append(tapNote);
+  }
+  tapNote.textContent = 'Ref ' + ref;
   const prices = box.querySelector('.fit-prices');
   let preference = '';
-  if (choices.length > 1) {
+  if (choices.length > 1 || activation) {
     prices.setAttribute('role', 'group');
     prices.setAttribute('aria-label', 'Screen preference, optional');
     for (const [kind, price] of choices) {
@@ -96,7 +222,7 @@ function prepareOwnerReply(result, { make, model, year, car, listed, activation,
       btn.setAttribute('aria-pressed', 'false');
       btn.textContent = labels[kind];
       const cost = document.createElement('span');
-      cost.textContent = 'From $' + price + ' installed';
+      if (kind !== 'activation') cost.textContent = 'From $' + price + ' installed';   // updateReply writes that one
       btn.append(cost);
       prices.append(btn);
     }
@@ -111,10 +237,11 @@ function prepareOwnerReply(result, { make, model, year, car, listed, activation,
       if (!button) return;
       preference = button.dataset.screen;
       for (const b of prices.children) b.setAttribute('aria-pressed', String(b === button));
+      vinBox.hidden = preference !== 'activation';
       updateProof();
       updateReply();
     });
-  } else if (choices.length && (make === 'Lexus' || !ownerForm.hasAttribute('data-brand-fit'))) {
+  } else if (choices.length && !ownerForm.dataset.start) {   // with data-start the page's own verdict has the price
     const [kind, price] = choices[0];
     prices.textContent = (kind === 'kept' ? 'Factory screen' : 'New screen') + ' from $' + price + ' installed';
   } else prices.hidden = true;
@@ -143,16 +270,27 @@ function prepareOwnerReply(result, { make, model, year, car, listed, activation,
   function updateReply() {
     const phone = box.querySelector('[data-platform]').value;
     const city = box.querySelector('[data-city]').value.trim();
-    const want = {kept: 'I’d like to keep my screen.', new: 'I’d like a new screen.'}[preference];
-    const platform = {iPhone: 'I use an iPhone.', Android: 'I use Android and would like Android Auto.',
+    const coding = preference === 'activation';
+    // Activation covers Android Auto too, at its own price.
+    const cost = prices.querySelector('[data-screen=activation] span');
+    if (cost) cost.textContent = (phone === 'Android' ? 'Android Auto from $' + brand.activationAndroid : 'From $' + brand.activation) + ', if your VIN qualifies';
+    const coded = { Android: 'Android Auto', Both: 'BMW’s own CarPlay and Android Auto' }[phone] || 'BMW’s own CarPlay';
+    const want = {kept: 'I’d like to keep my screen.', new: 'I’d like a new screen.',
+                  activation: 'I’d like ' + coded + ' activated, if my VIN qualifies.'}[preference];
+    const platform = {iPhone: 'I use an iPhone.', Android: coding ? 'I use Android.' : 'I use Android and would like Android Auto.',
                       Both: 'I use both iPhone and Android.'}[phone];
     const ask = listed ? 'Can you confirm fit and the installed price?' : 'Could you check what fits and the installed price?';
-    // Activation covers Android Auto too ($350 on the activation page), so Android owners still send the VIN.
-    const coded = { Android: 'Android Auto', Both: 'CarPlay and Android Auto' }[phone] || 'CarPlay';
-    const vin = activation ? 'Please also check ' + coded + ' activation. My VIN is [add VIN].' : '';
-    const location = city ? 'My installation location is ' + city + '.' : 'My installation location is: ';
-    const text = ['Hi DashRev! My vehicle is ' + car + '.', want, platform, ask,
-      'I’ll attach a photo of my main menu.', vin, location].filter(Boolean).join(' ');
+    const intro = !unsure ? 'My vehicle is ' + car + '.' : !car ? 'I’m not sure which model I have.'
+      : 'I have ' + (/^[AEIO]/.test(car) ? 'an ' : 'a ') + car + ', but I’m not sure which model.';
+    const typedVin = coding ? readVin(vinField.value).vin : '';
+    const vin = coding && (typedVin ? 'My VIN is ' + typedVin + '.' : 'I’ll send my VIN.');
+    const code = 'Ref ' + ref + '.';
+    // Without a city the message ends on the open question, so it can be typed right there.
+    const location = city ? ['My installation location is ' + city + '.', code] : [code, 'My installation location is: '];
+    const text = ['Hi DashRev! ' + intro, want, platform, vin, ask,
+      'I’ll attach a photo of my main menu.', ...location].filter(Boolean).join(' ');
+    fitPicks = () => ({ ref, car: !unsure ? car : car ? car + ', model not sure' : 'Not sure which car', want: preference, platform: phone,
+      city, vin: typedVin, page: window.location.pathname.split('/').pop().replace('.html', '') || 'index' });
     setContactLinks(result, text);
     result.querySelector('#owner-message').value = text;
     result.querySelector('[data-owner-copy-status]').textContent = '';
@@ -168,7 +306,6 @@ function prepareOwnerReply(result, { make, model, year, car, listed, activation,
 
 function showResult(form, result, heading) {
   form.hidden = true; result.hidden = false;
-  document.querySelector('.mobile-bar')?.classList.remove('form-active');
   heading.focus({ preventScroll: true });
   result.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
   const mobileButton = document.querySelector('.mobile-bar .btn');
@@ -198,29 +335,23 @@ if (ownerForm && !ownerForm.hasAttribute('data-brand-fit')) {
     const data = new FormData(ownerForm);
     const model = String(data.get('model') || '').trim();
     if (!manual && !model) { ownerForm.elements.model.setCustomValidity('Please choose your model.'); ownerForm.reportValidity(); return; }
-    const vehicle = vehicleDescription(ownerForm);
-    const available = !manual && checkVehicleAvailability(data.get('make'), model, data.get('year'));
-    const heading = document.querySelector('#owner-result-title'); heading.textContent = vehicle;
+    const make = data.get('make') === OTHER_VEHICLE ? '' : data.get('make');
+    const year = Number(data.get('year'));
+    const unsure = !String(data.get('vehicleDetails') || '').trim() && (!model || model === OTHER_VEHICLE);
+    const vehicle = !unsure ? vehicleDescription(ownerForm)
+      : [year >= 1980 && year, make || (year >= 1980 && 'car')].filter(Boolean).join(' ');
+    const available = !manual && checkVehicleAvailability(make, model, year);
+    const heading = document.querySelector('#owner-result-title'); heading.textContent = unsure ? 'Send us a photo' : vehicle;
     result.dataset.availability = available ? 'yes' : 'no';
     document.querySelector('#owner-verdict').textContent = available ? 'Yes, CarPlay kits are available for your car.' : 'Let’s take a closer look.';
     document.querySelector('#owner-verdict-note').textContent = available
       ? 'Send a photo of your main menu. We’ll confirm fit and your exact price.'
       : 'Send a photo of your main menu and we’ll tell you which CarPlay kit or screen fits.';
     // 2016-2020 BMWs may take factory CarPlay activation (NBT Evo iDrive 5/6 or EntryNav2); the VIN decides.
-    const year = Number(data.get('year'));
-    const activation = !manual && data.get('make') === 'BMW' && year >= 2016 && year <= 2020;
-    let activationNote = document.querySelector('#owner-activation-note');
-    if (!activationNote) {
-      activationNote = document.createElement('p'); activationNote.id = 'owner-activation-note';
-      document.querySelector('#owner-verdict-note').after(activationNote);
-    }
-    activationNote.hidden = !activation;
-    activationNote.innerHTML = activation
-      ? '<strong>Activation may be an option too.</strong> Many 2016–2020 BMWs can run BMW’s own wireless CarPlay, coded in from $250 with no new screen or adapter box. We need your VIN to check. <a class="text-link" href="bmw-carplay-activation.html#vin-check">Check your VIN for BMW CarPlay activation</a>'
-      : '';
+    const activation = !manual && make === 'BMW' && year >= 2016 && year <= 2020;
     result.querySelector('[data-sms]').textContent = 'Send via text';
     result.querySelector('[data-whatsapp]').textContent = 'Send via WhatsApp';
-    prepareOwnerReply(result, { make: data.get('make'), model, year, car: vehicle, listed: available, activation, manual });
+    prepareOwnerReply(result, { make, model, year, car: vehicle, listed: available, activation, unsure, manual });
     showResult(ownerForm, result, heading);
   }
   ownerForm.addEventListener('submit', event => {
@@ -284,7 +415,7 @@ if (fleetForm) {
     event.preventDefault();
     for (const input of fleetForm.querySelectorAll('input[type=text],input:not([type])')) { if (input.required && !input.disabled && !input.value.trim()) { input.setCustomValidity('Please enter a value.'); input.reportValidity(); return; } }
     const vehicles = [...rows.children].map((row, i) => `${i + 1}. ${vehicleDescription(row)}`);
-    const message = `Hi DashRev! I'm a host / fleet owner interested in CarPlay and screen upgrades.\n\nVehicles:\n${vehicles.join('\n')}\n\nBased in: ${fleetForm.elements.location.value.trim()}\n\nPlease review the right setup and quote each vehicle. I'd like to discuss installation between bookings. I'll attach labeled dashboard photos.`;
+    const message = `Hi DashRev! I'm a host / fleet owner interested in CarPlay and screen upgrades.\n\nVehicles:\n${vehicles.join('\n')}\n\nBased in: ${fleetForm.elements.location.value.trim()}\n\nPlease review the right setup and quote each vehicle. I'd like to discuss installation between bookings. I'll attach a photo of each car's main menu.`;
     document.querySelector('#fleet-message').value = message; setContactLinks(result, message);
     const heading = document.querySelector('#fleet-result-title'); heading.textContent = `${vehicles.length} vehicle${vehicles.length === 1 ? '' : 's'}. Let’s make a plan.`;
     document.querySelector('#copy-status').textContent = '';
@@ -309,32 +440,33 @@ document.querySelectorAll('[data-form-jump]').forEach(link => link.addEventListe
   const heading = target.querySelector('h2,h3');
   if (heading) { heading.tabIndex = -1; heading.focus({preventScroll:true}); }
 }));
-// Yield screen space to the keyboard or the visible submit button on phones.
-const activeForm = ownerForm || fleetForm;
+// Phones: the bottom bar is there from the start. It steps aside while someone types, and while the buttons it
+// repeats are on screen and clear of the bar (hero, form, result, "Text me the price").
 const bottomBar = document.querySelector('.mobile-bar');
-const heroAction = document.querySelector('.product-actions .btn');
-if (bottomBar && heroAction) {
-  // The hero already has the primary action. Show the fixed action only after it passes.
-  bottomBar.classList.add('hero-active');
-  // Also observe the hero itself. A jump can skip over the button in a single frame.
-  const heroObserver = new IntersectionObserver(() => {
-    bottomBar.classList.toggle('hero-active', heroAction.getBoundingClientRect().bottom > 84);
-  }, {rootMargin:'-84px 0px 0px 0px',threshold:[0,1]});
-  heroObserver.observe(heroAction);
-  heroObserver.observe(heroAction.closest('.hero'));
-}
-if (activeForm && bottomBar) {
-  let submitVisible = false, actionsVisible = false;
+const checkPanel = (ownerForm || fleetForm)?.closest('.form-panel');
+const buttonsInView = new Set();
+let barObserver;
+if (bottomBar && checkPanel) {
   const refreshBar = () => {
-    const editing = activeForm.contains(document.activeElement) && document.activeElement.matches('input,select,textarea');
-    bottomBar.classList.toggle('form-active', activeForm.hidden ? actionsVisible : submitVisible || editing);
+    const typing = checkPanel.contains(document.activeElement) && document.activeElement.matches('input,select,textarea');
+    bottomBar.classList.toggle('form-active', typing || buttonsInView.size > 0);
   };
-  new IntersectionObserver(entries => { submitVisible = entries[0].isIntersecting; refreshBar(); }, {rootMargin:'-90px 0px 0px 0px',threshold:0.1}).observe(activeForm.querySelector('[type=submit]'));
-  const actions = document.querySelector('.result .actions');
-  if (actions) new IntersectionObserver(entries => {
-    actionsVisible = entries[0].isIntersecting;
-    refreshBar();
-  }, {rootMargin:'-90px 0px 0px 0px'}).observe(actions);
+  let barHeight;
+  const watchButtons = () => {
+    if (barHeight === bottomBar.offsetHeight) return;
+    barHeight = bottomBar.offsetHeight;
+    barObserver?.disconnect();
+    buttonsInView.clear();
+    barObserver = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) buttonsInView[isIntersecting ? 'add' : 'delete'](target);
+      refreshBar();
+    }, {rootMargin:`-90px 0px -${barHeight}px 0px`});
+    for (const buttons of [document.querySelector('.product-actions'), ...checkPanel.querySelectorAll('[type=submit], .result .actions')]) {
+      if (buttons) barObserver.observe(buttons);
+    }
+  };
+  watchButtons();
+  addEventListener('resize', watchButtons);   // the bar grows when Safari tucks its toolbar away
   document.addEventListener('focusin', refreshBar);
   document.addEventListener('focusout', () => requestAnimationFrame(refreshBar));
 }
