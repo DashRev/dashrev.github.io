@@ -14,7 +14,14 @@
     else window.addEventListener('resize', syncHeaderHeight);
   }
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const img = (r) => `assets/vehicles/${esc(r.img)}.webp`;
+  const img = (r) => `assets/vehicles/560/${esc(r.img)}.webp`;
+  // Cards offer the full 900 px picture too, for dense wide screens. build-seo.py writes the same srcset and sizes
+  // into vehicles.html: if the two pick different files, every car downloads twice.
+  const cardImg = (r) => {
+    const full = `assets/vehicles/${esc(r.img)}.webp`;
+    return `src="${full}" srcset="${img(r)} 560w, ${full} 900w" ` +
+      'sizes="(max-width:767px) calc(50vw - 43px), (max-width:1100px) calc(33vw - 60px), 280px"';
+  };
   const yearList = (r) => Array.isArray(r.years)
     ? [...new Set(r.years)].sort((a, b) => a - b)
     : Array.from({ length: r.to - r.from + 1 }, (_, i) => r.from + i);
@@ -172,7 +179,7 @@
 
   const card = (r) => `
     <li class="fit-card">
-      <div class="fit-render"><img src="${img(r)}" alt="${esc(`${r.make} ${r.model} ${r.chassis}`)}" loading="lazy" width="900" height="480"></div>
+      <div class="fit-render"><img ${cardImg(r)} alt="${esc(`${r.make} ${r.model} ${r.chassis}`)}" loading="lazy" width="900" height="480"></div>
       <div class="fit-copy">
         <div class="fit-line"><h4>${esc(r.model)}</h4><span class="fit-chip">${esc(r.chassis)}</span></div>
         <p class="fit-years">${span(r)}</p>

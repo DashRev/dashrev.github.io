@@ -74,6 +74,8 @@ document.querySelectorAll('[data-ig]').forEach(gallery => {
   function applyFilter({ updateUrl = true } = {}) {
     chips.forEach(chip => { chip.hidden = !fits(chip, filter); });
     if (chips[selected].hidden) selected = shown()[0];
+    // On desktop a few buttons fill the row, too wide for the small copies in srcset.
+    if (shown().length < 9) shown().forEach(i => { chips[i].querySelector('img').sizes = '(min-width:1024px) 50vw, 120px'; });
     bar.querySelectorAll('[data-ig-axis]').forEach(row => {
       const axis = row.dataset.igAxis;
       row.querySelectorAll('button').forEach(button => {
