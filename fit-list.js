@@ -1074,7 +1074,19 @@ window.DASHREV_FIT_LIST = {
                 2020,
                 2021
               ],
-              "img": "audi-a4-b9"
+              "img": "audi-a4-b9",
+              "m": [
+                {
+                  "model": "S4",
+                  "chassis": "B9",
+                  "years": [
+                    2018,
+                    2019,
+                    2020,
+                    2021
+                  ]
+                }
+              ]
             },
             {
               "model": "A5",
@@ -1104,7 +1116,20 @@ window.DASHREV_FIT_LIST = {
                 2020,
                 2021
               ],
-              "img": "audi-a5-f5"
+              "img": "audi-a5-f5",
+              "m": [
+                {
+                  "model": "S5",
+                  "chassis": "F5",
+                  "years": [
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021
+                  ]
+                }
+              ]
             },
             {
               "model": "A6",
@@ -1208,6 +1233,9 @@ window.DASHREV_FIT_LIST = {
               "chassis": "B8",
               "variants": "Sedan",
               "years": [
+                2010,
+                2011,
+                2012,
                 2013,
                 2014,
                 2015,
@@ -1220,6 +1248,11 @@ window.DASHREV_FIT_LIST = {
               "chassis": "8T",
               "variants": "Coupe",
               "years": [
+                2008,
+                2009,
+                2010,
+                2011,
+                2012,
                 2013,
                 2014,
                 2015,
@@ -1237,7 +1270,8 @@ window.DASHREV_FIT_LIST = {
                 2014,
                 2015,
                 2016,
-                2017
+                2017,
+                2018
               ],
               "img": "audi-s6-c7"
             },
@@ -1251,7 +1285,8 @@ window.DASHREV_FIT_LIST = {
                 2014,
                 2015,
                 2016,
-                2017
+                2017,
+                2018
               ],
               "img": "audi-s7-4g"
             }
@@ -1311,7 +1346,18 @@ window.DASHREV_FIT_LIST = {
                 2019,
                 2020
               ],
-              "img": "audi-q5-fy"
+              "img": "audi-q5-fy",
+              "m": [
+                {
+                  "model": "SQ5",
+                  "chassis": "FY",
+                  "years": [
+                    2018,
+                    2019,
+                    2020
+                  ]
+                }
+              ]
             },
             {
               "model": "Q7",

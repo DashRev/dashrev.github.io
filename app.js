@@ -106,14 +106,14 @@ function readVin(raw) {
   const weights = [8,7,6,5,4,3,2,10,0,9,8,7,6,5,4,3,2];
   const rest = [...vin].reduce((sum, c, i) => sum + (/\d/.test(c) ? Number(c) : values[c]) * (weights[i] || 0), 0) % 11;
   const note = !vin ? '' : vin.length !== 17 ? 'That’s ' + vin.length + ' character' + (vin.length === 1 ? '' : 's') + '. A VIN has 17.'
-    : vin[8] !== (rest === 10 ? 'X' : String(rest)) ? 'That VIN doesn’t check out. One wrong character is enough, so compare it once more.'
-    : vin !== typed ? 'Looks good. VINs never use the letters I, O or Q, so we changed them to 1 and 0.' : 'Looks good.';
-  return { vin, note, ok: note.startsWith('Looks good') };
+    : vin[8] !== (rest === 10 ? 'X' : String(rest)) ? 'That VIN doesn’t check out. Look for a wrong character.' : '';
+  const ok = Boolean(vin) && !note;
+  return { vin, ok, note: !ok ? note : vin !== typed ? 'VINs never use I, O or Q, so we changed them to 1 and 0.' : 'All 17 characters are there.' };
 }
 // "Text me the price": the one way to reach us here without sending a message first.
 function addPriceForm(result) {
   const old = result.querySelector('.fit-price');
-  if (old) { buttonsInView.delete(old.querySelector('.fit-price-row')); old.remove(); }
+  if (old) { buttonsInView.delete(old.querySelector('[type=submit]')); old.remove(); }
   const form = document.createElement('form');
   form.className = 'fit-price';
   form.noValidate = true;
@@ -125,7 +125,7 @@ function addPriceForm(result) {
     <p class="small" id="fit-price-note">Optional. DashRev will only use it to text you this price: one message, no marketing. Message and data rates may apply. Reply STOP to opt out or HELP for help. <a class="text-link" href="privacy.html">Privacy policy</a> · <a class="text-link" href="terms.html#sms">Terms</a></p>
     <p class="status-note" role="status"></p>`;
   result.querySelector('.message-preview').before(form);
-  barObserver?.observe(form.querySelector('.fit-price-row'));
+  barObserver?.observe(form.querySelector('[type=submit]'));
   const input = form.querySelector('[type=tel]'), button = form.querySelector('button'), status = form.querySelector('[role=status]');
   form.addEventListener('submit', async event => {
     event.preventDefault();
@@ -206,7 +206,7 @@ function prepareOwnerReply(result, { make, model, year, car, listed, activation,
     tapNote.className = 'small fit-ref';
     result.append(tapNote);
   }
-  tapNote.textContent = 'We also get these picks as Ref ' + ref + '.';
+  tapNote.textContent = 'Ref ' + ref;
   const prices = box.querySelector('.fit-prices');
   let preference = '';
   if (choices.length > 1 || activation) {
@@ -436,7 +436,7 @@ document.querySelectorAll('[data-form-jump]').forEach(link => link.addEventListe
   if (heading) { heading.tabIndex = -1; heading.focus({preventScroll:true}); }
 }));
 // Phones: the bottom bar is there from the start. It steps aside while someone types, and while the buttons it
-// repeats are on screen (hero, form, result, "Text me the price").
+// repeats are on screen and clear of the bar (hero, form, result, "Text me the price").
 const bottomBar = document.querySelector('.mobile-bar');
 const checkPanel = (ownerForm || fleetForm)?.closest('.form-panel');
 const buttonsInView = new Set();
@@ -446,13 +446,22 @@ if (bottomBar && checkPanel) {
     const typing = checkPanel.contains(document.activeElement) && document.activeElement.matches('input,select,textarea');
     bottomBar.classList.toggle('form-active', typing || buttonsInView.size > 0);
   };
-  barObserver = new IntersectionObserver(entries => {
-    for (const { target, isIntersecting } of entries) buttonsInView[isIntersecting ? 'add' : 'delete'](target);
-    refreshBar();
-  }, {rootMargin:'-90px 0px 0px 0px'});
-  for (const buttons of [document.querySelector('.product-actions'), ...checkPanel.querySelectorAll('[type=submit], .result .actions')]) {
-    if (buttons) barObserver.observe(buttons);
-  }
+  let barHeight;
+  const watchButtons = () => {
+    if (barHeight === bottomBar.offsetHeight) return;
+    barHeight = bottomBar.offsetHeight;
+    barObserver?.disconnect();
+    buttonsInView.clear();
+    barObserver = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) buttonsInView[isIntersecting ? 'add' : 'delete'](target);
+      refreshBar();
+    }, {rootMargin:`-90px 0px -${barHeight}px 0px`});
+    for (const buttons of [document.querySelector('.product-actions'), ...checkPanel.querySelectorAll('[type=submit], .result .actions')]) {
+      if (buttons) barObserver.observe(buttons);
+    }
+  };
+  watchButtons();
+  addEventListener('resize', watchButtons);   // the bar grows when Safari tucks its toolbar away
   document.addEventListener('focusin', refreshBar);
   document.addEventListener('focusout', () => requestAnimationFrame(refreshBar));
 }

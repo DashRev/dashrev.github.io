@@ -579,48 +579,86 @@ window.DASHREV_VEHICLES = {
         {
           "name": "S4",
           "sourceNames": [
-            "Audi / S4"
+            "Audi / S4",
+            "DashRev: same kits as the regular model"
           ],
           "catalogYears": [
+            2021,
+            2020,
+            2019,
+            2018,
             2016,
             2015,
             2014,
             2013,
+            2012,
+            2011,
+            2010,
             2008,
             2007,
             2006
           ],
           "carplayYears": [
+            2021,
+            2020,
+            2019,
+            2018,
             2016,
             2015,
             2014,
-            2013
+            2013,
+            2012,
+            2011,
+            2010
           ]
         },
         {
           "name": "S5",
           "sourceNames": [
-            "Audi / S5"
+            "Audi / S5",
+            "DashRev: same kits as the regular model"
           ],
           "catalogYears": [
+            2021,
+            2020,
+            2019,
+            2018,
+            2017,
             2016,
             2015,
             2014,
-            2013
+            2013,
+            2012,
+            2011,
+            2010,
+            2009,
+            2008
           ],
           "carplayYears": [
+            2021,
+            2020,
+            2019,
+            2018,
+            2017,
             2016,
             2015,
             2014,
-            2013
+            2013,
+            2012,
+            2011,
+            2010,
+            2009,
+            2008
           ]
         },
         {
           "name": "S6",
           "sourceNames": [
-            "Audi / S6"
+            "Audi / S6",
+            "DashRev: same kits as the regular model"
           ],
           "catalogYears": [
+            2018,
             2017,
             2016,
             2015,
@@ -629,6 +667,7 @@ window.DASHREV_VEHICLES = {
             2012
           ],
           "carplayYears": [
+            2018,
             2017,
             2016,
             2015,
@@ -640,9 +679,11 @@ window.DASHREV_VEHICLES = {
         {
           "name": "S7",
           "sourceNames": [
-            "Audi / S7"
+            "Audi / S7",
+            "DashRev: same kits as the regular model"
           ],
           "catalogYears": [
+            2018,
             2017,
             2016,
             2015,
@@ -651,6 +692,7 @@ window.DASHREV_VEHICLES = {
             2012
           ],
           "carplayYears": [
+            2018,
             2017,
             2016,
             2015,
@@ -662,9 +704,13 @@ window.DASHREV_VEHICLES = {
         {
           "name": "SQ5",
           "sourceNames": [
-            "Audi / SQ5"
+            "Audi / SQ5",
+            "DashRev: same kits as the regular model"
           ],
           "catalogYears": [
+            2020,
+            2019,
+            2018,
             2017,
             2016,
             2015,
@@ -672,6 +718,9 @@ window.DASHREV_VEHICLES = {
             2013
           ],
           "carplayYears": [
+            2020,
+            2019,
+            2018,
             2017,
             2016,
             2015,
