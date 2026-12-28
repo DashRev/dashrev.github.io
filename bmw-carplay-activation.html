@@ -68,7 +68,13 @@
 .vin-result .vin-cost-extra{color:var(--text);font-weight:600}
 .vin-result .vin-side-title{color:var(--text);font-family:var(--font-head);font-weight:800;font-size:var(--fs-lg)}
 .vin-result .actions{margin-top:0}
-.vin-phone-form{display:flex;gap:10px;margin-top:6px}
+.vin-phone-form{display:grid;gap:6px;margin-top:6px}
+.vin-phone-form .btn{margin-top:10px}
+.vin-agree{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:10px 0;font-size:1rem;line-height:1.5;cursor:pointer}
+.vin-agree input{flex:none;width:24px;height:24px;min-height:0;margin:0;padding:0;accent-color:var(--ink);cursor:pointer}
+.vin-agree input[aria-invalid=true]{outline:2px solid var(--red-btn-hover);outline-offset:2px}
+.vin-agree input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.vin-result .vin-error{color:#B00D14;font-size:1rem}
 .vin-result .vin-alt{margin-top:6px;color:var(--text)}
 .vin-alt a{display:inline-block;padding:8px 0}
 .vin-error{color:#B00D14;font-weight:600}
@@ -77,10 +83,9 @@
 #vin-input[readonly]{opacity:.7}
 .vin-panel .btn:disabled{opacity:.6;cursor:default}
 .hero-help-link{color:#fff;font-weight:600;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
-.vin-phone-form input{flex:1;min-width:0}
 .vin-phone-ok{color:#127A3A!important;font-weight:600}
 .vin-visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media (max-width:560px){.vin-row,.vin-phone-form{flex-direction:column}.vin-row .btn,.vin-phone-form .btn{width:100%}}
+@media (max-width:560px){.vin-row{flex-direction:column}.vin-row .btn{width:100%}}
 </style>
 </head>
 <body data-make="BMW">
@@ -312,8 +317,9 @@
   var errBox = document.getElementById('vin-error');
   var PRICES = {"iDrive 5/6": [250, 280], "EntryNav2": [300, null]};
   var WIRED_PRICE = 300;
-  var CONSENT_NOTE = "Optional. DashRev will only use it to text you this price: one message, no marketing. Message and data rates may apply. Reply STOP to opt out or HELP for help. <a class=\"text-link\" href=\"privacy.html\">Privacy policy</a> · <a class=\"text-link\" href=\"terms.html#sms\">Terms</a>";
-  var CONSENT_VERSION = "vin-price-v2";
+  var CONSENT_LABEL = "I agree to receive one text from DashRev with the price I requested.";
+  var CONSENT_NOTE = "Optional. Your number is only used for this text, no marketing. Message and data rates may apply. Reply STOP to opt out or HELP for help. <a class=\"text-link\" href=\"privacy.html\">Privacy policy</a> · <a class=\"text-link\" href=\"terms.html#sms\">Terms</a>";
+  var CONSENT_VERSION = "vin-price-v3";
   var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var BODY_ACTIVATE = 'Hi, can you activate CarPlay on my BMW?';
   var BODY_INSTALL = 'Hi, can you install CarPlay on my BMW?';
@@ -427,9 +433,11 @@
       '<form class="vin-phone-form" id="vin-phone-form" novalidate>' +
         '<label class="vin-visually-hidden" for="vin-phone-input">Mobile number (optional)</label>' +
         '<input id="vin-phone-input" type="tel" inputmode="tel" autocomplete="tel" maxlength="32" placeholder="Mobile number">' +
+        '<label class="vin-agree"><input id="vin-agree" type="checkbox" autocomplete="off" aria-describedby="vin-agree-error vin-phone-note"><span>' + CONSENT_LABEL + '</span></label>' +
+        '<p class="vin-error" id="vin-agree-error" role="alert" hidden></p>' +
+        '<p class="small" id="vin-phone-note">' + CONSENT_NOTE + '</p>' +
         '<button class="btn" type="submit">Text me the price</button>' +
       '</form>' +
-      '<p class="small" id="vin-phone-note">' + CONSENT_NOTE + '</p>' +
       '<p class="small vin-phone-status" id="vin-phone-status" role="status"></p>' +
       '<p class="vin-alt">Or <a class="text-link" href="' + smsLink(last.vin, book) + '">text us to book</a> <span class="nowrap">or <a class="text-link" href="tel:+16199537761">call (619) 953-7761</a></span></p>');
   }
@@ -437,6 +445,14 @@
   function bindPhone() {
     var pf = document.getElementById('vin-phone-form');
     if (!pf) return;
+    var agree = document.getElementById('vin-agree');
+    var agreeError = document.getElementById('vin-agree-error');
+    function askToAgree(missing) {
+      agreeError.hidden = !missing;
+      agreeError.textContent = missing ? 'Check the box first so we can text you.' : '';
+      agree.setAttribute('aria-invalid', String(missing));
+    }
+    agree.addEventListener('change', function () { askToAgree(false); });
     pf.addEventListener('submit', function (e) {
       e.preventDefault();
       var num = document.getElementById('vin-phone-input').value.trim();
@@ -446,9 +462,10 @@
         status.textContent = 'That number doesn’t look right. Check it and try again.';
         return;
       }
+      status.textContent = '';
+      if (!agree.checked) { askToAgree(true); agree.focus(); return; }
       btn.disabled = true;
       btn.textContent = 'Sending…';
-      status.textContent = '';
       fetch(api + '/phone', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -459,8 +476,6 @@
         var body = res.body || {};
         if (res.ok && body.status === 'ok') {
           pf.hidden = true;
-          var note = document.getElementById('vin-phone-note');
-          if (note) note.hidden = true;
           status.className = 'small vin-phone-ok';
           status.textContent = 'Got it. We’ll text ' + num + ', usually within the hour.';
         } else if (body.status === 'rate_limited') {
@@ -548,6 +563,12 @@
     document.querySelectorAll('[data-sms-vin]').forEach(function (link) { link.href = smsLink(''); });
     var cta = document.getElementById('bar-cta');
     if (cta) { cta.href = '#vin-check'; cta.textContent = 'Check my VIN'; }
+  });
+
+  // Back can bring the page back as it was left. The visitor checks the box again each time.
+  window.addEventListener('pageshow', function (e) {
+    var box = document.getElementById('vin-agree');
+    if (e.persisted && box) box.checked = false;
   });
 
   // The fit checker's "Check it now" link brings the VIN along behind the #. Fill it in and take it out of the address.

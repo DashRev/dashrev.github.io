@@ -73,7 +73,11 @@ async function copyMessage(message, status) {
 // ---- Fit checker capture: the picks behind a message, saved under a short ref the message carries.
 // Sent when the visitor taps Text, WhatsApp or Copy, or asks for the price by text, never before.
 const FIT_API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8788' : 'https://dashrev-vin.dashrev.workers.dev';
-const FIT_CONSENT = 'fit-price-v1';   // wording under the number field; change both together (dashrev-phone docs/consent-wording.md)
+// The opt-in for "Text me the price": the checkbox label, the note under it and their version. Change them together
+// (dashrev-phone docs/consent-wording.md lists every version). The version is sent only with the box checked.
+const FIT_CONSENT = 'fit-price-v2';
+const FIT_CONSENT_LABEL = 'I agree to receive one text from DashRev with the price I requested.';
+const FIT_CONSENT_NOTE = `Optional. Your number is only used for this text, no marketing. Message and data rates may apply. Reply STOP to opt out or HELP for help. <a class="text-link" href="privacy.html">Privacy policy</a> · <a class="text-link" href="terms.html#sms">Terms</a>`;
 let fitPicks = null, fitSent = '';
 function newRef() {   // no 0/O/1/I, so it survives being read aloud or retyped
   const letters = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
@@ -119,14 +123,22 @@ function addPriceForm(result) {
   form.noValidate = true;
   form.innerHTML = `
     <label for="fit-price-phone">Or have us text you the price</label>
-    <div class="fit-price-row"><input id="fit-price-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="32" placeholder="Mobile number" aria-describedby="fit-price-note">
-      <button class="btn btn-outline" type="submit">Text me the price</button></div>
+    <input id="fit-price-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="32" placeholder="Mobile number">
     <div class="fit-hp" aria-hidden="true"><label>Company<input name="company" type="text" tabindex="-1" autocomplete="off"></label></div>
-    <p class="small" id="fit-price-note">Optional. DashRev will only use it to text you this price: one message, no marketing. Message and data rates may apply. Reply STOP to opt out or HELP for help. <a class="text-link" href="privacy.html">Privacy policy</a> · <a class="text-link" href="terms.html#sms">Terms</a></p>
+    <label class="fit-agree"><input type="checkbox" autocomplete="off" aria-describedby="fit-agree-error fit-price-note"><span>${FIT_CONSENT_LABEL}</span></label>
+    <p class="fit-agree-error" id="fit-agree-error" role="alert"></p>
+    <p class="small" id="fit-price-note">${FIT_CONSENT_NOTE}</p>
+    <button class="btn btn-outline" type="submit">Text me the price</button>
     <p class="status-note" role="status"></p>`;
   result.querySelector('.message-preview').before(form);
   barObserver?.observe(form.querySelector('[type=submit]'));
   const input = form.querySelector('[type=tel]'), button = form.querySelector('button'), status = form.querySelector('[role=status]');
+  const agree = form.querySelector('[type=checkbox]'), agreeError = form.querySelector('.fit-agree-error');
+  const askToAgree = missing => {
+    agreeError.textContent = missing ? 'Check the box first so we can text you.' : '';
+    agree.setAttribute('aria-invalid', String(missing));
+  };
+  agree.addEventListener('change', () => askToAgree(false));
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (button.disabled) return;
@@ -136,7 +148,9 @@ function addPriceForm(result) {
       input.focus();
       return;
     }
-    button.disabled = true; button.textContent = 'Sending…'; status.textContent = '';
+    status.textContent = '';
+    if (!agree.checked) { askToAgree(true); agree.focus(); return; }
+    button.disabled = true; button.textContent = 'Sending…';
     let answer = '';
     try {
       const response = await fetch(FIT_API + '/fit', { method: 'POST', body: JSON.stringify({ ...fitPicks(), via: 'price', phone,
@@ -153,6 +167,10 @@ function addPriceForm(result) {
     status.textContent = (answer === 'rate_limited' ? 'Too many tries from this connection.' : 'That didn’t go through.') + ' Use the text button above instead.';
   });
 }
+// Back can bring the page back as it was left. The visitor checks the box again each time.
+addEventListener('pageshow', event => {
+  if (event.persisted) document.querySelectorAll('.fit-agree input').forEach(box => { box.checked = false; });
+});
 // Optional details live only in this result until the visitor taps one of its buttons.
 // unsure = no model given: the message asks which one it is, and car holds what we do know (it can be empty).
 function prepareOwnerReply(result, { make, model, year, car, listed, activation, unsure = false, manual = false }) {

@@ -29,8 +29,13 @@ body[data-make] #pricing { scroll-margin-top: 112px; }
 .fit-vin .fit-vin-ok, .fit-price .fit-price-ok { color: #127A3A; font-weight: 600; }
 .fit-price { display: grid; gap: 6px; min-width: 0; padding-top: 14px; border-top: 1px solid var(--line); }
 .fit-price [hidden] { display: none; }
-.fit-price-row { display: flex; gap: 10px; }
-.fit-price-row input { flex: 1; min-width: 0; font-size: 16px; }
-.fit-price-row .btn { flex: none; }
+.fit-price input[type=tel] { min-width: 0; font-size: 16px; }
+.fit-price .fit-agree { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; margin: 0; padding: 10px 0; font-size: 1rem; font-weight: 400;
+  line-height: 1.5; color: var(--text); cursor: pointer; }
+.fit-agree input { flex: none; width: 24px; height: 24px; min-height: 0; margin: 0; padding: 0; accent-color: var(--ink); cursor: pointer; }
+.fit-agree input[aria-invalid=true] { outline: 2px solid var(--red-btn-hover); outline-offset: 2px; }
+.fit-agree input:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.fit-agree-error { color: var(--red-btn-hover); font-size: 1rem; font-weight: 600; }
+.fit-agree-error:empty { display: none; }
+.fit-price .btn { margin-top: 10px; }
 .fit-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-@media (max-width: 560px) { .fit-price-row { flex-direction: column; } .fit-price-row .btn { width: 100%; } }
