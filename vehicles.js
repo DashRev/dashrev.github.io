@@ -256,9 +256,9 @@
     list.map((r) => `<tr><td><img src="${img(r)}" alt="" loading="lazy"></td><th scope="row">${esc(r.make)} ${esc(r.model)}</th><td><span class="fit-chip">${esc(r.chassis)}</span></td><td class="num">${span(r)}</td><td>${esc([r.variants, ...(r.m || []).map((m) => `${m.model} ${m.chassis}, ${span(m)}`)].join(' · '))}</td></tr>`).join('')}</tbody></table>`;
 
   const isApple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  const smsLink = (text) => `sms:+16199537761${isApple ? '&' : '?'}body=${encodeURIComponent(text)}`;
+  const smsLink = (text) => `sms:+13014445670${isApple ? '&' : '?'}body=${encodeURIComponent(text)}`;
   // The bare text links on this page all say "Text a VIN".
-  document.querySelectorAll('a[href="sms:+16199537761"]').forEach((a) => { a.href = smsLink('Hi DashRev! I’d like CarPlay. My VIN is '); });
+  document.querySelectorAll('a[href="sms:+13014445670"]').forEach((a) => { a.href = smsLink('Hi DashRev! I’d like CarPlay. My VIN is '); });
 
   // The answer sits right under the search box.
   const verdict = (text, y, found, list) => {

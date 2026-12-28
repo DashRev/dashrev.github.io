@@ -2,7 +2,7 @@
 // Shared editable business details. No analytics and no browser storage. The fit checker sends the picks to us only when
 // the visitor taps Text, WhatsApp or Copy, or asks for a price by text (sendFitTap and addPriceForm below).
 // phone = calls and texts, whatsapp = WhatsApp only. Change the call/text number with tools/set-call-number.py.
-const DASHREV = { phone: '+16199537761', whatsapp: '+16199537761' };
+const DASHREV = { phone: '+13014445670', whatsapp: '+16199537761' };
 const VEHICLE_CATALOG = window.DASHREV_VEHICLES?.makes || [];
 const OTHER_VEHICLE = 'Other / not sure';
 function fillMakes(select) {
