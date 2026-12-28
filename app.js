@@ -1,7 +1,8 @@
 'use strict';
 // Shared editable business details. No analytics and no browser storage. The fit checker sends the picks to us only when
 // the visitor taps Text, WhatsApp or Copy, or asks for a price by text (sendFitTap and addPriceForm below).
-const DASHREV = { phone: '+16199537761' };
+// phone = calls and texts, whatsapp = WhatsApp only. Change the call/text number with tools/set-call-number.py.
+const DASHREV = { phone: '+16199537761', whatsapp: '+16199537761' };
 const VEHICLE_CATALOG = window.DASHREV_VEHICLES?.makes || [];
 const OTHER_VEHICLE = 'Other / not sure';
 function fillMakes(select) {
@@ -59,7 +60,7 @@ document.querySelectorAll(`a[href="sms:${DASHREV.phone}"]`).forEach(link => {
 });
 function setContactLinks(container, message) {
   container.querySelector('[data-sms]').href = smsLink(message);
-  container.querySelector('[data-whatsapp]').href = `https://wa.me/${DASHREV.phone.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`;
+  container.querySelector('[data-whatsapp]').href = `https://wa.me/${DASHREV.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`;
   container.dataset.message = message;
 }
 async function copyMessage(message, status) {
