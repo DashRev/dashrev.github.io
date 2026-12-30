@@ -187,6 +187,17 @@ window.DASHREV_FIT_DATA = {
       "image": "assets/installations/bmw-328i-gt-f34-2015-carplay-640.webp"
     },
     {
+      "anchor": "install-ls460-2014",
+      "make": "Lexus",
+      "year": 2014,
+      "label": "2014 Lexus LS460",
+      "fits": {
+        "LS": [2014,2015,2016,2017]
+      },
+      "kind": "kept",
+      "image": "assets/installations/lexus-ls460-xf40-2014-after-640.webp"
+    },
+    {
       "anchor": "install-touareg-2012",
       "make": "Volkswagen",
       "year": 2012,
