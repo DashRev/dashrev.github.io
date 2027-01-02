@@ -141,6 +141,18 @@ window.DASHREV_FIT_DATA = {
       "image": "assets/installations/bmw-m3-f80-2015-after-640.webp"
     },
     {
+      "anchor": "install-m6-2014",
+      "make": "BMW",
+      "year": 2014,
+      "label": "2014 BMW M6 Convertible",
+      "fits": {
+        "M6": [2012,2013,2014,2015,2016,2017,2018,2019],
+        "6 Series": [2012,2013,2014,2015,2016,2017,2018]
+      },
+      "kind": "new",
+      "image": "assets/installations/bmw-m6-convertible-f12-2014-after-640.webp"
+    },
+    {
       "anchor": "install-x3-2015",
       "make": "BMW",
       "year": 2015,
